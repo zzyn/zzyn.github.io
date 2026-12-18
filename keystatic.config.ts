@@ -1,62 +1,162 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
 // Keystatic admin: run `pnpm dev` and open http://localhost:4321/keystatic
-// Edits are written straight into src/content as Markdown — commit & push to publish.
+// Edits are written into src/content — commit & push to publish.
+
+const bilingual = (label: string, multiline = false) =>
+  fields.object(
+    {
+      en: fields.text({ label: `${label} · English`, multiline }),
+      zh: fields.text({ label: `${label} · 中文`, multiline }),
+    },
+    { label, layout: [6, 6] },
+  );
+
 export default config({
   storage: { kind: 'local' },
   ui: {
-    brand: { name: '法天贵真' },
-    navigation: { Content: ['posts'], Pages: ['about'] },
+    brand: { name: 'Zack Zou' },
+    navigation: {
+      About: ['profile', 'socials', 'chat'],
+      Sections: ['takes', 'projects', 'writings', 'journey', 'recs'],
+    },
+  },
+  singletons: {
+    profile: singleton({
+      label: 'Profile',
+      path: 'src/content/profile',
+      format: { data: 'yaml' },
+      schema: {
+        name: bilingual('Name'),
+        tagline: bilingual('Tagline', true),
+        bio: bilingual('Short bio', true),
+        aiNotes: fields.text({
+          label: 'Notes for the AI',
+          description: 'Extra facts the chat may use when answering as you (background, interests, how you like to answer). This is public in the repo.',
+          multiline: true,
+        }),
+      },
+    }),
+    socials: singleton({
+      label: 'Socials',
+      path: 'src/content/socials',
+      format: { data: 'yaml' },
+      schema: {
+        links: fields.array(
+          fields.object({
+            platform: fields.text({ label: 'Platform' }),
+            handle: fields.text({ label: 'Handle' }),
+            url: fields.url({ label: 'URL' }),
+          }),
+          { label: 'Links', itemLabel: (p) => p.fields.platform.value || 'link' },
+        ),
+      },
+    }),
+    chat: singleton({
+      label: 'Chat',
+      path: 'src/content/chat',
+      format: { data: 'yaml' },
+      schema: {
+        greeting: bilingual('Greeting', true),
+        suggestions: fields.array(fields.text({ label: 'Question' }), {
+          label: 'Suggested questions · English',
+          itemLabel: (p) => p.value,
+        }),
+        suggestionsZh: fields.array(fields.text({ label: '问题' }), {
+          label: 'Suggested questions · 中文',
+          itemLabel: (p) => p.value,
+        }),
+      },
+    }),
   },
   collections: {
-    posts: collection({
-      label: 'Posts',
-      path: 'src/content/posts/*',
+    takes: collection({
+      label: 'Takes',
+      path: 'src/content/takes/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'date'],
+      schema: {
+        title: fields.slug({ name: { label: 'Short label', description: 'Only used to name the entry.' } }),
+        text: fields.text({ label: 'Take', multiline: true }),
+        date: fields.date({ label: 'Date' }),
+        url: fields.url({ label: 'Link to the original post' }),
+        source: fields.text({ label: 'Source', description: 'e.g. X, Threads, 微博' }),
+      },
+    }),
+    projects: collection({
+      label: 'Projects',
+      path: 'src/content/projects/*',
+      slugField: 'name',
+      format: { data: 'yaml' },
+      columns: ['name', 'year'],
+      schema: {
+        name: fields.slug({ name: { label: 'Name' } }),
+        description: fields.text({ label: 'Description', multiline: true }),
+        url: fields.url({ label: 'Link' }),
+        tags: fields.array(fields.text({ label: 'Tag' }), { label: 'Tags', itemLabel: (p) => p.value }),
+        year: fields.integer({ label: 'Year' }),
+        order: fields.integer({ label: 'Order', description: 'Lower comes first.', defaultValue: 100 }),
+      },
+    }),
+    writings: collection({
+      label: 'Writings',
+      path: 'src/content/writings/*',
       slugField: 'title',
       format: { contentField: 'content' },
       entryLayout: 'content',
       columns: ['title', 'date'],
       schema: {
-        title: fields.slug({
-          name: { label: 'Title' },
-          slug: { label: 'Slug', description: '用于 URL，例如 my-first-post（建议英文）' },
-        }),
-        date: fields.date({
-          label: 'Date',
-          defaultValue: { kind: 'today' },
-          validation: { isRequired: true },
-        }),
-        tags: fields.array(fields.text({ label: 'Tag' }), {
-          label: 'Tags',
-          itemLabel: (props) => props.value,
-        }),
-        categories: fields.array(fields.text({ label: 'Category' }), {
-          label: 'Categories',
-          itemLabel: (props) => props.value,
-        }),
-        draft: fields.checkbox({
-          label: 'Draft',
-          description: 'Drafts show up in `pnpm dev` but are left out of the published site.',
-          defaultValue: false,
-        }),
+        title: fields.slug({ name: { label: 'Title' }, slug: { label: 'Slug', description: 'Used in the URL: /writings/<slug>/' } }),
+        date: fields.date({ label: 'Date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
+        summary: fields.text({ label: 'Summary', multiline: true }),
+        url: fields.url({ label: 'External link', description: 'If this piece lives elsewhere (Substack, Medium…), link it here and leave the body empty.' }),
+        source: fields.text({ label: 'Source', description: 'e.g. substack, medium' }),
+        draft: fields.checkbox({ label: 'Draft', defaultValue: false }),
         content: fields.markdoc({
-          label: 'Content',
+          label: 'Body',
           extension: 'md',
-          options: { image: { directory: 'public/img/posts', publicPath: '/img/posts/' } },
+          options: { image: { directory: 'public/img/writings', publicPath: '/img/writings/' } },
         }),
       },
     }),
-  },
-  singletons: {
-    about: singleton({
-      label: 'About',
-      path: 'src/content/pages/about',
-      format: { contentField: 'content' },
-      entryLayout: 'content',
+    journey: collection({
+      label: 'Journey',
+      path: 'src/content/journey/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'period'],
       schema: {
-        title: fields.text({ label: 'Title', validation: { isRequired: true } }),
-        subtitle: fields.text({ label: 'Subtitle' }),
-        content: fields.markdoc({ label: 'Content', extension: 'md' }),
+        title: fields.slug({ name: { label: 'Title' } }),
+        period: fields.text({ label: 'Period', description: 'e.g. 2019 — 2022' }),
+        start: fields.integer({ label: 'Start year', description: 'Used for ordering.' }),
+        place: fields.text({ label: 'Place / organisation' }),
+        description: fields.text({ label: 'Description', multiline: true }),
+      },
+    }),
+    recs: collection({
+      label: 'Recs',
+      path: 'src/content/recs/*',
+      slugField: 'title',
+      format: { data: 'yaml' },
+      columns: ['title', 'category'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        category: fields.select({
+          label: 'Category',
+          options: [
+            { label: 'Books', value: 'books' },
+            { label: 'Tools', value: 'tools' },
+            { label: 'Podcasts', value: 'podcasts' },
+            { label: 'Films & shows', value: 'films' },
+            { label: 'Music', value: 'music' },
+            { label: 'Other', value: 'other' },
+          ],
+          defaultValue: 'books',
+        }),
+        by: fields.text({ label: 'By' }),
+        note: fields.text({ label: 'Why I like it', multiline: true }),
+        url: fields.url({ label: 'Link' }),
       },
     }),
   },

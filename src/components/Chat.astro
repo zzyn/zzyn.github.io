@@ -1,0 +1,65 @@
+---
+import T from './T.astro';
+import { t } from '../i18n';
+import { site } from '../site.config';
+import { getChat } from '../lib/content';
+
+const chat = await getChat();
+const config = {
+  endpoint: site.chatEndpoint,
+  offline: t.chatOffline,
+  error: t.chatError,
+};
+---
+<div class="chat-root" transition:persist="chat" data-chat-root>
+  <button class="chat-launch" type="button" data-chat-open aria-haspopup="dialog" aria-expanded="false">
+    <svg class="chat-ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.2 3.3a.4.4 0 0 1-.65-.32V16.5H4.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <circle cx="8.5" cy="11" r="1.1" fill="currentColor" /><circle cx="12" cy="11" r="1.1" fill="currentColor" /><circle cx="15.5" cy="11" r="1.1" fill="currentColor" />
+    </svg>
+    <span class="chat-launch__tip"><T text={t.chatOpen} /></span>
+  </button>
+
+  <section class="chat" role="dialog" aria-label="Chat" hidden data-chat>
+    <header class="chat__head">
+      <div>
+        <h2 class="chat__title"><T text={t.chatTitle} /></h2>
+        <p class="chat__sub"><T text={t.chatSub} /></p>
+      </div>
+      <div class="chat__tools">
+        <button class="chat__reset" type="button" data-chat-reset><T text={t.chatReset} /></button>
+        <button class="chat__close" type="button" data-chat-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat__log" data-chat-log aria-live="polite">
+      <div class="chat__msg chat__msg--ai"><p><T text={chat.greeting} /></p></div>
+      <div class="chat__often" data-chat-often>
+        <p class="chat__often-label"><T text={t.chatOften} /></p>
+        <div class="chat__chips t-en" lang="en">
+          {chat.suggestions.map((q) => <button type="button" class="chat__chip" data-chat-ask={q}>{q}</button>)}
+        </div>
+        <div class="chat__chips t-zh" lang="zh-CN">
+          {chat.suggestionsZh.map((q) => <button type="button" class="chat__chip" data-chat-ask={q}>{q}</button>)}
+        </div>
+      </div>
+    </div>
+
+    <form class="chat__form" data-chat-form>
+      <input class="chat__input t-en" lang="en" name="q-en" autocomplete="off" placeholder={t.chatPlaceholder.en} maxlength="1000" />
+      <input class="chat__input t-zh" lang="zh-CN" name="q-zh" autocomplete="off" placeholder={t.chatPlaceholder.zh} maxlength="1000" />
+      <button class="chat__send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </form>
+  </section>
+
+  <script type="application/json" data-chat-config set:html={JSON.stringify(config)} />
+</div>
+
+<script>
+  import { initChat } from '../lib/chat-client';
+  initChat();
+</script>

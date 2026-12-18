@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Sheet from '../../layouts/Sheet.astro';
+import T from '../../components/T.astro';
+import { getWritings, readingMinutes, plainText } from '../../lib/content';
+import { dateText, t } from '../../i18n';
+
+export async function getStaticPaths() {
+  const writings = await getWritings();
+  // only pieces published here; external ones link out from the list
+  return writings.filter((w) => !w.data.url).map((w) => ({ params: { slug: w.id }, props: { w } }));
+}
+const { w } = Astro.props;
+const { Content } = await render(w);
+---
+<Sheet section="writings" title={{ en: 'writings', zh: '文章' }} description={w.data.summary || plainText(w.body ?? '').slice(0, 160)}>
+  <article class="article">
+    <p class="article__meta">
+      <time datetime={w.data.date.toISOString()}><T text={dateText(w.data.date, 'long')} /></time>
+      · {readingMinutes(w.body)} <T text={t.minRead} />
+    </p>
+    <h2 class="article__title">{w.data.title}</h2>
+    <div class="prose"><Content /></div>
+  </article>
+</Sheet>

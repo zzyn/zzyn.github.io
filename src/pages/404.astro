@@ -1,15 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import DeskArt from '../components/DeskArt.astro';
+import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
 import { t } from '../i18n';
 ---
-<Base title="404: Page not found">
-  <header class="page-head page-head--art">
-    <h1 class="page-head__title"><T text={t.lost} /></h1>
-    <DeskArt />
-  </header>
-  <div class="prose">
-    <p class="lead"><T text={t.notFound} /> <a href="/"><T text={t.home} /></a>.</p>
-  </div>
-</Base>
+<Sheet title={t.lost}>
+  <p class="lead"><T text={t.notFound} /> <a href="/"><T text={t.close} /> →</a></p>
+</Sheet>

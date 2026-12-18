@@ -16,26 +16,27 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+body.is-home  { background: $xuan; color: $bone; }
+body.is-sheet { background: $paper; color: $ink; }
 
 img, svg { max-width: 100%; }
 a { color: inherit; }
+button { font: inherit; color: inherit; }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: $font-serif;
-  font-weight: 400;
-  line-height: 1.15;
-  margin: 0;
-}
+h1, h2, h3, h4, h5, h6 { font-weight: 400; line-height: 1.15; margin: 0; }
 
-::selection { background: $ink; color: $paper; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-
-.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+::selection { background: $cinnabar; color: $paper; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 
 // Bilingual text: both languages are in the markup, only the active one shows.
 html[data-lang="en"] .t-zh,
 html[data-lang="zh"] .t-en { display: none !important; }
+
+// sheet transitions (used by transition:animate in Sheet.astro)
+@keyframes sheet-up   { from { transform: translateY(100%); } }
+@keyframes sheet-down { to   { transform: translateY(100%); } }
+@keyframes sheet-hold { from { opacity: 1; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

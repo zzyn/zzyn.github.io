@@ -1,37 +1,35 @@
-// 水墨 — black ink on warm rice paper, light-ink washes, one cinnabar seal.
-$ink:       #1f1d1a;   // 焦墨 scorched ink
-$ink-2:     #45413b;   // 浓墨 thick ink
-$ink-deep:  #34312c;   // body text
-$paper:     #f3eee3;   // 宣纸 rice paper
-$speck:     #b9b2a4;   // 淡墨 light ink
-$mist:      #ddd6c8;   // 清墨 faint wash
-$cinnabar:  #b23a28;   // 朱砂 seal red
-$wash:      rgba($ink, .06);
+// 极简玄学 — 玄 (a black with a breath of red), bone white, one cinnabar point.
+$xuan:      #141113;   // 玄: home background
+$xuan-2:    #1d191b;
+$bone:      #ece6da;   // lines and type on 玄
+$paper:     #f3f0e9;   // sheet background
+$ink:       #17140f;   // type on paper
+$ink-2:     #4a453d;
+$ink-3:     #8b857a;   // quiet text
+$hair:      rgba($ink, .14); // hairlines on paper
+$cinnabar:  #c0412b;
 
-$font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
-$font-brush: "Ma Shan Zheng", "STXingkai", "Xingkai SC", "KaiTi", "Kaiti SC", serif;
-$font-serif: "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
-$font-read:  "Literata", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
-$font-mono:  "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+$font-display: "Young Serif", "Noto Serif SC", "Iowan Old Style", Georgia, serif;
+$font-zh:      "Noto Serif SC", "Songti SC", serif;
+$font-read:    "Literata", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+$font-mono:    "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
 $spring: cubic-bezier(.34, 1.56, .64, 1);
 $settle: cubic-bezier(.25, 1, .5, 1);
 
-$measure: 44rem;   // reading width
-$wide:    74rem;   // page width
+$measure: 42rem;
+$wide:    72rem;
 
-// Display text in either language: Young Serif for English, brush script for Chinese.
+// Display text in either language: Young Serif for English, a heavy Song for Chinese.
 @mixin bilingual-display {
   .t-en { font-family: $font-display; font-weight: 400; letter-spacing: -.01em; }
-  .t-zh { font-family: $font-brush; font-weight: 400; letter-spacing: .06em; }
+  .t-zh { font-family: $font-zh; font-weight: 900; letter-spacing: .04em; }
 }
 
 :root {
-  --ink: #{$ink};
-  --ink-2: #{$ink-2};
-  --ink-deep: #{$ink-deep};
+  --xuan: #{$xuan};
+  --bone: #{$bone};
   --paper: #{$paper};
-  --speck: #{$speck};
-  --mist: #{$mist};
+  --ink: #{$ink};
   --cinnabar: #{$cinnabar};
 }

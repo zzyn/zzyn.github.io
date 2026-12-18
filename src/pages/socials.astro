@@ -1,0 +1,21 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Empty from '../components/Empty.astro';
+import { getSocials } from '../lib/content';
+const links = await getSocials();
+---
+<Sheet section="socials">
+  {links.length === 0 ? <Empty /> : (
+    <ul class="socials">
+      {links.map((l) => (
+        <li>
+          <a class="socials__row" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+            <span class="socials__platform">{l.platform}</span>
+            <span class="socials__handle">{l.handle}</span>
+            <span class="socials__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Sheet>

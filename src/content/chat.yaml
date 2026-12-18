@@ -1,0 +1,13 @@
+greeting:
+  en: Hi! I'm the AI version of Zack. Ask me about what I build, write and recommend — or pick a question below.
+  zh: 你好！我是 Zack 的 AI 分身。可以问我在做什么、写了什么、推荐什么，或者选一个下面的问题。
+suggestions:
+  - What are you working on these days?
+  - Which of your projects should I look at first?
+  - What does "be still and clear" mean to you?
+  - What do you recommend?
+suggestionsZh:
+  - 你最近在做什么？
+  - 我应该先看你的哪个项目？
+  - “清静”对你意味着什么？
+  - 有什么推荐的吗？

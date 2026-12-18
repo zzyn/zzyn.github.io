@@ -1,37 +1,32 @@
-// UI strings in both languages. The page renders both; CSS shows the active one
-// (html[data-lang="en" | "zh"]), toggled by the 太极 button and remembered in localStorage.
-export type Lang = 'en' | 'zh';
+// UI strings in both languages. Pages render both; CSS shows the active one
+// (html[data-lang]), toggled by the 太极 in the top-right and remembered in localStorage.
 export type Text = { en: string; zh: string };
 
 export const t = {
-  greeting: { en: "hello, i'm", zh: '你好，这里是' },
-  writings: { en: 'writings', zh: '文章' },
-  categories: { en: 'categories', zh: '分类' },
-  tags: { en: 'tags', zh: '标签' },
-  about: { en: 'about', zh: '关于' },
+  greeting: { en: "hello, i'm", zh: '你好，我是' },
+  close: { en: 'Back home', zh: '回到首页' },
+  toggle: { en: '中文', zh: 'English' },
+  empty: { en: 'Nothing here yet.', zh: '尚待书写。' },
+  minRead: { en: 'min read', zh: '分钟' },
+  visit: { en: 'visit', zh: '前往' },
   lost: { en: 'lost', zh: '迷途' },
-  more: { en: 'more writings', zh: '更多文章' },
-  comments: { en: 'comments', zh: '评论' },
-  newer: { en: '← newer', zh: '← 较新' },
-  older: { en: 'older →', zh: '较早 →' },
-  draft: { en: 'draft', zh: '草稿' },
-  empty: { en: 'Nothing here yet.', zh: '尚无内容。' },
-  notFound: {
-    en: "The page you're looking for has wandered off.",
-    zh: '这一页好像走丢了。',
+  notFound: { en: "This page has wandered off.", zh: '这一页好像走丢了。' },
+  chatTitle: { en: 'chat with Zack', zh: '与 Zack 聊聊' },
+  chatSub: { en: 'an AI version of me, so it can get things wrong', zh: '我的 AI 分身，难免会说错' },
+  chatOften: { en: 'people often ask', zh: '大家常问' },
+  chatPlaceholder: { en: 'ask me anything…', zh: '随便问…' },
+  chatReset: { en: 'start over', zh: '重新开始' },
+  chatOpen: { en: 'Chat with my AI', zh: '和我的 AI 聊聊' },
+  chatOffline: {
+    en: "The chat isn't connected yet — check back soon.",
+    zh: '聊天还没有接通，稍后再来吧。',
   },
-  home: { en: 'Head back home', zh: '回到首页' },
-  toggle: { en: '切换到中文', zh: 'Switch to English' },
+  chatError: { en: 'Something went wrong. Please try again.', zh: '出了点问题，请再试一次。' },
 } satisfies Record<string, Text>;
 
-export const numerals: Record<Lang, string[]> = {
-  en: ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'],
-  zh: ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'],
-};
+export const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 
-export const readTime = (min: number): Text => ({ en: `${min} min read`, zh: `约 ${min} 分钟` });
-
-export const dateText = (d: Date, long = false): Text => ({
-  en: d.toLocaleDateString('en-US', { year: 'numeric', month: long ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }),
+export const dateText = (d: Date, style: 'short' | 'long' = 'short'): Text => ({
+  en: d.toLocaleDateString('en-US', { year: 'numeric', month: style === 'long' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }),
   zh: `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`,
 });

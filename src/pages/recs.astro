@@ -1,0 +1,34 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Empty from '../components/Empty.astro';
+import T from '../components/T.astro';
+import { getRecs } from '../lib/content';
+
+const groups = await getRecs();
+const labels: Record<string, { en: string; zh: string }> = {
+  books: { en: 'books', zh: '书' },
+  tools: { en: 'tools', zh: '工具' },
+  podcasts: { en: 'podcasts', zh: '播客' },
+  films: { en: 'films & shows', zh: '影视' },
+  music: { en: 'music', zh: '音乐' },
+  other: { en: 'other', zh: '其他' },
+};
+---
+<Sheet section="recs">
+  {groups.length === 0 ? <Empty /> : groups.map(([category, items]) => (
+    <section class="recs">
+      <h2 class="year__title"><T text={labels[category] ?? { en: category, zh: category }} /></h2>
+      <ul class="recs__list">
+        {items.map((r) => (
+          <li class="rec">
+            <h3 class="rec__title">
+              {r.data.url ? <a href={r.data.url} target="_blank" rel="noopener">{r.data.title}</a> : r.data.title}
+              {r.data.by && <span class="rec__by"> — {r.data.by}</span>}
+            </h3>
+            {r.data.note && <p class="rec__note">{r.data.note}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Sheet>

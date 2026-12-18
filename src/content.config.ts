@@ -2,29 +2,91 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Posts are edited either by hand or through Keystatic (/keystatic in `npm run dev`).
-const list = z.preprocess(
-  (v) => (typeof v === 'string' ? v.split(/\s+/).filter(Boolean) : v ?? []),
-  z.array(z.string()),
-);
+// Everything here is edited through Keystatic (keystatic.config.ts) or by hand.
+const base = './src/content';
+const bilingual = z.object({ en: z.string().default(''), zh: z.string().default('') });
 
-const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdoc}', base: './src/content/posts' }),
+const profile = defineCollection({
+  loader: glob({ pattern: 'profile.yaml', base }),
+  schema: z.object({
+    name: bilingual,
+    tagline: bilingual,
+    bio: bilingual,
+    aiNotes: z.string().default(''),
+  }),
+});
+
+const socials = defineCollection({
+  loader: glob({ pattern: 'socials.yaml', base }),
+  schema: z.object({
+    links: z.array(z.object({ platform: z.string(), handle: z.string().default(''), url: z.string() })).default([]),
+  }),
+});
+
+const chat = defineCollection({
+  loader: glob({ pattern: 'chat.yaml', base }),
+  schema: z.object({
+    greeting: bilingual,
+    suggestions: z.array(z.string()).default([]),
+    suggestionsZh: z.array(z.string()).default([]),
+  }),
+});
+
+const takes = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${base}/takes` }),
+  schema: z.object({
+    title: z.string(),
+    text: z.string(),
+    date: z.coerce.date().optional(),
+    url: z.string().default(''),
+    source: z.string().default(''),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${base}/projects` }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string().default(''),
+    url: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    year: z.number().optional(),
+    order: z.number().default(100),
+  }),
+});
+
+const writings = defineCollection({
+  loader: glob({ pattern: '*.{md,mdoc}', base: `${base}/writings` }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    tags: list,
-    categories: list,
+    summary: z.string().default(''),
+    url: z.string().default(''), // external article; leave empty to publish here
+    source: z.string().default(''),
     draft: z.boolean().default(false),
   }),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: '*.{md,mdoc}', base: './src/content/pages' }),
+const journey = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${base}/journey` }),
   schema: z.object({
     title: z.string(),
-    subtitle: z.string().optional(),
+    period: z.string().default(''),
+    start: z.number().default(0), // year, used for ordering
+    place: z.string().default(''),
+    description: z.string().default(''),
   }),
 });
 
-export const collections = { posts, pages };
+const recs = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${base}/recs` }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string().default('other'),
+    by: z.string().default(''),
+    note: z.string().default(''),
+    url: z.string().default(''),
+  }),
+});
+
+export const collections = { profile, socials, chat, takes, projects, writings, journey, recs };

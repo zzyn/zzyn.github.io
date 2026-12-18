@@ -1,59 +1,57 @@
 ---
 import '../styles/global.scss';
+import { ClientRouter } from 'astro:transitions';
 import { site } from '../site.config';
-import Filters from '../components/Filters.astro';
-import Topbar from '../components/Topbar.astro';
-import Footer from '../components/Footer.astro';
 import LangToggle from '../components/LangToggle.astro';
+import Chat from '../components/Chat.astro';
+import { getProfile } from '../lib/content';
 
 interface Props {
   title?: string;
   description?: string;
-  /** 'home' = full-bleed landscape page, 'paper' = everything else (top bar + footer) */
-  surface?: 'home' | 'paper';
+  /** 'home' = dark landing page, 'sheet' = a light section page */
+  surface?: 'home' | 'sheet';
 }
-const { title, description = site.tagline, surface = 'paper' } = Astro.props;
-const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
+const profile = await getProfile();
+const { title, description = profile.bio.en || profile.tagline.en, surface = 'sheet' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${profile.tagline.en}`;
 ---
 <!doctype html>
 <html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      // apply the saved language before first paint (default: English)
-      try {
-        var l = localStorage.getItem('lang');
-        if (l === 'zh' || l === 'en') {
+      // Apply the saved language before first paint (default English), and again after
+      // each client-side navigation, which swaps in a fresh <html> element.
+      (function () {
+        function apply() {
+          var l = 'en';
+          try { l = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en'; } catch (e) {}
           document.documentElement.dataset.lang = l;
           document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
         }
-      } catch (e) {}
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3eee3" />
+    <meta name="theme-color" content={surface === 'home' ? '#141113' : '#f3f0e9'} />
     <link rel="canonical" href={new URL(Astro.url.pathname, site.url)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Ma+Shan+Zheng&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+SC:wght@400;600;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+SC:wght@400;600;900&display=swap"
     />
-
     <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch-icon-precomposed.png" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="alternate" type="application/rss+xml" title={site.title} href="/atom.xml" />
 
-    {site.mathjax && (
-      <>
-        <script is:inline type="text/x-mathjax-config">
-          MathJax.Hub.Config({ tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']], processEscapes: true } });
-        </script>
-        <script is:inline async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
-      </>
-    )}
     {site.googleAnalytics && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
@@ -64,18 +62,11 @@ const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site
         </script>
       </>
     )}
+    <ClientRouter fallback="swap" />
   </head>
-  <body class:list={["paper", { "is-home": surface === "home" }]}>
-    <Filters />
+  <body class={`is-${surface}`}>
     <LangToggle />
-    {surface === 'paper' ? (
-      <>
-        <Topbar />
-        <main class="sheet"><slot /></main>
-        <Footer />
-      </>
-    ) : (
-      <slot />
-    )}
+    <slot />
+    <Chat />
   </body>
 </html>

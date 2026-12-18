@@ -1,0 +1,21 @@
+---
+// One of the eight trigrams, drawn as three bars (bottom line at the bottom).
+import { TRIGRAMS } from '../lib/trigrams';
+interface Props { index: number; class?: string; title?: boolean }
+const { index, class: cls, title = false } = Astro.props;
+const { name, lines } = TRIGRAMS[index];
+---
+<svg class:list={['trigram', cls]} viewBox="0 0 60 52" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined}>
+  {title && <title>{name}</title>}
+  {lines.map((solid, i) => {
+    const y = 40 - i * 17; // bottom line first
+    return solid ? (
+      <rect x="0" y={y} width="60" height="10" rx="1.5" />
+    ) : (
+      <>
+        <rect x="0" y={y} width="25" height="10" rx="1.5" />
+        <rect x="35" y={y} width="25" height="10" rx="1.5" />
+      </>
+    );
+  })}
+</svg>

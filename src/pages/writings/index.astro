@@ -1,0 +1,40 @@
+---
+import Sheet from '../../layouts/Sheet.astro';
+import Empty from '../../components/Empty.astro';
+import T from '../../components/T.astro';
+import { getWritings, writingHref, readingMinutes } from '../../lib/content';
+import { dateText, t } from '../../i18n';
+
+const writings = await getWritings();
+const years = new Map<number, typeof writings>();
+for (const w of writings) {
+  const y = w.data.date.getUTCFullYear();
+  years.set(y, [...(years.get(y) ?? []), w]);
+}
+---
+<Sheet section="writings">
+  {writings.length === 0 ? <Empty /> : [...years.entries()].map(([year, items]) => (
+    <section class="year">
+      <h2 class="year__title">{year}</h2>
+      {items.map((w) => {
+        const external = !!w.data.url;
+        return (
+          <article class="row">
+            <time class="row__date" datetime={w.data.date.toISOString()}><T text={dateText(w.data.date)} /></time>
+            <div class="row__main">
+              <h3 class="row__title">
+                <a href={writingHref(w)} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>{w.data.title}</a>
+              </h3>
+              {w.data.summary && <p class="row__summary">{w.data.summary}</p>}
+            </div>
+            <div class="row__meta">
+              {!external && w.body && <span>{readingMinutes(w.body)} <T text={t.minRead} /></span>}
+              {w.data.source && <span class="pill">{w.data.source}</span>}
+              {w.data.draft && <span class="pill pill--draft">draft</span>}
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+</Sheet>

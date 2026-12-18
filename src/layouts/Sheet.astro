@@ -1,0 +1,53 @@
+---
+// A section page: the top bar with tabs and a close button, a large title with the
+// section's trigram, then the content. Slides up over the home page.
+import Base from './Base.astro';
+import T from '../components/T.astro';
+import Trigram from '../components/Trigram.astro';
+import { sections, type SectionId } from '../site.config';
+import { t } from '../i18n';
+import { getProfile } from '../lib/content';
+
+interface Props { section?: SectionId; title?: { en: string; zh: string }; description?: string; wide?: boolean }
+const { section, description, wide = false } = Astro.props;
+const current = sections.find((s) => s.id === section);
+const title = Astro.props.title ?? (current ? { en: current.en, zh: current.zh } : { en: '', zh: '' });
+const profile = await getProfile();
+const sheetIn = {
+  forwards: { old: { name: 'sheet-hold', duration: '.45s' }, new: { name: 'sheet-up', duration: '.55s', easing: 'cubic-bezier(.2,.9,.25,1)' } },
+  backwards: { old: { name: 'sheet-down', duration: '.4s', easing: 'cubic-bezier(.5,0,.75,0)' }, new: { name: 'sheet-hold', duration: '.4s' } },
+};
+---
+<Base title={title.en} description={description}>
+  <div class="sheet" transition:animate={sheetIn}>
+    <header class="bar">
+      <a class="bar__home" href="/">
+        <span class="bar__dot" aria-hidden="true"></span>
+        <T text={profile.name} />
+      </a>
+      <nav class="bar__tabs" aria-label="Sections">
+        {sections.map((s) => (
+          <a href={`/${s.id}/`} class:list={['tab', { 'is-active': s.id === section }]} aria-current={s.id === section ? 'page' : undefined}>
+            <T en={s.en} zh={s.zh} />
+          </a>
+        ))}
+      </nav>
+      <a class="bar__close" href="/" aria-label={t.close.en} title={t.close.en}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+      </a>
+    </header>
+
+    <main class:list={['sheet__body', { 'sheet__body--wide': wide }]}>
+      <header class="head">
+        <h1 class="head__title"><T text={title} /></h1>
+        {current && <Trigram index={current.trigram} class="head__glyph" />}
+      </header>
+      <slot />
+    </main>
+
+    <footer class="sheet__foot">
+      <span><T text={profile.tagline} /></span>
+      <span>© {new Date().getFullYear()} {profile.name.en}</span>
+    </footer>
+  </div>
+</Base>

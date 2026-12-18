@@ -1,0 +1,22 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Empty from '../components/Empty.astro';
+import { getJourney } from '../lib/content';
+const steps = await getJourney();
+---
+<Sheet section="journey">
+  {steps.length === 0 ? <Empty /> : (
+    <ol class="journey">
+      {steps.map((s) => (
+        <li class="journey__step">
+          <span class="journey__period">{s.data.period || s.data.start || ''}</span>
+          <div class="journey__body">
+            <h2 class="journey__title">{s.data.title}</h2>
+            {s.data.place && <p class="journey__place">{s.data.place}</p>}
+            {s.data.description && <p class="journey__desc">{s.data.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+</Sheet>

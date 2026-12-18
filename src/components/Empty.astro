@@ -1,0 +1,9 @@
+---
+import T from './T.astro';
+import { t } from '../i18n';
+---
+<p class="empty">
+  <span class="empty__mark" aria-hidden="true">〇</span>
+  <T text={t.empty} />
+  {import.meta.env.DEV && <a class="empty__hint" href="/keystatic">add some in Keystatic →</a>}
+</p>

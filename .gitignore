@@ -47,3 +47,8 @@ bower_components
 # Astro
 dist
 .astro
+
+# chat worker
+chat-worker/node_modules
+chat-worker/.wrangler
+.dev.vars

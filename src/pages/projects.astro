@@ -1,0 +1,27 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Empty from '../components/Empty.astro';
+import { getProjects } from '../lib/content';
+const projects = await getProjects();
+---
+<Sheet section="projects">
+  {projects.length === 0 ? <Empty /> : (
+    <ol class="projects">
+      {projects.map((p, i) => (
+        <li class="project">
+          <span class="project__no">{String(i + 1).padStart(2, '0')}</span>
+          <div class="project__main">
+            <h2 class="project__name">
+              {p.data.url ? <a href={p.data.url} target="_blank" rel="noopener">{p.data.name}</a> : p.data.name}
+            </h2>
+            {p.data.description && <p class="project__desc">{p.data.description}</p>}
+          </div>
+          <div class="project__meta">
+            {p.data.year && <span>{p.data.year}</span>}
+            {p.data.tags.map((tag) => <span class="pill">{tag}</span>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )}
+</Sheet>

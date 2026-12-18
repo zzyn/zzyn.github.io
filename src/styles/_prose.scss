@@ -1,54 +1,30 @@
 @use 'config' as *;
-@use 'texture' as *;
 
-.post-head {
-  max-width: $measure + 8rem;
-  padding: clamp(3rem, 8vw, 6rem) 0 2rem;
-}
-.post-head__meta {
-  margin: 0 0 1rem;
-  font-weight: 600;
-  font-size: .95rem;
-  span { font-weight: 400; color: $ink-deep; }
-}
-.post-head__title {
-  font-family: $font-serif;
-  font-weight: 900;
-  font-size: clamp(2.2rem, 5.5vw, 4rem);
-  line-height: 1.15;
-}
-.post-head__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  margin: 1.5rem 0 0;
-}
-
+// Long-form text for writings published on this site.
 .prose {
   max-width: $measure;
   font-size: 1.06rem;
   line-height: 1.8;
-  color: $ink-deep;
+  color: $ink-2;
 
   > :first-child { margin-top: 0; }
-
   p, ul, ol, dl, table, pre, blockquote, figure { margin: 0 0 1.3rem; }
 
-  h1, h2, h3, h4, h5, h6 { color: $ink; margin: 2.6rem 0 1rem; font-family: $font-serif; font-weight: 600; }
-  h1 { font-size: 2.2rem; }
-  h2 { font-size: 1.8rem; }
-  h3 { font-size: 1.4rem; }
-  h4, h5, h6 { font-size: 1.15rem; }
+  h1, h2, h3, h4, h5, h6 { color: $ink; margin: 2.6rem 0 1rem; font-family: $font-display; }
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.35rem; }
+  h4, h5, h6 { font-size: 1.12rem; }
+  html[data-lang="zh"] & :is(h1, h2, h3, h4, h5, h6) { font-family: $font-zh; font-weight: 600; }
 
   a {
     color: $ink;
     text-decoration: underline;
-    text-decoration-color: rgba($cinnabar, .55);
-    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba($cinnabar, .6);
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
-    &:hover { color: $cinnabar; text-decoration-color: currentColor; }
+    &:hover { color: $cinnabar; }
   }
-
   strong { color: $ink; font-weight: 600; }
 
   ul, ol { padding-left: 1.4rem; }
@@ -56,84 +32,50 @@
   li::marker { color: $cinnabar; }
 
   blockquote {
-    position: relative;
     margin-left: 0;
-    padding: .2rem 0 .2rem 1.4rem;
+    padding: .1rem 0 .1rem 1.3rem;
+    border-left: 2px solid $ink;
     font-style: italic;
     color: $ink;
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      border-left: 4px solid $ink;
-      filter: url(#bleed);
-    }
     p:last-child { margin-bottom: 0; }
   }
 
-  hr {
-    border: 0;
-    margin: 2.6rem 0;
-    &::before { @include wavy-line(rgba($ink, .3), 3px); }
-  }
-
-  img { display: block; height: auto; margin: 2rem auto; border-radius: 6px; }
+  hr { border: 0; border-top: 1px solid $hair; margin: 2.6rem 0; }
+  img { display: block; max-width: 100%; height: auto; margin: 2rem auto; border-radius: 6px; }
 
   code {
     font-family: $font-mono;
     font-size: .86em;
     padding: .1em .35em;
-    background: $wash;
-    color: $ink;
     border-radius: 4px;
+    background: rgba($ink, .06);
+    color: $ink;
   }
   pre {
     overflow-x: auto;
     padding: 1.1rem 1.3rem;
     font-size: .85rem;
     line-height: 1.6;
-    background: rgba($ink, .045);
     border-radius: 12px;
-    code { padding: 0; background: none; font-size: inherit; color: $ink-deep; }
+    code { padding: 0; background: none; font-size: inherit; }
   }
-  .highlight { margin-bottom: 1.3rem; pre { margin: 0; } }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: .95rem;
-  }
-  th, td { padding: .5rem .7rem; text-align: left; border-bottom: 1.5px solid $speck; }
-  th { font-family: $font-serif; font-weight: 600; color: $ink; border-bottom: 2.5px solid $ink; }
-
-  abbr { text-decoration: underline dotted; }
-  del { opacity: .6; }
-  ins { text-decoration: none; background: $wash; }
-
-  .lead { font-size: 1.25rem; color: $ink; }
-
-  .message {
-    margin-bottom: 1.6rem;
-    padding: 1rem 1.2rem;
-    background: $wash;
-    border-radius: 18px 10px 20px 8px / 10px 20px 8px 18px;
-    color: $ink;
-  }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .5rem .7rem; text-align: left; border-bottom: 1px solid $hair; }
+  th { color: $ink; font-weight: 600; border-bottom-color: $ink; }
 }
 
-// Shiki "css-variables" theme in ink tones, with a touch of cinnabar
+// Shiki "css-variables" theme in ink tones with a touch of cinnabar
 .prose pre.astro-code {
-  --astro-code-foreground: #{$ink-deep};
-  --astro-code-background: #{rgba($ink, .045)};
+  --astro-code-foreground: #{$ink};
+  --astro-code-background: #{rgba($ink, .05)};
   --astro-code-token-keyword: #{$ink};
   --astro-code-token-constant: #{$cinnabar};
   --astro-code-token-string: #7a5a3a;
   --astro-code-token-string-expression: #7a5a3a;
-  --astro-code-token-comment: #9a9384;
+  --astro-code-token-comment: #{$ink-3};
   --astro-code-token-function: #{$ink};
-  --astro-code-token-parameter: #{$ink-deep};
-  --astro-code-token-punctuation: #6f695e;
+  --astro-code-token-parameter: #{$ink-2};
+  --astro-code-token-punctuation: #{$ink-2};
   --astro-code-token-link: #{$ink};
-  font-weight: 400;
-  span[style*="font-style: italic"] { font-style: italic; }
 }

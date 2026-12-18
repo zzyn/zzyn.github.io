@@ -1,0 +1,23 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Empty from '../components/Empty.astro';
+import T from '../components/T.astro';
+import { getTakes } from '../lib/content';
+import { dateText } from '../i18n';
+const takes = await getTakes();
+---
+<Sheet section="takes">
+  {takes.length === 0 ? <Empty /> : (
+    <div class="takes">
+      {takes.map((take) => (
+        <figure class="take">
+          <blockquote class="take__text">{take.data.text}</blockquote>
+          <figcaption class="take__meta">
+            {take.data.date && <time datetime={take.data.date.toISOString()}><T text={dateText(take.data.date)} /></time>}
+            {take.data.url && <a href={take.data.url} target="_blank" rel="noopener">{take.data.source || 'link'} ↗</a>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+</Sheet>

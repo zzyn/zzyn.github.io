@@ -1,6 +1,10 @@
 # zzyn.github.io
 
-法天贵真 — personal blog built with [Astro](https://astro.build), with [Keystatic](https://keystatic.com) as a local CMS.
+Personal site of Zack Zou: a dark landing page with a slowly turning astrolabe, six sections
+(socials · takes · projects · writings · journey · recs), an English/中文 switch on the 太极
+in the top-right, and a chat with an AI version of me (DeepSeek, via a Cloudflare Worker).
+
+Built with [Astro](https://astro.build); content edited with [Keystatic](https://keystatic.com).
 
 ## Develop
 
@@ -10,15 +14,41 @@ pnpm dev     # site at http://localhost:4321, CMS at http://localhost:4321/keyst
 pnpm build   # static output in dist/
 ```
 
-## Writing
+## Content
 
-- Use the Keystatic admin at `/keystatic` (dev only), or edit Markdown in `src/content/posts/` directly.
-- Front matter: `title`, `date`, optional `tags`, `categories`, `draft`.
-- Post URLs are `/YYYY/MM/DD/<file-name>/`.
-- Images uploaded in Keystatic land in `public/img/posts/`.
-- Site settings (name, nav, links, Disqus, analytics) live in `src/site.config.ts`.
+Everything lives in `src/content/` and is easiest to edit in Keystatic (`/keystatic`, dev only):
+
+| What | Where |
+|---|---|
+| Name, tagline, bio, notes for the AI | `profile.yaml` |
+| Social links | `socials.yaml` |
+| Chat greeting + suggested questions | `chat.yaml` |
+| Takes, projects, journey, recs | `takes/`, `projects/`, `journey/`, `recs/` (one YAML file each) |
+| Writings | `writings/*.md` — either a body (published at `/writings/<slug>/`) or an external `url` |
+
+Section names, order and their trigrams are in `src/site.config.ts`.
+
+## Chat (DeepSeek)
+
+The browser never sees the API key. `chat-worker/` is a Cloudflare Worker that:
+
+- reads the site's own content from `https://zzyn.github.io/ai/context.txt` (generated at build time),
+- calls the DeepSeek chat API with it as context, and streams the answer back,
+- only accepts requests from the origins in `ALLOWED_ORIGINS`, and rate-limits per IP.
+
+Deploy it once:
+
+```sh
+cd chat-worker
+pnpm install
+npx wrangler login
+npx wrangler secret put DEEPSEEK_API_KEY     # paste your DeepSeek key
+npx wrangler deploy                          # prints https://zzyn-chat.<you>.workers.dev
+```
+
+Then set `chatEndpoint` in `src/site.config.ts` to that URL (or build with
+`PUBLIC_CHAT_ENDPOINT=...`), commit and push. Model and API base are vars in `chat-worker/wrangler.toml`.
 
 ## Deploy
 
 Pushing to `master` runs `.github/workflows/deploy.yml`, which builds and publishes to GitHub Pages.
-In the repo settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.

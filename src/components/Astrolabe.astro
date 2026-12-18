@@ -1,0 +1,74 @@
+---
+// Minimal line-drawn astrolabe: tick ring, the eight trigrams, the 24 solar-term dots,
+// a pale disc with a single cinnabar point. Rings drift slowly; hovering a menu item
+// turns the trigram ring (CSS var --turn) so that section's trigram faces the menu.
+import { TRIGRAMS } from '../lib/trigrams';
+
+const C = 500;
+const ticks = Array.from({ length: 64 }, (_, i) => i);
+const dots = Array.from({ length: 24 }, (_, i) => i);
+const polar = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return [C - r * Math.cos(a), C - r * Math.sin(a)]; // 0° points left, clockwise
+};
+---
+<svg class="astrolabe" viewBox="0 0 1000 1000" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="var(--bone)" stop-opacity=".14" />
+      <stop offset="1" stop-color="var(--bone)" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="var(--bone)" stop-opacity=".1" />
+      <stop offset="1" stop-color="var(--bone)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  {/* a faint wedge of light reaching toward the menu */}
+  <path class="astrolabe__beam" d={`M${C} ${C - 40} L-1400 ${C - 420} L-1400 ${C + 260} L${C} ${C + 40} Z`} fill="url(#beam)" />
+  <circle cx={C} cy={C} r="330" fill="url(#glow)" />
+
+  <g class="astrolabe__ticks">
+    <circle cx={C} cy={C} r="470" />
+    {ticks.map((i) => {
+      const [x1, y1] = polar(470, i * (360 / 64));
+      const [x2, y2] = polar(i % 8 === 0 ? 440 : 456, i * (360 / 64));
+      return <line x1={x1} y1={y1} x2={x2} y2={y2} />;
+    })}
+    <circle cx={C} cy={C} r="425" class="faint" />
+  </g>
+
+  <g class="astrolabe__trigrams">
+    {TRIGRAMS.map((tg, i) => (
+      <g class="astrolabe__trigram" data-trigram={i} transform={`rotate(${i * 45} ${C} ${C})`}>
+        {/* drawn at the left (0°), bars tangential to the circle; the bottom line sits innermost */}
+        {tg.lines.map((solid, j) => {
+          const x = C - 362 - j * 22;
+          return solid ? (
+            <rect x={x} y={C - 38} width="11" height="76" rx="2" />
+          ) : (
+            <>
+              <rect x={x} y={C - 38} width="11" height="32" rx="2" />
+              <rect x={x} y={C + 6} width="11" height="32" rx="2" />
+            </>
+          );
+        })}
+      </g>
+    ))}
+  </g>
+
+  <g class="astrolabe__inner">
+    <circle cx={C} cy={C} r="300" />
+    <circle cx={C} cy={C} r="290" class="faint" />
+    {dots.map((i) => {
+      const [x, y] = polar(250, i * 15 + 7.5);
+      return <circle cx={x} cy={y} r={i % 6 === 0 ? 4 : 2.2} class="dot" />;
+    })}
+    <circle cx={C} cy={C} r="180" class="faint" />
+    <line x1={C - 180} y1={C} x2={C + 180} y2={C} class="faint" />
+    <line x1={C} y1={C - 180} x2={C} y2={C + 180} class="faint" />
+  </g>
+
+  <circle cx={C} cy={C} r="110" class="astrolabe__disc" />
+  <circle cx={C} cy={C} r="6" class="astrolabe__point" />
+</svg>
