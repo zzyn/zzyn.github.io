@@ -5,6 +5,9 @@ export type Text = { en: string; zh: string };
 export const t = {
   greeting: { en: "hello, i'm", zh: '你好，我是' },
   close: { en: 'Back home', zh: '回到首页' },
+  backToPlate: { en: 'back to the plate', zh: '回到罗盘' },
+  copy: { en: 'copy', zh: '复制' },
+  copied: { en: 'copied', zh: '已复制' },
   toggle: { en: '中文', zh: 'English' },
   empty: { en: 'Nothing here yet.', zh: '尚待书写。' },
   minRead: { en: 'min read', zh: '分钟' },

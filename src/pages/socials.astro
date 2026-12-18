@@ -1,21 +1,67 @@
 ---
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import T from '../components/T.astro';
 import { getSocials } from '../lib/content';
+import { t } from '../i18n';
+
 const links = await getSocials();
 ---
 <Sheet section="socials">
   {links.length === 0 ? <Empty /> : (
     <ul class="socials">
-      {links.map((l) => (
-        <li>
-          <a class="socials__row" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
-            <span class="socials__platform">{l.platform}</span>
-            <span class="socials__handle">{l.handle}</span>
-            <span class="socials__arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-      ))}
+      {links.map((l) => {
+        const isMail = l.url.startsWith('mailto:');
+        const address = isMail ? l.url.slice(7) : '';
+        return (
+          <li class:list={['socials__item', { 'socials__item--copy': isMail }]}>
+            <a class="socials__card" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              <span class="socials__icon"><SocialIcon platform={l.platform} url={l.url} /></span>
+              <span class="socials__text">
+                <span class="socials__platform">{l.platform}</span>
+                <span class="socials__handle">{l.handle || address || l.url.replace(/^https?:\/\//, '')}</span>
+              </span>
+              <span class="socials__arrow" aria-hidden="true">↗</span>
+            </a>
+            {isMail && (
+              <button type="button" class="socials__copy" data-copy={address} aria-label={`Copy ${address}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
+                  <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />
+                </svg>
+                <span class="socials__copy-label"><T text={t.copy} /></span>
+                <span class="socials__copied"><T text={t.copied} /></span>
+              </button>
+            )}
+          </li>
+        );
+      })}
     </ul>
   )}
+
+  <p class="back-home">
+    <a href="/"><span aria-hidden="true">←</span> <T text={t.backToPlate} /></a>
+  </p>
 </Sheet>
+
+<script>
+  function setup() {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      if (btn.dataset.ready) return;
+      btn.dataset.ready = '1';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy || '');
+        } catch {
+          // older browsers: select a temporary field and copy
+          const ta = Object.assign(document.createElement('textarea'), { value: btn.dataset.copy || '' });
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        btn.classList.add('is-copied');
+        setTimeout(() => btn.classList.remove('is-copied'), 1600);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>
