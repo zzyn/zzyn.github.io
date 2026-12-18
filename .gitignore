@@ -51,4 +51,5 @@ dist
 # chat worker
 chat-worker/node_modules
 chat-worker/.wrangler
+chat-worker/.cloudflare
 .dev.vars

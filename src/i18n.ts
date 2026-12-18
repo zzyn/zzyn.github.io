@@ -26,6 +26,10 @@ export const t = {
     zh: '每天一卦，人人相同。权当一次静心的提示，而非预言。',
   },
   chatError: { en: 'Something went wrong. Please try again.', zh: '出了点问题，请再试一次。' },
+  chatQuota: {
+    en: "I've talked a lot today and used up my free quota — come back tomorrow?",
+    zh: '今天聊得有点多，免费额度用完了，明天再来吧。',
+  },
 } satisfies Record<string, Text>;
 
 export const dateText = (d: Date, style: 'short' | 'long' = 'short'): Text => ({

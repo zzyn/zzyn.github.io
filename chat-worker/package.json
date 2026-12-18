@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
+    "cf": "^1.2.0",
     "wrangler": "^4"
   }
 }

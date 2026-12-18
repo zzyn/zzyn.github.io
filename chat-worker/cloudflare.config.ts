@@ -1,0 +1,27 @@
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+	worker: {
+		name: "zzyn-chat",
+		compatibilityDate: "2026-12-01",
+		entrypoint: "src/index.ts",
+		env: {
+			SITE_URL: bindings.text("https://zzyn.github.io"),
+			ALLOWED_ORIGINS: bindings.text("https://zzyn.github.io,http://localhost:4321,http://127.0.0.1:4321"),
+			// chat model: Workers AI (free daily quota, no key). Set CHAT_PROVIDER to "deepseek"
+			// and add the DEEPSEEK_API_KEY secret to use DeepSeek's API instead.
+			CHAT_PROVIDER: bindings.text("workers-ai"),
+			CHAT_MODEL: bindings.text("@cf/qwen/qwen3.8-27b"),
+			AI: bindings.ai({ dev: { remote: true } }),
+			DEEPSEEK_MODEL: bindings.text("deepseek-chat"),
+			DEEPSEEK_BASE_URL: bindings.text("https://api.deepseek.com"),
+			RATE_LIMITER: bindings.rateLimit({
+				namespace: "1001",
+				simple: {
+					limit: 20,
+					period: 60,
+				},
+			}),
+		},
+	},
+});

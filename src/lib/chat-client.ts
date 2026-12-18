@@ -3,7 +3,8 @@
 
 type Role = 'user' | 'assistant';
 type Msg = { role: Role; content: string };
-type Config = { endpoint: string; offline: { en: string; zh: string }; error: { en: string; zh: string } };
+type Text = { en: string; zh: string };
+type Config = { endpoint: string; offline: Text; error: Text; quota: Text };
 
 const KEY = 'chat-history';
 const lang = () => (document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en');
@@ -107,7 +108,10 @@ export function initChat() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ messages: history.slice(-12), lang: lang() }),
       });
-      if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok || !res.body) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(body.error === 'quota' ? 'quota' : `HTTP ${res.status}`);
+      }
 
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = '';
@@ -141,7 +145,8 @@ export function initChat() {
       history.push({ role: 'assistant', content: text });
       save();
     } catch (err) {
-      const fallback = (err as Error).message === 'offline' ? config.offline : config.error;
+      const reason = (err as Error).message;
+      const fallback = reason === 'offline' ? config.offline : reason === 'quota' ? config.quota : config.error;
       reply.classList.remove('is-typing');
       reply.classList.add('is-error');
       reply.innerHTML = renderMarkdown(text ? `${text}\n\n_${fallback[lang()]}_` : fallback[lang()]);

@@ -4,10 +4,9 @@ export const site = {
   title: 'Zack Zou',
   url: 'https://zzyn.github.io',
 
-  // Chat: the public URL of the Cloudflare Worker in chat-worker/ (DeepSeek behind it),
-  // e.g. 'https://zzyn-chat.<you>.workers.dev'. Can also come from PUBLIC_CHAT_ENDPOINT.
-  // Leave empty to show the chat as "not connected yet".
-  chatEndpoint: (import.meta.env.PUBLIC_CHAT_ENDPOINT as string | undefined) || '',
+  // Chat: the public URL of the Cloudflare Worker in chat-worker/ (Workers AI behind it).
+  // PUBLIC_CHAT_ENDPOINT overrides it; set it to '' to show the chat as "not connected yet".
+  chatEndpoint: (import.meta.env.PUBLIC_CHAT_ENDPOINT as string | undefined) || 'https://zzyn-chat.zzyn125.workers.dev',
 
   googleAnalytics: '', // e.g. 'G-XXXXXXX'; leave blank to disable
 };
