@@ -1,9 +1,9 @@
 ---
 headline:
-  en: Full-stack engineer and designer, building quietly.
-  zh: 全栈工程师，也做设计；安静地做东西。
+  en: AI builder and AI architect, building quietly.
+  zh: AI 构建者与 AI 架构师；安静地做东西。
 ---
-I'm Zack Zou — a full-stack engineer who also designs.
+I'm Zack Zou — an AI builder and AI architect.
 
 Most of what I build lives on [GitHub](https://github.com/zzyn): small web apps, infrastructure tooling, and this site. Lately a lot of my reading goes into AI coding agents and the harnesses around them — how tools like Claude Code are put together, how agents are run, managed and evaluated — along with retrieval and RAG, search and recommender systems, and running things on Kubernetes.
 

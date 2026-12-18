@@ -43,6 +43,11 @@ export async function getRecs() {
 export const writingHref = (w: { id: string; data: { url: string } }) => w.data.url || `/writings/${w.id}/`;
 
 const plain = (s: string) =>
-  s.replace(/<[^>]+>/g, ' ').replace(/[#>*_`~\[\]()]/g, '').replace(/\s+/g, ' ').trim();
+  s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text, url) => (url.startsWith('mailto:') ? `${text} (${url.slice(7)})` : `${text} (${url})`))
+    .replace(/[#>*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 export const readingMinutes = (body = '') => Math.max(1, Math.round(plain(body).length / 500));
 export const plainText = plain;
