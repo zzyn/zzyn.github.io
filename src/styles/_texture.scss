@@ -1,0 +1,35 @@
+@use 'config' as *;
+
+// Grain: an SVG noise tile thresholded into sparse dots, tinted per surface.
+@function grain($r, $g, $b, $density: 1.45) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 #{$r} 0 0 0 0 #{$g} 0 0 0 0 #{$b} 0 0 0 -3 #{$density}'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.night {
+  background: $ink;
+  color: $paper;
+}
+.paper {
+  background: $paper;
+  color: $ink;
+}
+
+.night::before,
+.paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.night::before { background-image: grain(.73, .73, .99, 1.5); opacity: .4; }
+.paper::before { background-image: grain(.14, .11, .8, 1.45); opacity: .22; }
+
+// a wobbly hand-drawn horizontal rule
+@mixin wavy-line($color: currentColor, $weight: 2.5px) {
+  content: "";
+  display: block;
+  border-top: $weight solid $color;
+  filter: url(#rough);
+}
+.wavy-rule { display: block; height: 0; &::before { @include wavy-line; } }

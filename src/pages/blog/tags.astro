@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import GroupedPosts from '../../components/GroupedPosts.astro';
+import { getPosts, groupBy } from '../../lib/posts';
+const groups = groupBy(await getPosts(), 'tags');
+---
+<Base title="Tags">
+  <GroupedPosts title="tags" groups={groups} />
+</Base>

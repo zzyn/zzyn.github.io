@@ -1,0 +1,24 @@
+// Ink & paper — a single blue ink on grainy paper, hand-drawn lines.
+$ink:       #231ccb;
+$ink-2:     #3b35dc;
+$ink-deep:  #1a1594;
+$paper:     #fefefe;
+$speck:     #babafc;
+$wash:      rgba($ink, .07);
+
+$font-serif: "Young Serif", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+$font-read:  "Literata", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+$font-mono:  "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+$spring: cubic-bezier(.34, 1.56, .64, 1);
+$settle: cubic-bezier(.25, 1, .5, 1);
+
+$measure: 44rem;   // reading width
+$wide:    74rem;   // page width
+
+:root {
+  --ink: #{$ink};
+  --ink-deep: #{$ink-deep};
+  --paper: #{$paper};
+  --speck: #{$speck};
+}

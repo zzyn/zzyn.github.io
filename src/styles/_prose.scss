@@ -1,0 +1,137 @@
+@use 'config' as *;
+@use 'texture' as *;
+
+.post-head {
+  max-width: $measure + 8rem;
+  padding: clamp(3rem, 8vw, 6rem) 0 2rem;
+}
+.post-head__meta {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: .95rem;
+  span { font-weight: 400; color: $ink-deep; }
+}
+.post-head__title {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.05;
+}
+.post-head__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.5rem 0 0;
+}
+
+.prose {
+  max-width: $measure;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: $ink-deep;
+
+  > :first-child { margin-top: 0; }
+
+  p, ul, ol, dl, table, pre, blockquote, figure { margin: 0 0 1.3rem; }
+
+  h1, h2, h3, h4, h5, h6 { color: $ink; margin: 2.6rem 0 1rem; }
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  h3 { font-size: 1.4rem; }
+  h4, h5, h6 { font-size: 1.15rem; }
+
+  a {
+    color: $ink;
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 4px;
+    &:hover { background: $wash; border-radius: 3px; }
+  }
+
+  strong { color: $ink; font-weight: 600; }
+
+  ul, ol { padding-left: 1.4rem; }
+  li { margin-bottom: .3rem; }
+  li::marker { color: $ink; }
+
+  blockquote {
+    position: relative;
+    margin-left: 0;
+    padding: .2rem 0 .2rem 1.4rem;
+    font-style: italic;
+    color: $ink;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      border-left: 3px solid $ink;
+      filter: url(#rough);
+    }
+    p:last-child { margin-bottom: 0; }
+  }
+
+  hr {
+    border: 0;
+    margin: 2.6rem 0;
+    &::before { @include wavy-line($speck, 2.5px); }
+  }
+
+  img { display: block; height: auto; margin: 2rem auto; border-radius: 6px; }
+
+  code {
+    font-family: $font-mono;
+    font-size: .86em;
+    padding: .1em .35em;
+    background: $wash;
+    color: $ink;
+    border-radius: 4px;
+  }
+  pre {
+    overflow-x: auto;
+    padding: 1.1rem 1.3rem;
+    font-size: .85rem;
+    line-height: 1.6;
+    background: rgba($ink, .045);
+    border-radius: 12px;
+    code { padding: 0; background: none; font-size: inherit; color: $ink-deep; }
+  }
+  .highlight { margin-bottom: 1.3rem; pre { margin: 0; } }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+  th, td { padding: .5rem .7rem; text-align: left; border-bottom: 1.5px solid $speck; }
+  th { font-family: $font-serif; font-weight: 400; color: $ink; border-bottom: 2.5px solid $ink; }
+
+  abbr { text-decoration: underline dotted; }
+  del { opacity: .6; }
+  ins { text-decoration: none; background: $wash; }
+
+  .lead { font-size: 1.25rem; color: $ink; }
+
+  .message {
+    margin-bottom: 1.6rem;
+    padding: 1rem 1.2rem;
+    background: $wash;
+    border-radius: 18px 10px 20px 8px / 10px 20px 8px 18px;
+    color: $ink;
+  }
+}
+
+// Shiki "css-variables" theme, tinted in ink so code stays monochrome blue
+.prose pre.astro-code {
+  --astro-code-foreground: #{$ink-deep};
+  --astro-code-background: #{rgba($ink, .045)};
+  --astro-code-token-keyword: #{$ink};
+  --astro-code-token-constant: #{$ink-2};
+  --astro-code-token-string: #6a64e8;
+  --astro-code-token-string-expression: #6a64e8;
+  --astro-code-token-comment: #8f8cd8;
+  --astro-code-token-function: #{$ink};
+  --astro-code-token-parameter: #{$ink-deep};
+  --astro-code-token-punctuation: #5450c0;
+  --astro-code-token-link: #{$ink};
+  font-weight: 400;
+  span[style*="font-style: italic"] { font-style: italic; }
+}

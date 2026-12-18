@@ -1,0 +1,23 @@
+---
+import PostRow from './PostRow.astro';
+import { slugify, type Post } from '../lib/posts';
+interface Props { title: string; groups: [string, Post[]][] }
+const { title, groups } = Astro.props;
+---
+<header class="page-head">
+  <h1 class="page-head__title">{title}</h1>
+  <p class="cloud">
+    {groups.map(([name, posts]) => (
+      <a class="pill pill--big" href={`#${slugify(name)}`}>{name} <sup>{posts.length}</sup></a>
+    ))}
+  </p>
+</header>
+
+{groups.length === 0 && <p class="prose">Nothing here yet.</p>}
+
+{groups.map(([name, posts]) => (
+  <section class="year" id={slugify(name)}>
+    <h2 class="year__title">{name}</h2>
+    {posts.map((post) => <PostRow post={post} />)}
+  </section>
+))}

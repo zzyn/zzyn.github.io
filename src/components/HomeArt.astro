@@ -1,0 +1,68 @@
+---
+---
+{/* Original crayon-style scene: moonlight, far mountains, a hill with a lone pine */}
+<svg class="scene" viewBox="0 0 800 800" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+  {/* moonlight falling toward the title */}
+  <g class="scene__beam">
+    <path d="M500 150 L-900 330 L-900 640 L520 270 Z" fill="var(--paper)" opacity=".2" filter="url(#stipple)"/>
+    <path d="M500 170 L-900 380 L-900 560 L515 250 Z" fill="var(--paper)" opacity=".12" filter="url(#stipple)"/>
+  </g>
+
+  {/* stars */}
+  <g class="scene__stars" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" filter="url(#rough-fine)">
+    <path d="M330 40v40M310 60h40"/>
+    <path d="M745 300v24M733 312h24" stroke-width="3"/>
+  </g>
+  <g fill="var(--paper)">
+    <circle cx="260" cy="170" r="5"/>
+    <circle cx="770" cy="90" r="4"/>
+    <circle cx="420" cy="120" r="3"/>
+    <circle cx="700" cy="420" r="3.5"/>
+  </g>
+
+  {/* moon */}
+  <g class="scene__moon">
+    <circle cx="560" cy="200" r="108" fill="var(--paper)" opacity=".12"/>
+    <circle cx="560" cy="200" r="84" fill="var(--paper)" filter="url(#rough)"/>
+    <circle cx="560" cy="200" r="84" fill="var(--speck)" opacity=".55" filter="url(#stipple)"/>
+    <g fill="none" stroke="var(--speck)" stroke-width="5" stroke-linecap="round" filter="url(#rough-fine)">
+      <circle cx="530" cy="178" r="15"/>
+      <circle cx="590" cy="232" r="10"/>
+      <circle cx="586" cy="168" r="6"/>
+    </g>
+  </g>
+
+  {/* far mountains */}
+  <path d="M0 800 L190 410 L260 470 L360 350 L470 470 L540 420 L660 520 L800 450 L800 800 Z"
+        fill="var(--speck)" opacity=".35" filter="url(#rough)"/>
+  <path d="M190 410 L215 445 L240 440 M360 350 L392 392 L420 386" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" opacity=".7" filter="url(#rough-fine)"/>
+
+  {/* hill */}
+  <g class="scene__hill">
+    <path d="M10 860 C 130 650, 380 560, 840 590 L840 860 Z" fill="var(--paper)" filter="url(#rough)"/>
+    <path d="M10 860 C 130 650, 380 560, 840 590 L840 860 Z" fill="var(--speck)" opacity=".6" filter="url(#stipple)"/>
+    <g fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" filter="url(#rough)">
+      <path d="M230 760 C 290 720, 340 700, 400 690"/>
+      <path d="M300 790 C 360 760, 420 744, 470 738"/>
+      <path d="M600 680 C 660 676, 720 682, 780 694"/>
+    </g>
+  </g>
+
+  {/* lone pine, ink-painting style */}
+  <g class="scene__pine" filter="url(#rough-fine)">
+    <ellipse cx="560" cy="612" rx="46" ry="9" fill="var(--ink)" opacity=".22"/>
+    <g fill="none" stroke="var(--ink)" stroke-linecap="round">
+      <path d="M556 612 C 546 566, 576 528, 558 478 C 548 446, 568 422, 562 398" stroke-width="12"/>
+      <path d="M560 526 C 590 516, 618 502, 640 486" stroke-width="6"/>
+      <path d="M556 478 C 532 468, 512 454, 494 440" stroke-width="6"/>
+      <path d="M554 560 C 540 552, 528 544, 516 534" stroke-width="5"/>
+    </g>
+    <g fill="var(--ink)">
+      <ellipse cx="562" cy="394" rx="54" ry="16"/>
+      <ellipse cx="572" cy="378" rx="30" ry="10"/>
+      <ellipse cx="646" cy="480" rx="50" ry="14"/>
+      <ellipse cx="488" cy="434" rx="44" ry="13"/>
+      <ellipse cx="512" cy="530" rx="34" ry="11"/>
+    </g>
+  </g>
+</svg>
