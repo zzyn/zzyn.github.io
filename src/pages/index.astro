@@ -44,12 +44,14 @@ const profile = await getProfile();
       const point = (k: number | null) => {
         stage.querySelectorAll('.astrolabe__trigram.is-lit').forEach((n) => n.classList.remove('is-lit'));
         if (k === null) return stage.classList.remove('is-pointing');
-        // shortest rotation that brings trigram k (at k·45°) to 0°
-        const target = -k * 45;
+        // shortest rotation that brings trigram k from its plate position round to the
+        // left (270° clockwise from the top), where the menu is
+        const el = stage.querySelector<SVGGElement>(`.astrolabe__trigram[data-trigram="${k}"]`);
+        const target = 270 - Number(el?.dataset.angle ?? 0);
         const delta = ((((target - turn) % 360) + 540) % 360) - 180;
         turn += delta;
         ring?.style.setProperty('--turn', `${turn}deg`);
-        stage.querySelector(`.astrolabe__trigram[data-trigram="${k}"]`)?.classList.add('is-lit');
+        el?.classList.add('is-lit');
         stage.classList.add('is-pointing');
       };
       stage.querySelectorAll<HTMLAnchorElement>('.menu__link').forEach((a) => {

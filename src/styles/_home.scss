@@ -22,23 +22,25 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   @media (max-width: 48rem) { padding-left: 4.4rem; align-items: flex-end; }
 }
 
-/* ---------- astrolabe ---------- */
+/* ---------- astrolabe (罗盘) ---------- */
 
+// the whole plate is always on screen: right half on desktop, above the text on phones
 .stage__art {
   position: absolute;
   top: 50%;
-  right: max(-30vh, -20vw);
-  width: min(100vh, 66vw);
+  right: clamp(1rem, 4vw, 5rem);
+  width: min(88vh, 50vw);
   aspect-ratio: 1;
-  transform: translateY(-48%);
+  transform: translateY(-50%);
   pointer-events: none;
   animation: fade-in 2s $settle backwards;
 
   @media (max-width: 48rem) {
-    top: 30%;
-    right: -45vw;
-    width: 130vw;
-    opacity: .55;
+    top: max(4.5rem, 6vh);
+    right: 50%;
+    width: min(88vw, 46vh);
+    transform: translateX(50%);
+    opacity: .7;
   }
 }
 @keyframes fade-in { from { opacity: 0; } }
@@ -48,16 +50,35 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   height: 100%;
   overflow: visible;
 
-  circle, line { fill: none; stroke: $bone; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+  circle, line, polygon, .grid { fill: none; stroke: $bone; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .no-stroke { stroke: none; }
   .faint { stroke-opacity: .28; }
+  .faintest { stroke-opacity: .16; }
+  .grid { stroke-opacity: .45; }
   .dot { fill: $bone; stroke: none; fill-opacity: .55; }
 
-  .astrolabe__ticks,
-  .astrolabe__inner,
-  .astrolabe__trigrams { transform-origin: 500px 500px; transform-box: view-box; }
+  .glyph {
+    fill: $bone;
+    font-family: $font-zh;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .glyph--zhi { font-size: 30px; font-weight: 600; fill-opacity: .82; }
+  .glyph--gan { font-size: 22px; fill-opacity: .62; }
+  .glyph--men { font-size: 17px; letter-spacing: 2px; fill-opacity: .6; }
+  .glyph--wx  { font-size: 22px; font-weight: 600; fill-opacity: .75; }
+  .glyph--num { font-family: $font-display; font-size: 20px; fill-opacity: .55; }
 
-  .astrolabe__ticks { opacity: .55; animation: turn 240s linear infinite; }
-  .astrolabe__inner { opacity: .6; animation: turn 360s linear infinite reverse; }
+  // every ring turns on its own, slowly, some against the others
+  .ring, .astrolabe__trigrams, .astrolabe__core { transform-origin: 500px 500px; transform-box: view-box; }
+  .ring--ticks  { opacity: .6; animation: turn 300s linear infinite; }
+  .ring--zhi    { animation: turn 240s linear infinite reverse; }
+  .ring--gan    { animation: turn 180s linear infinite; }
+  .ring--men    { animation: turn 150s linear infinite reverse; }
+  .ring--terms  { opacity: .8; animation: turn 420s linear infinite; }
+  .ring--wuxing { animation: turn 200s linear infinite reverse; }
+  .ring--luoshu { animation: turn 360s linear infinite; }
+  .astrolabe__core { animation: turn 40s linear infinite; }
 
   .astrolabe__trigrams {
     transform: rotate(var(--turn, 0deg));
@@ -65,18 +86,20 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   }
   .astrolabe__trigram rect {
     fill: $bone;
-    fill-opacity: .7;
+    fill-opacity: .72;
     transition: fill .35s $settle, fill-opacity .35s $settle;
   }
   .astrolabe__trigram.is-lit rect { fill: $cinnabar; fill-opacity: 1; }
 
-  .astrolabe__disc  { fill: rgba($bone, .06); stroke: rgba($bone, .5); }
-  .astrolabe__point { fill: $cinnabar; stroke: none; animation: breathe 5s ease-in-out infinite; transform-origin: 500px 500px; transform-box: view-box; }
-  .astrolabe__beam  { opacity: .35; transition: opacity .6s $settle; }
+  .core-yang  { fill: $bone; stroke: none; }
+  .core-yin   { fill: $xuan; stroke: none; }
+  .core-point { fill: $cinnabar; stroke: none; }
+  .astrolabe__core > circle:first-child { stroke: $bone; stroke-width: 1; }
+
+  .astrolabe__beam { opacity: .35; transition: opacity .6s $settle; }
 }
 .stage.is-pointing .astrolabe__beam { opacity: .8; }
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes breathe { 50% { transform: scale(1.6); opacity: .6; } }
 
 /* ---------- hello + menu (after the reference layout) ---------- */
 
