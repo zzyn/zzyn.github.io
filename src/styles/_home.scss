@@ -76,6 +76,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
     stroke-opacity: .85;
   }
   .xiu-scroll__group { font-size: 9px; letter-spacing: 3px; fill: $bone; fill-opacity: .28; }
+  .xiu-scroll__lodge { transition: opacity 1.2s $settle; }
+  .xiu-scroll__lodge.is-below { opacity: .38; } // under the horizon right now
+  .xiu-scroll__meridian { stroke: $cinnabar; stroke-opacity: .8; stroke-width: 1.5; }
 }
 
 /* ---------- astrolabe (罗盘) ---------- */
