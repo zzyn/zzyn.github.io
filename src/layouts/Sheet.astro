@@ -43,6 +43,9 @@ const sheetIn = {
         {current && <Trigram index={current.trigram} class="head__glyph" />}
       </header>
       <slot />
+      <p class="back-home">
+        <a href="/"><span aria-hidden="true">←</span> <T text={t.backToPlate} /></a>
+      </p>
     </main>
 
     <footer class="sheet__foot">
