@@ -1,0 +1,53 @@
+---
+// 时家奇门 for the current 时辰: a 九宫 board, south up. Filled in the browser
+// (src/lib/qimen-render.ts) so it follows the clock; 拆补法, Beijing time.
+import T from './T.astro';
+import { PALACE_NAME } from '../lib/qimen';
+
+const NUM = '一二三四五六七八九';
+const ROWS = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
+---
+<section class="qimen" data-qimen>
+  <header class="qimen__head">
+    <h2 class="qimen__title"><T en="Qimen Dunjia · this hour" zh="时家奇门 · 此时" /></h2>
+    <p class="qimen__meta"><span data-qm-time>&nbsp;</span></p>
+    <p class="qimen__pillars" data-qm-pillars>&nbsp;</p>
+    <p class="qimen__ju" data-qm-ju>&nbsp;</p>
+  </header>
+
+  <div class="qimen__board" role="table" aria-label="奇门九宫">
+    {ROWS.flat().map((p) => (
+      <div class:list={['qimen__cell', { 'qimen__cell--center': p === 5 }]} data-cell={p} role="cell">
+        <span class="qimen__palace">{PALACE_NAME[p]}{NUM[p - 1]}</span>
+        {p === 5 ? (
+          <span class="qimen__earth qimen__earth--center" data-earth>&nbsp;</span>
+        ) : (
+          <>
+            <span class="qimen__god" data-god>&nbsp;</span>
+            <span class="qimen__star" data-star>&nbsp;</span>
+            <span class="qimen__heaven" data-heaven>&nbsp;</span>
+            <span class="qimen__door" data-door>&nbsp;</span>
+            <span class="qimen__earth" data-earth>&nbsp;</span>
+          </>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <p class="qimen__note">
+    <T
+      en="Turning-plate Qimen by the chaibu method, on Beijing time; it redraws itself each double-hour. Top right of each palace is the heaven-plate stem, bottom right the earth-plate stem."
+      zh="转盘奇门，拆补法，按北京时间起局，每个时辰自动重排。各宫右上为天盘干，右下为地盘干。"
+    />
+  </p>
+</section>
+
+<script>
+  import { everyHour, renderBoard } from '../lib/qimen-render';
+  let stop: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-qimen]');
+    if (root) stop = everyHour((c) => renderBoard(root, c));
+  });
+</script>

@@ -146,3 +146,21 @@
 .empty__hint { font-size: .9rem; color: $cinnabar; }
 
 .lead { font-size: 1.3rem; }
+
+// phones: name + close on one row, the eight tabs on a second, swipeable row
+@media (max-width: 40rem) {
+  .bar { gap: .35rem 1rem; padding: 12px calc(14px + 58px) 8px 1rem; }
+  .bar__home { font-size: 1.2rem; }
+  .bar__close { width: 34px; height: 34px; }
+  .bar__tabs {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-14px - 58px) 0 -1rem;
+    padding: 0 1rem .2rem;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .tab { flex: none; padding: .25rem .7rem .3rem; font-size: .95rem; }
+}

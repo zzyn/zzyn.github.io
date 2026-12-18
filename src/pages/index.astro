@@ -98,4 +98,15 @@ const profile = await getProfile();
     }
     document.addEventListener('astro:page-load', setup);
   </script>
+
+  <script>
+    // the plate's 奇门 ring follows the current 时辰 (Beijing time)
+    import { everyHour, renderPlate } from '../lib/qimen-render';
+    let stop: (() => void) | undefined;
+    document.addEventListener('astro:page-load', () => {
+      stop?.();
+      const plate = document.querySelector('.astrolabe');
+      if (plate) stop = everyHour((c) => renderPlate(plate, c));
+    });
+  </script>
 </Base>

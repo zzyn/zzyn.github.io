@@ -226,3 +226,55 @@
   color: $ink;
 }
 .oracle__note { margin: 3rem 0 0; font-size: .9rem; color: $ink-3; }
+
+/* 时家奇门 board (观象 page) */
+.qimen { max-width: 56rem; margin-top: 5rem; padding-top: 3rem; border-top: 1px solid $hair; }
+.qimen__title { @include bilingual-display; font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+.qimen__meta { margin: .6rem 0 0; color: $ink-3; font-size: .9rem; font-style: italic; }
+.qimen__pillars { margin: .4rem 0 0; font-family: $font-zh; font-size: 1.15rem; letter-spacing: .08em; color: $ink; }
+.qimen__ju { margin: .3rem 0 0; font-family: $font-zh; font-size: .98rem; color: $ink-2; letter-spacing: .03em; }
+
+.qimen__board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.8rem;
+  border: 1px solid $ink;
+  max-width: 34rem;
+  opacity: 0;
+  transition: opacity .5s $settle;
+  .qimen.is-ready & { opacity: 1; }
+}
+.qimen__cell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr 1fr;
+  gap: .15rem .4rem;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: .55rem .65rem;
+  border: 1px solid rgba($ink, .25);
+  font-family: $font-zh;
+  transition: background-color .3s $settle;
+
+  &.is-zhifu { background: rgba($cinnabar, .07); }
+  &.is-zhifu .qimen__god { color: $cinnabar; }
+  &.is-zhishi .qimen__door { color: $cinnabar; }
+}
+.qimen__palace { position: absolute; right: .45rem; bottom: .3rem; font-size: .7rem; color: $ink-3; letter-spacing: .1em; }
+.qimen__god { grid-column: 1 / -1; font-size: .85rem; color: $ink-2; letter-spacing: .1em; }
+.qimen__star { align-self: center; font-size: clamp(1rem, 2.4vw, 1.3rem); font-weight: 600; color: $ink; }
+.qimen__heaven { align-self: center; font-size: clamp(1rem, 2.4vw, 1.25rem); color: $ink; }
+.qimen__door { align-self: start; font-size: clamp(.95rem, 2.2vw, 1.2rem); color: $ink-2; }
+.qimen__earth { align-self: start; font-size: clamp(1rem, 2.4vw, 1.25rem); color: $ink-3; }
+.qimen__cell--center { display: grid; place-items: center; background: rgba($ink, .03); }
+.qimen__earth--center { font-size: 1.4rem; color: $ink-2; }
+.qimen__note { margin: 1rem 0 0; font-size: .85rem; color: $ink-3; max-width: 34rem; }
+
+@media (max-width: 40rem) {
+  .qimen__cell { padding: .4rem .45rem; gap: .1rem .2rem; }
+  .qimen__god { font-size: .72rem; letter-spacing: .05em; }
+  .qimen__star, .qimen__heaven, .qimen__earth { font-size: .92rem; }
+  .qimen__door { font-size: .86rem; }
+  .qimen__palace { font-size: .62rem; right: .3rem; bottom: .2rem; }
+}

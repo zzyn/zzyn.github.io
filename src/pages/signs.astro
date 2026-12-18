@@ -5,6 +5,7 @@ import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
 import { HEXAGRAMS, TRIGRAM_NATURE } from '../lib/hexagrams';
 import { TRIGRAMS } from '../lib/trigrams';
+import QimenBoard from '../components/QimenBoard.astro';
 import { t } from '../i18n';
 
 const data = { hexagrams: HEXAGRAMS, trigrams: TRIGRAMS.map((tg, i) => ({ ...tg, ...TRIGRAM_NATURE[i] })) };
@@ -27,6 +28,8 @@ const data = { hexagrams: HEXAGRAMS, trigrams: TRIGRAMS.map((tg, i) => ({ ...tg,
 
     <p class="oracle__note"><T text={t.oracleNote} /></p>
   </section>
+
+  <QimenBoard />
 
   <script type="application/json" data-oracle-data set:html={JSON.stringify(data)} />
 

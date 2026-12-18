@@ -1,6 +1,6 @@
 ---
 // A full line-drawn compass plate (罗盘), south at the top (南上北下), outside → in:
-//   六十四卦 · 二十八星宿 · 十二地支 · 二十四山 · 先天八卦 · 奇门八门 · 二十四节气 · 阴阳五行 · 洛书九宫 · 太极
+//   六十四卦 · 二十八星宿 · 十二地支 · 二十四山 · 先天八卦 · 奇门(九星·八门·八神) · 二十四节气 · 阴阳五行 · 洛书九宫 · 太极
 // Each ring drifts at its own pace. Hovering a menu item turns the trigram ring
 // (CSS var --turn) so that section's trigram faces the menu, and lights it.
 import { TRIGRAMS } from '../lib/trigrams';
@@ -36,8 +36,13 @@ const ZHI = ['午', '未', '申', '酉', '戌', '亥', '子', '丑', '寅', '卯
 const SHAN = '午丁未坤申庚酉辛戌乾亥壬子癸丑艮寅甲卯乙辰巽巳丙'.split('');
 const GAN = new Set('甲乙丙丁庚辛壬癸'.split(''));
 
-// 奇门八门 on their 后天 directions, clockwise from the top (south)
-const MEN = ['景门', '死门', '惊门', '开门', '休门', '生门', '伤门', '杜门'];
+// 奇门遁甲: rendered as 阳遁一局 伏吟 (every piece at home); in the browser,
+// src/lib/qimen-render.ts replaces it with the chart for the current 时辰 (Beijing time).
+// Clockwise from the top (south): 离 坤 兑 乾 坎 艮 震 巽.
+const PALACES = [9, 2, 7, 6, 1, 8, 3, 4];
+const MEN = ['景门', '死门', '惊门', '开门', '休门', '生门', '伤门', '杜门']; // 八门 (人盘)
+const XING = ['天英', '天芮', '天柱', '天心', '天蓬', '天任', '天冲', '天辅']; // 九星 (天盘); 天禽 lodges with 天芮 in 坤
+const SHEN = ['白虎', '玄武', '九地', '九天', '值符', '螣蛇', '太阴', '六合']; // 八神 (神盘), 阳遁 from 值符 at 坎
 // 先天八卦 positions (degrees clockwise from the top): 乾南 坤北 离东 坎西 …
 const XIANTIAN: Record<string, number> = { 乾: 0, 巽: 45, 坎: 90, 艮: 135, 坤: 180, 震: 225, 离: 270, 兑: 315 };
 // 五行 in their generating cycle, 火 at the top (south)
@@ -46,9 +51,9 @@ const WUXING = ['火', '土', '金', '水', '木'];
 const LUOSHU = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
 
 const terms = Array.from({ length: 24 }, (_, i) => i * 15 + 7.5);
-const wx = WUXING.map((name, i) => ({ name, ...at(196, i * 72), inner: at(172, i * 72) }));
+const wx = WUXING.map((name, i) => ({ name, ...at(188, i * 72), inner: at(166, i * 72) }));
 const star = [0, 2, 4, 1, 3].map((i) => `${wx[i].inner.x},${wx[i].inner.y}`).join(' ');
-const cell = 58;
+const cell = 54;
 ---
 <svg class="astrolabe" viewBox="0 0 1000 1000" aria-hidden="true">
   <defs>
@@ -134,25 +139,29 @@ const cell = 58;
     ))}
   </g>
 
-  {/* 奇门八门 */}
+  {/* 奇门遁甲: 九星 · 八门 · 八神, one sector per palace */}
   <g class="ring ring--men">
-    <circle cx={C} cy={C} r="284" />
-    <circle cx={C} cy={C} r="244" class="faint" />
-    {MEN.map((name, i) => (
-      <text class="glyph glyph--men" transform={`rotate(${i * 45} ${C} ${C})`} x={C} y={C - 264}>{name}</text>
+    <circle cx={C} cy={C} r="290" />
+    <circle cx={C} cy={C} r="226" class="faint" />
+    {MEN.map((_, i) => (
+      <g class="qimen-sector" data-palace={PALACES[i]} transform={`rotate(${i * 45} ${C} ${C})`}>
+        <text class="glyph glyph--xing" data-star x={C} y={C - 276}>{XING[i]}</text>
+        <text class="glyph glyph--men" data-door x={C} y={C - 257}>{MEN[i]}</text>
+        <text class="glyph glyph--shen" data-god x={C} y={C - 238}>{SHEN[i]}</text>
+      </g>
     ))}
-    {MEN.map((_, i) => <line {...spoke(244, 284, i * 45 + 22.5)} class="faint" />)}
+    {MEN.map((_, i) => <line {...spoke(226, 290, i * 45 + 22.5)} class="faint" />)}
   </g>
 
   {/* 二十四节气 */}
   <g class="ring ring--terms">
-    {terms.map((a, i) => { const p = at(232, a); return <circle cx={p.x} cy={p.y} r={i % 6 === 2 ? 3.4 : 1.9} class="dot" />; })}
-    <circle cx={C} cy={C} r="220" class="faint" />
+    {terms.map((a, i) => { const p = at(217, a); return <circle cx={p.x} cy={p.y} r={i % 6 === 2 ? 3.2 : 1.8} class="dot" />; })}
+    <circle cx={C} cy={C} r="208" class="faint" />
   </g>
 
   {/* 阴阳五行: 相生 around the circle, 相克 along the star */}
   <g class="ring ring--wuxing">
-    <circle cx={C} cy={C} r="172" class="faint" />
+    <circle cx={C} cy={C} r="166" class="faint" />
     <polygon points={star} class="faintest" />
     {wx.map((p) => <text class="glyph glyph--wx" x={p.x} y={p.y}>{p.name}</text>)}
   </g>

@@ -135,9 +135,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   .glyph--xiu  { font-size: 21px; fill-opacity: .7; }
   .glyph--zhi  { font-size: 26px; font-weight: 600; fill-opacity: .85; }
   .glyph--shan { font-size: 18px; font-weight: 600; fill-opacity: .8; &.is-gan { font-weight: 400; fill-opacity: .5; } }
-  .glyph--men  { font-size: 15px; letter-spacing: 2px; fill-opacity: .6; }
-  .glyph--wx   { font-size: 21px; font-weight: 600; fill-opacity: .75; }
-  .glyph--num  { font-family: $font-display; font-size: 19px; fill-opacity: .55; }
+  .glyph--xing { font-size: 12.5px; letter-spacing: 1px; fill-opacity: .5; }
+  .glyph--men  { font-size: 15px; letter-spacing: 2px; fill-opacity: .7; }
+  .glyph--shen { font-size: 12.5px; letter-spacing: 1px; fill-opacity: .45; }
+  // the live 奇门 ring: a gentle fade as a new 时辰 rearranges it; 值符's palace in cinnabar
+  .qimen-sector .glyph { transition: opacity .35s $settle, fill .35s $settle; }
+  .qimen-sector .is-swapping { opacity: 0; }
+  .qimen-sector.is-zhifu .glyph--xing, .qimen-sector.is-zhifu .glyph--shen { fill: $cinnabar; fill-opacity: .95; }
+  .glyph--wx   { font-size: 20px; font-weight: 600; fill-opacity: .75; }
+  .glyph--num  { font-family: $font-display; font-size: 18px; fill-opacity: .55; }
 
   .ring--hex rect { fill: $bone; stroke: none; fill-opacity: .55; }
 
