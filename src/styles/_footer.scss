@@ -1,0 +1,26 @@
+@use 'config' as *;
+
+.footer {
+  position: relative;
+  z-index: 1;
+  max-width: $wide;
+  margin: 4rem auto 0;
+  padding: 0 clamp(1.2rem, 5vw, 3rem) 3rem;
+  text-align: center;
+  color: $ink;
+
+  .wavy-rule::before { border-color: $speck; }
+  p { margin: .4rem 0; }
+}
+.footer__motto {
+  padding-top: 2.2rem;
+  font-family: $font-serif;
+  font-size: 1.3rem;
+}
+.footer__links a {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 4px;
+}
+.footer__small { font-size: .8rem; color: $ink-deep; opacity: .75; }
