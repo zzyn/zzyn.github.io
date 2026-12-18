@@ -2,11 +2,12 @@
 // rebuilt on every deploy. The worker fetches this and uses it as the AI's context.
 import type { APIRoute } from 'astro';
 import {
-  getProfile, getAbout, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
+  getProfile, getAbout, getAboutZh, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
 } from '../../lib/content';
 import { site } from '../../site.config';
 
 export const GET: APIRoute = async () => {
+  const aboutZh = await getAboutZh();
   const [profile, about, socials, takes, projects, writings, journey, recs] = await Promise.all([
     getProfile(), getAbout(), getSocials(), getTakes(), getProjects(), getWritings(), getJourney(), getRecs(),
   ]);
@@ -19,12 +20,13 @@ export const GET: APIRoute = async () => {
   out.push(`# ${profile.name.en}${profile.name.zh && profile.name.zh !== profile.name.en ? ` (${profile.name.zh})` : ''}`, '');
   out.push(`Website: ${site.url}`, `Tagline: ${profile.tagline.en} / ${profile.tagline.zh}`, `Bio: ${profile.bio.en} / ${profile.bio.zh}`, '');
   section('About (from the About page)', [plainText(about.body ?? '')]);
+  if (aboutZh?.body) section('About, in Chinese (关于页中文版)', [plainText(aboutZh.body)]);
   if (profile.aiNotes.trim()) section('Notes from Zack', [profile.aiNotes.trim()]);
   section('Socials', socials.map((l) => `- ${l.platform}: ${l.handle}${l.url ? ` (${l.url})` : ''}`));
   section('Projects', projects.map((p) =>
     `- ${p.data.name}${p.data.year ? ` (${p.data.year})` : ''}: ${p.data.description || 'no description yet'}${p.data.tags.length ? ` [${p.data.tags.join(', ')}]` : ''}${p.data.url ? ` — ${p.data.url}` : ''}`));
   section('Takes', takes.map((tk) => `- "${tk.data.text}"${tk.data.date ? ` (${tk.data.date.toISOString().slice(0, 10)})` : ''}${tk.data.url ? ` — ${tk.data.url}` : ''}`));
-  section('Journey', journey.map((j) => `- ${j.data.period || j.data.start}: ${j.data.title}${j.data.place ? `, ${j.data.place}` : ''}. ${j.data.description}`));
+  section('Journey', journey.map((j) => `- ${j.data.start}–${j.data.end || 'now'}: ${j.data.role ? `${j.data.role} at ` : ''}${j.data.title}${j.data.city.en ? `, ${j.data.city.en}` : ''}.${j.data.description ? ` ${j.data.description}` : ''}`));
   section('Recommendations', recs.flatMap(([cat, items]) => items.map((r) =>
     `- [${cat}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`)));
   section('Writings', writings.map((w) => {

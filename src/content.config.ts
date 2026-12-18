@@ -74,10 +74,11 @@ const writings = defineCollection({
 const journey = defineCollection({
   loader: glob({ pattern: '*.yaml', base: `${base}/journey` }),
   schema: z.object({
-    title: z.string(),
-    period: z.string().default(''),
-    start: z.number().default(0), // year, used for ordering
-    place: z.string().default(''),
+    title: z.string(), // organisation
+    role: z.string().default(''),
+    city: bilingual.default({ en: '', zh: '' }),
+    start: z.number().default(0), // year
+    end: z.number().nullish().transform((v) => v ?? 0), // year; 0 = present
     description: z.string().default(''),
   }),
 });
@@ -98,4 +99,10 @@ const about = defineCollection({
   schema: z.object({ headline: bilingual.default({ en: '', zh: '' }) }),
 });
 
-export const collections = { profile, socials, chat, about, takes, projects, writings, journey, recs };
+// the About page body in Chinese (the headline lives in about.md)
+const aboutZh = defineCollection({
+  loader: glob({ pattern: 'about-zh.{md,mdoc}', base }),
+  schema: z.object({}),
+});
+
+export const collections = { profile, socials, chat, about, aboutZh, takes, projects, writings, journey, recs };

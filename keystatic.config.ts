@@ -17,7 +17,7 @@ export default config({
   ui: {
     brand: { name: 'Zack Zou' },
     navigation: {
-      About: ['profile', 'about', 'socials', 'chat'],
+      About: ['profile', 'about', 'aboutZh', 'socials', 'chat'],
       Sections: ['takes', 'projects', 'writings', 'journey', 'recs'],
     },
   },
@@ -46,6 +46,19 @@ export default config({
         headline: bilingual('Headline', true),
         content: fields.markdoc({
           label: 'Body',
+          extension: 'md',
+          options: { image: { directory: 'public/img/about', publicPath: '/img/about/' } },
+        }),
+      },
+    }),
+    aboutZh: singleton({
+      label: 'About page · 中文',
+      path: 'src/content/about-zh',
+      format: { contentField: 'content' },
+      entryLayout: 'content',
+      schema: {
+        content: fields.markdoc({
+          label: '正文',
           extension: 'md',
           options: { image: { directory: 'public/img/about', publicPath: '/img/about/' } },
         }),
@@ -139,12 +152,13 @@ export default config({
       path: 'src/content/journey/*',
       slugField: 'title',
       format: { data: 'yaml' },
-      columns: ['title', 'period'],
+      columns: ['title', 'role', 'start'],
       schema: {
-        title: fields.slug({ name: { label: 'Title' } }),
-        period: fields.text({ label: 'Period', description: 'e.g. 2019 — 2022' }),
-        start: fields.integer({ label: 'Start year', description: 'Used for ordering.' }),
-        place: fields.text({ label: 'Place / organisation' }),
+        title: fields.slug({ name: { label: 'Organisation' } }),
+        role: fields.text({ label: 'Role' }),
+        city: bilingual('City'),
+        start: fields.integer({ label: 'Start year' }),
+        end: fields.integer({ label: 'End year', description: 'Leave empty if this is current.' }),
         description: fields.text({ label: 'Description', multiline: true }),
       },
     }),

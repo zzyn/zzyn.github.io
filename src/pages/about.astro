@@ -2,22 +2,26 @@
 import { render } from 'astro:content';
 import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
-import { getAbout, getSocials } from '../lib/content';
+import Experience from '../components/Experience.astro';
+import { getAbout, getAboutZh } from '../lib/content';
 
 const about = await getAbout();
 const { Content } = await render(about);
-const socials = await getSocials();
+const aboutZh = await getAboutZh();
+const ContentZh = aboutZh ? (await render(aboutZh)).Content : undefined;
 ---
 <Sheet section="about" description={about.data.headline.en}>
-  <div class="about">
+  <div class="about about--wide">
     {(about.data.headline.en || about.data.headline.zh) && (
       <p class="about__lead"><T text={about.data.headline} /></p>
     )}
-    <div class="prose"><Content /></div>
-    {socials.length > 0 && (
-      <p class="about__links">
-        {socials.map((l) => <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.platform}</a>)}
-      </p>
-    )}
+    {ContentZh ? (
+      <>
+        <div class="prose t-en" lang="en"><Content /></div>
+        <div class="prose t-zh" lang="zh-CN"><ContentZh /></div>
+      </>
+    ) : <div class="prose"><Content /></div>}
+    <h2 class="about__heading"><T en="Experience" zh="经历" /></h2>
+    <Experience />
   </div>
 </Sheet>

@@ -9,6 +9,9 @@ export async function getSocials() {
 export async function getAbout() {
   return (await getEntry('about', 'about'))!;
 }
+export async function getAboutZh() {
+  return getEntry('aboutZh', 'about-zh');
+}
 export async function getChat() {
   return (await getEntry('chat', 'chat'))!.data;
 }
@@ -27,7 +30,7 @@ export async function getWritings() {
 }
 export async function getJourney() {
   const items = await getCollection('journey');
-  return items.sort((a, b) => b.data.start - a.data.start);
+  return items.sort((a, b) => b.data.start - a.data.start || (b.data.end || 1e4) - (a.data.end || 1e4));
 }
 export async function getRecs() {
   const items = await getCollection('recs');

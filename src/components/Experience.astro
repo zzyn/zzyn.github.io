@@ -1,0 +1,19 @@
+---
+// One line per role: organisation — role · city, a dotted leader, then the years.
+import T from './T.astro';
+import { getJourney } from '../lib/content';
+const steps = await getJourney();
+---
+{steps.length > 0 && (
+  <ol class="exp">
+    {steps.map(({ data: s }) => (
+      <li class="exp__row">
+        <span class="exp__what">
+          <strong>{s.title}</strong>{s.role && <> — {s.role}</>}{(s.city.en || s.city.zh) && <> · <T text={s.city} /></>}
+        </span>
+        <span class="exp__leader" aria-hidden="true" />
+        <span class="exp__when">{s.start}–{s.end ? s.end : <T en="Now" zh="至今" />}</span>
+      </li>
+    ))}
+  </ol>
+)}
