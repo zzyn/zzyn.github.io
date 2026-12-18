@@ -7,9 +7,9 @@ I'm Zack Zou, an AI builder and AI architect in Shanghai, with eighteen years de
 
 Since 2008 I've worked across healthcare and senior care, industrial automation, cloud computing, travel, legal, education, retail and AI. Most of it has been data-driven core systems — search engines, recommender systems, risk control and user profiling — built on machine learning, deep learning, reinforcement learning and data science.
 
-At Nike I led the back end of China's digital checkout through Double 11, 618 and limited-release flash sales, peaking at 4 million requests per second, with three years of big events and no severe incidents; our anti-bot risk control blocked 60% of abnormal orders.
+At Nike I led China's digital checkout, payments, promotions, stores and risk control through Double 11, 618 and limited-release flash sales, peaking at 4 million requests per second, with three years of big events and no severe incidents; our anti-bot risk control blocked 60% of abnormal orders.
 
-These days I work independently, leading small teams that build the layer between a business and its models: LLM gateways and routers, evaluation platforms that turn production traffic into golden test sets, LLM observability, and agents that do real work — with the security, cost control and reliability production asks for.
+These days I work independently, leading small teams that build the layer between a business and its models: inference platforms, LLM gateways and routers, evaluation platforms that turn production traffic into golden test sets, LLM observability, and agentic systems that do real work — with the security, cost control and reliability production asks for.
 
 What I care about: evidence over hype — statistical tests and A/B experiments, not vibes; spec-driven development with AI coding agents; and systems that stay calm under load.
 
