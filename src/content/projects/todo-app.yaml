@@ -1,6 +1,6 @@
 name: todo-app
-description: ''
+description: "A full-stack to-do app: a MongoDB-backed API and a Next.js front end, run with Docker Compose — built to a spec for clean, unit-testable API design."
 url: https://github.com/zzyn/todo-app
-tags: [TypeScript]
+tags: [TypeScript, Next.js, MongoDB]
 year: 2026
 order: 3

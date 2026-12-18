@@ -1,6 +1,6 @@
 name: devops
-description: ''
+description: "Notes and code on security, DevOps and SRE — CI/CD, cloud, service mesh, APM, load balancing and databases."
 url: https://github.com/zzyn/devops
-tags: [Python]
+tags: [Python, DevOps, SRE]
 year: 2026
 order: 4
