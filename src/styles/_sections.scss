@@ -26,6 +26,8 @@
   &:hover, &:focus-visible { background: $ink; color: $paper; transform: translateY(-2px); }
   @media (max-width: 40rem) { gap: 1rem; padding: 1rem 1.1rem; }
 }
+// an ID with nothing to open (e.g. WeChat): the copy button does the work
+.socials__card--static { cursor: default; &:hover { background: none; color: inherit; transform: none; } }
 .socials__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; }
 .social-icon { width: 2.2rem; height: 2.2rem; }
 .socials__text { display: flex; flex-direction: column; min-width: 0; }
@@ -44,7 +46,9 @@
   flex: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .45rem;
+  min-width: 8.2rem; // same width for "copy" and "copied", so the cards never shift
   padding: .7rem 1.2rem .75rem;
   border: 1.5px solid $ink;
   border-radius: 999px;

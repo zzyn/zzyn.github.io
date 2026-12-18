@@ -13,19 +13,27 @@ const links = await getSocials();
     <ul class="socials">
       {links.map((l) => {
         const isMail = l.url.startsWith('mailto:');
-        const address = isMail ? l.url.slice(7) : '';
+        const copyOnly = !l.url; // e.g. a WeChat ID: nothing to open, only something to copy
+        const copyValue = isMail ? l.url.slice(7) : copyOnly ? l.handle : '';
+        const inner = (
+          <>
+            <span class="socials__icon"><SocialIcon platform={l.platform} url={l.url} /></span>
+            <span class="socials__text">
+              <span class="socials__platform">{l.platform}</span>
+              <span class="socials__handle">{l.handle || copyValue || l.url.replace(/^https?:\/\//, '')}</span>
+            </span>
+            {!copyOnly && <span class="socials__arrow" aria-hidden="true">↗</span>}
+          </>
+        );
         return (
-          <li class:list={['socials__item', { 'socials__item--copy': isMail }]}>
-            <a class="socials__card" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
-              <span class="socials__icon"><SocialIcon platform={l.platform} url={l.url} /></span>
-              <span class="socials__text">
-                <span class="socials__platform">{l.platform}</span>
-                <span class="socials__handle">{l.handle || address || l.url.replace(/^https?:\/\//, '')}</span>
-              </span>
-              <span class="socials__arrow" aria-hidden="true">↗</span>
-            </a>
-            {isMail && (
-              <button type="button" class="socials__copy" data-copy={address} aria-label={`Copy ${address}`}>
+          <li class:list={['socials__item', { 'socials__item--copy': copyValue }]}>
+            {copyOnly ? (
+              <div class="socials__card socials__card--static">{inner}</div>
+            ) : (
+              <a class="socials__card" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{inner}</a>
+            )}
+            {copyValue && (
+              <button type="button" class="socials__copy" data-copy={copyValue} aria-label={`Copy ${copyValue}`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
                   <path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" />

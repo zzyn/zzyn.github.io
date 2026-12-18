@@ -60,7 +60,7 @@ export default config({
           fields.object({
             platform: fields.text({ label: 'Platform' }),
             handle: fields.text({ label: 'Handle' }),
-            url: fields.url({ label: 'URL' }),
+            url: fields.url({ label: 'URL', description: 'Leave empty for an ID with no web link (e.g. WeChat) — the page then offers a copy button.' }),
           }),
           { label: 'Links', itemLabel: (p) => p.fields.platform.value || 'link' },
         ),

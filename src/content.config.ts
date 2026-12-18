@@ -19,7 +19,11 @@ const profile = defineCollection({
 const socials = defineCollection({
   loader: glob({ pattern: 'socials.yaml', base }),
   schema: z.object({
-    links: z.array(z.object({ platform: z.string(), handle: z.string().default(''), url: z.string() })).default([]),
+    links: z.array(z.object({
+      platform: z.string(),
+      handle: z.string().default(''),
+      url: z.string().nullish().transform((v) => v ?? ''), // empty for IDs with no web link, e.g. WeChat
+    })).default([]),
   }),
 });
 

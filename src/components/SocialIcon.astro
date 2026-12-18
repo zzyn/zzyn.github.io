@@ -8,6 +8,7 @@ const kind =
   /github/.test(p) ? 'github'
   : /linkedin/.test(p) ? 'linkedin'
   : /mail|邮/.test(p) || url.startsWith('mailto:') ? 'email'
+  : /telegram|^tg$|电报/.test(p) ? 'telegram'
   : /^x$|twitter|推特/.test(p) ? 'x'
   : /instagram|ins\b/.test(p) ? 'instagram'
   : /rednote|xiaohongshu|小红书/.test(p) ? 'rednote'
@@ -34,6 +35,7 @@ const kind =
       <path d="M3.8 7l8.2 6 8.2-6" />
     </>
   )}
+  {kind === 'telegram' && <path d="M21 4 3 11.2l6.4 2.3L18 7l-6.6 7.6.2 5.4 3.4-3.6 4 3L21 4z" />}
   {kind === 'x' && <path d="M4.5 4h4.2l10.8 16h-4.2zM19.5 4l-6.4 7.2M10.9 12.8 4.5 20" />}
   {kind === 'instagram' && (
     <>

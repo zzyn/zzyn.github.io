@@ -5,6 +5,15 @@ links:
   - platform: LinkedIn
     handle: in/zongyin
     url: https://www.linkedin.com/in/zongyin/
+  - platform: Telegram
+    handle: '@zackzougeek'
+    url: https://t.me/zackzougeek
+  - platform: WeChat
+    handle: zzyn125
+    url: ''
   - platform: Email
     handle: zzyn125@gmail.com
     url: mailto:zzyn125@gmail.com
+  - platform: QQ Mail
+    handle: zzyn125@qq.com
+    url: mailto:zzyn125@qq.com

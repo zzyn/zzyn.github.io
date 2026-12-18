@@ -20,7 +20,7 @@ export const GET: APIRoute = async () => {
   out.push(`Website: ${site.url}`, `Tagline: ${profile.tagline.en} / ${profile.tagline.zh}`, `Bio: ${profile.bio.en} / ${profile.bio.zh}`, '');
   section('About (from the About page)', [plainText(about.body ?? '')]);
   if (profile.aiNotes.trim()) section('Notes from Zack', [profile.aiNotes.trim()]);
-  section('Socials', socials.map((l) => `- ${l.platform}: ${l.handle} (${l.url})`));
+  section('Socials', socials.map((l) => `- ${l.platform}: ${l.handle}${l.url ? ` (${l.url})` : ''}`));
   section('Projects', projects.map((p) =>
     `- ${p.data.name}${p.data.year ? ` (${p.data.year})` : ''}: ${p.data.description || 'no description yet'}${p.data.tags.length ? ` [${p.data.tags.join(', ')}]` : ''}${p.data.url ? ` — ${p.data.url}` : ''}`));
   section('Takes', takes.map((tk) => `- "${tk.data.text}"${tk.data.date ? ` (${tk.data.date.toISOString().slice(0, 10)})` : ''}${tk.data.url ? ` — ${tk.data.url}` : ''}`));
