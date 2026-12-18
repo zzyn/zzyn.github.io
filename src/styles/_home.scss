@@ -1,13 +1,16 @@
 @use 'config' as *;
 
+// The home page is exactly one screen: no scrolling, type scales with the window height.
+body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
+
 .stage {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: clamp(5rem, 8vh, 7rem) 6vw clamp(3rem, 6vh, 5rem) clamp(4.5rem, 12vw, 15rem);
+  padding: clamp(3.5rem, 9vh, 7rem) 6vw clamp(2rem, 6vh, 5rem) clamp(4.5rem, 12vw, 15rem);
   // a few faint stars
   background:
     radial-gradient(1.2px 1.2px at 22% 18%, rgba($bone, .5), transparent),
@@ -87,20 +90,20 @@
 .hello__greet {
   margin: 0 0 .1rem .3rem;
   font-style: italic;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(.9rem, min(1.5vw, 2.4vh), 1.25rem);
   color: rgba($bone, .85);
 }
 .hello__name {
   @include bilingual-display;
-  font-size: clamp(3.4rem, 8.4vw, 6.9rem);
+  font-size: clamp(2.4rem, min(8.4vw, 11vh), 6.9rem);
   line-height: 1.02;
-  margin-bottom: clamp(1.6rem, 5vh, 3rem);
+  margin-bottom: clamp(.8rem, 4.5vh, 3rem);
 }
 
 .menu {
   display: flex;
   flex-direction: column;
-  gap: clamp(0rem, .4vh, .3rem);
+  gap: clamp(0rem, .3vh, .3rem);
   margin-left: -4rem;
   @media (max-width: 48rem) { margin-left: -3.3rem; }
 }
@@ -124,8 +127,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: clamp(1.8rem, 5vh, 2.4rem);
+  height: clamp(1.8rem, 5vh, 2.4rem);
   flex: none;
 
   svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -158,8 +161,8 @@
   @include bilingual-display;
   position: relative;
   display: inline-block;
-  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
-  line-height: 1.28;
+  font-size: clamp(1.5rem, min(4.6vw, 6.3vh), 3.6rem);
+  line-height: 1.24;
 }
 
 // a clean pool of light that opens behind the hovered item

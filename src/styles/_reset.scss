@@ -37,6 +37,12 @@ html[data-lang="zh"] .t-en { display: none !important; }
 @keyframes sheet-down { to   { transform: translateY(100%); } }
 @keyframes sheet-hold { from { opacity: 1; } to { opacity: 1; } }
 
+// tab-to-tab navigation inside the sheet: no transition at all
+html.swap-in-place::view-transition-group(*),
+html.swap-in-place::view-transition-old(*),
+html.swap-in-place::view-transition-new(*) { animation: none !important; }
+html.swap-in-place :is(.head__title, .head__glyph) { animation: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

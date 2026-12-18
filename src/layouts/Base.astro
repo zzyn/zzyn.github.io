@@ -31,7 +31,25 @@ const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${prof
           document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
         }
         apply();
-        document.addEventListener('astro:after-swap', apply);
+
+        // Switching between two section pages swaps in place: no slide-up, no rising title.
+        // (The slide is kept for home -> section and section -> home.)
+        var isSheet = function (url) { return url.pathname !== '/'; };
+        var inPlace = false;
+        document.addEventListener('astro:before-preparation', function (e) {
+          inPlace = isSheet(e.from) && isSheet(e.to);
+        });
+        document.addEventListener('astro:before-swap', function (e) {
+          if (inPlace && e.viewTransition) {
+            e.viewTransition.finished.finally(function () {
+              document.documentElement.classList.remove('swap-in-place');
+            });
+          }
+        });
+        document.addEventListener('astro:after-swap', function () {
+          apply();
+          document.documentElement.classList.toggle('swap-in-place', inPlace);
+        });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
