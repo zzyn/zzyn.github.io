@@ -1,55 +1,162 @@
 ---
-// 北斗 and 南斗 in the sky beside the plate (south is up, so 南斗 hangs above, 北斗 below).
-// Each star carries its 紫微斗数 name and grade, plus its astronomical name.
-// In 紫微斗数 all of these are 甲级: the fourteen main stars and the 六吉 (左辅, 右弼, 文曲 …)
-// and 禄存. 左辅 (洞明) is the real faint companion of 开阳; 右弼 (隐元) is traditionally
-// invisible, so it is drawn hollow.
-type Star = { x: number; y: number; dou: string; sky: string; grade: string; hidden?: boolean; dx?: number; dy?: number };
+// 北斗 and 南斗 as they stand in Beijing's sky right now: each figure is drawn the way you'd
+// see it looking straight at it (zenith up) — 北斗 wheeling round the pole with its handle
+// pointing through the seasons, 南斗 hugging the southern horizon. Stars below the horizon
+// dim and the horizon line is drawn when it is in view. Each star carries its 紫微斗数 name
+// and grade (all 甲级) and, on hover, its astronomical name. 右弼 (隐元) is traditionally
+// invisible, so it is placed beyond the handle and drawn hollow.
+import { lst, view } from '../lib/sky';
 
+type Star = { ra?: number; dec?: number; dou: string; sky: string; grade: string; hidden?: boolean; side?: boolean };
 const BEIDOU = {
+  id: 'bei',
   label: '北斗七星 · 左辅右弼',
+  scale: 410, // svg units per radian — keeps the figure inside its box at every hour
+  shift: [0, 0],
+  box: [-150, -114, 300, 240],
   stars: [
-    { x: 14, y: 34, dou: '贪狼', sky: '天枢', grade: '甲' },
-    { x: 24, y: 104, dou: '巨门', sky: '天璇', grade: '甲' },
-    { x: 100, y: 118, dou: '禄存', sky: '天玑', grade: '甲' },
-    { x: 108, y: 54, dou: '文曲', sky: '天权', grade: '甲' },
-    { x: 172, y: 40, dou: '廉贞', sky: '玉衡', grade: '甲' },
-    { x: 232, y: 30, dou: '武曲', sky: '开阳', grade: '甲' },
-    { x: 290, y: 62, dou: '破军', sky: '摇光', grade: '甲' },
-    { x: 246, y: -6, dou: '左辅', sky: '洞明', grade: '甲' },
-    { x: 304, y: 14, dou: '右弼', sky: '隐元', grade: '甲', hidden: true },
+    { ra: 165.932, dec: 61.751, dou: '贪狼', sky: '天枢', grade: '甲' },
+    { ra: 165.46, dec: 56.382, dou: '巨门', sky: '天璇', grade: '甲' },
+    { ra: 178.458, dec: 53.695, dou: '禄存', sky: '天玑', grade: '甲' },
+    { ra: 183.856, dec: 57.033, dou: '文曲', sky: '天权', grade: '甲' },
+    { ra: 193.507, dec: 55.96, dou: '廉贞', sky: '玉衡', grade: '甲' },
+    { ra: 200.981, dec: 54.925, dou: '武曲', sky: '开阳', grade: '甲' },
+    { ra: 206.885, dec: 49.313, dou: '破军', sky: '摇光', grade: '甲' },
+    { ra: 201.306, dec: 54.988, dou: '左辅', sky: '洞明', grade: '甲', side: true }, // Alcor, beside 开阳 — labels to the side
+    { dou: '右弼', sky: '隐元', grade: '甲', hidden: true },
   ] as Star[],
-  // bowl 枢-璇-玑-权-枢, handle 权-衡-阳-光
   path: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
-  box: '-14 -24 340 182',
 };
 const NANDOU = {
+  id: 'nan',
   label: '南斗六星',
+  scale: 600,
+  shift: [-15, 20], // the figure swings unevenly about its centre; recentre it in the box
+  box: [-130, -90, 260, 186],
   stars: [
-    { x: 14, y: 78, dou: '天府', sky: '司命', grade: '甲' },
-    { x: 66, y: 36, dou: '天梁', sky: '司禄', grade: '甲' },
-    { x: 124, y: 20, dou: '天机', sky: '延寿', grade: '甲' },
-    { x: 182, y: 36, dou: '天同', sky: '益算', grade: '甲' },
-    { x: 204, y: 90, dou: '天相', sky: '度厄', grade: '甲' },
-    { x: 268, y: 72, dou: '七杀', sky: '上生', grade: '甲' },
+    { ra: 281.414, dec: -26.991, dou: '天府', sky: '司命', grade: '甲' }, // 斗宿一 φ Sgr
+    { ra: 276.993, dec: -25.421, dou: '天梁', sky: '司禄', grade: '甲' }, // 斗宿二 λ Sgr
+    { ra: 273.441, dec: -21.059, dou: '天机', sky: '延寿', grade: '甲' }, // 斗宿三 μ Sgr
+    { ra: 283.816, dec: -26.297, dou: '天同', sky: '益算', grade: '甲' }, // 斗宿四 σ Sgr
+    { ra: 286.735, dec: -27.671, dou: '天相', sky: '度厄', grade: '甲' }, // 斗宿五 τ Sgr
+    { ra: 285.653, dec: -29.88, dou: '七杀', sky: '上生', grade: '甲' }, // 斗宿六 ζ Sgr
   ] as Star[],
-  path: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
-  box: '-14 -10 310 150',
+  path: [[2, 1], [1, 0], [0, 3], [3, 4], [4, 5]], // 斗宿 三-二-一-四-五-六
 };
+
+/** screen positions (svg units, y down) for sidereal time L; 右弼 goes on past the handle */
+function positions(d: typeof BEIDOU, L: number) {
+  const real = d.stars.filter((s) => s.ra !== undefined) as { ra: number; dec: number }[];
+  const v = view(real, L);
+  const pts = v.points.map((p) => ({ x: p.x * d.scale + d.shift[0], y: -p.y * d.scale + d.shift[1], alt: p.alt }));
+  if (d.stars.some((s) => s.hidden)) {
+    const a = pts[5], b = pts[6]; // 开阳 → 摇光, carried on a little further
+    pts.push({ x: b.x + (b.x - a.x) * 0.55 + (b.y - a.y) * 0.35, y: b.y + (b.y - a.y) * 0.55 - (b.x - a.x) * 0.35, alt: b.alt });
+  }
+  return { pts, horizon: v.horizon.map((h) => ({ x: h.x * d.scale + d.shift[0], y: -h.y * d.scale + d.shift[1] })) };
+}
+const L0 = lst();
+const figures = [NANDOU, BEIDOU].map((d) => ({ d, ...positions(d, L0) }));
+const data = [NANDOU, BEIDOU].map(({ id, scale, shift, stars }) => ({ id, scale, shift, stars: stars.map(({ ra, dec, hidden, side }) => ({ ra, dec, hidden, side })) }));
 ---
-{[{ d: NANDOU, cls: 'dipper--nan' }, { d: BEIDOU, cls: 'dipper--bei' }].map(({ d, cls }) => (
-  <svg class:list={['dipper', cls]} viewBox={d.box} aria-hidden="true">
+{figures.map(({ d, pts, horizon }) => (
+  <svg class:list={['dipper', `dipper--${d.id}`]} viewBox={d.box.join(' ')} aria-hidden="true" data-dipper={d.id}>
+    <polyline class="dipper__horizon" points={horizon.map((h) => `${h.x.toFixed(1)},${h.y.toFixed(1)}`).join(' ')} />
     {d.path.map(([a, b]) => (
-      <line x1={d.stars[a].x} y1={d.stars[a].y} x2={d.stars[b].x} y2={d.stars[b].y} />
+      <line data-from={a} data-to={b} x1={pts[a].x.toFixed(1)} y1={pts[a].y.toFixed(1)} x2={pts[b].x.toFixed(1)} y2={pts[b].y.toFixed(1)} />
     ))}
     {d.stars.map((s, i) => (
-      <g class:list={['dipper__star', { 'is-hidden': s.hidden }]}>
-        <circle class="dipper__hit" cx={s.x} cy={s.y + 8} r="16" />
-        <circle class="dipper__dot" cx={s.x} cy={s.y} r={s.hidden ? 3 : i === 0 ? 3.4 : 2.8} style={`--d:${i * 0.4}s`} />
-        <text class="dipper__dou" x={s.x} y={s.y + 16}>{s.dou}<tspan class="dipper__grade" dx="3">{s.grade}</tspan></text>
-        <text class="dipper__sky" x={s.x} y={s.y - 8}>{s.sky}</text>
+      <g class:list={['dipper__star', { 'is-hidden': s.hidden, 'is-below': pts[i].alt < 0 }]} data-star={i}>
+        <circle class="dipper__hit" cx={pts[i].x.toFixed(1)} cy={(pts[i].y + 8).toFixed(1)} r="16" />
+        <circle class="dipper__dot" cx={pts[i].x.toFixed(1)} cy={pts[i].y.toFixed(1)} r={s.hidden ? 3 : i === 0 ? 3.4 : 2.8} style={`--d:${i * 0.4}s`} />
+        <text class:list={['dipper__dou', { 'is-side': s.side }]} x={(pts[i].x + (s.side ? 10 : 0)).toFixed(1)} y={(pts[i].y + (s.side ? 4 : 16)).toFixed(1)}>{s.dou}<tspan class="dipper__grade" dx="3">{s.grade}</tspan></text>
+        <text class:list={['dipper__sky', { 'is-side': s.side }]} x={(pts[i].x + (s.side ? 10 : 0)).toFixed(1)} y={(pts[i].y + (s.side ? 15 : -8)).toFixed(1)}>{s.sky}</text>
       </g>
     ))}
-    <text class="dipper__label" x={Math.max(...d.stars.map((s) => s.x))} y={Math.max(...d.stars.map((s) => s.y)) + 36}>{d.label}</text>
+    <text class="dipper__label" x={d.box[0] + d.box[2] - 4} y={d.box[1] + d.box[3] - 6}>{d.label}</text>
   </svg>
 ))}
+<script type="application/json" data-dipper-data set:html={JSON.stringify(data)} />
+
+<script>
+  import { lst, view } from '../lib/sky';
+  type Fig = { id: string; scale: number; shift: number[]; stars: { ra?: number; dec?: number; hidden?: boolean; side?: boolean }[] };
+
+  function draw(L: number) {
+    const raw = document.querySelector('[data-dipper-data]')?.textContent;
+    if (!raw) return;
+    for (const f of JSON.parse(raw) as Fig[]) {
+      const svg = document.querySelector<SVGSVGElement>(`[data-dipper="${f.id}"]`);
+      if (!svg) continue;
+      const real = f.stars.filter((s) => s.ra !== undefined) as { ra: number; dec: number }[];
+      const v = view(real, L);
+      const pts = v.points.map((p) => ({ x: p.x * f.scale + f.shift[0], y: -p.y * f.scale + f.shift[1], alt: p.alt }));
+      if (f.stars.some((s) => s.hidden)) {
+        const a = pts[5], b = pts[6];
+        pts.push({ x: b.x + (b.x - a.x) * 0.55 + (b.y - a.y) * 0.35, y: b.y + (b.y - a.y) * 0.55 - (b.x - a.x) * 0.35, alt: b.alt });
+      }
+      const set = (e: Element | null, attrs: Record<string, number>) => {
+        if (e) for (const [k, n] of Object.entries(attrs)) e.setAttribute(k, n.toFixed(1));
+      };
+      svg.querySelector('.dipper__horizon')?.setAttribute('points', v.horizon.map((h) => `${(h.x * f.scale + f.shift[0]).toFixed(1)},${(-h.y * f.scale + f.shift[1]).toFixed(1)}`).join(' '));
+      svg.querySelectorAll('line[data-from]').forEach((ln) => {
+        const a = pts[Number(ln.getAttribute('data-from'))], b = pts[Number(ln.getAttribute('data-to'))];
+        set(ln, { x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+      });
+      svg.querySelectorAll<SVGGElement>('[data-star]').forEach((g) => {
+        const p = pts[Number(g.dataset.star)];
+        set(g.querySelector('.dipper__hit'), { cx: p.x, cy: p.y + 8 });
+        set(g.querySelector('.dipper__dot'), { cx: p.x, cy: p.y });
+        const side = f.stars[Number(g.dataset.star)].side;
+        set(g.querySelector('.dipper__dou'), { x: p.x + (side ? 10 : 0), y: p.y + (side ? 4 : 16) });
+        set(g.querySelector('.dipper__sky'), { x: p.x + (side ? 10 : 0), y: p.y + (side ? 15 : -8) });
+        g.classList.toggle('is-below', p.alt < 0);
+      });
+    }
+  }
+
+  /** hide a figure whose whole box (which holds it at every hour) would touch the name,
+   *  the menu or the plate — on smaller screens there may simply be no room */
+  function fit() {
+    const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const texts = [...document.querySelectorAll('.hello__name, .menu__text, .menu__mark')].map((e) => e.getBoundingClientRect());
+    const greet = [...document.querySelectorAll<HTMLElement>('.hello__greet span')].find((e) => getComputedStyle(e).display !== 'none');
+    if (greet) { const r = document.createRange(); r.selectNodeContents(greet); texts.push(r.getBoundingClientRect()); }
+    const art = document.querySelector('.stage__art')?.getBoundingClientRect();
+    document.querySelectorAll<SVGSVGElement>('[data-dipper]').forEach((svg) => {
+      const b = svg.getBoundingClientRect();
+      let crowded = texts.some((t) => hit(b, t));
+      if (art) {
+        const cx = art.left + art.width / 2, cy = art.top + art.height / 2;
+        const nx = Math.max(b.left, Math.min(cx, b.right)), ny = Math.max(b.top, Math.min(cy, b.bottom));
+        crowded ||= Math.hypot(nx - cx, ny - cy) < art.width / 2 + 8;
+      }
+      svg.classList.toggle('is-crowded', crowded);
+    });
+  }
+  let fitTimer: ReturnType<typeof setTimeout> | undefined;
+  addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 150); });
+
+  /** turn the figures from an earlier sidereal time to now, then follow the sky */
+  let timer: ReturnType<typeof setInterval> | undefined;
+  function start() {
+    clearInterval(timer);
+    if (!document.querySelector('[data-dipper]')) return;
+    const target = lst();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) draw(target);
+    else {
+      const from = target - 50, t0 = performance.now(), ms = 2600;
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / ms);
+        draw(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    timer = setInterval(() => draw(lst()), 60000);
+    fit();
+    setTimeout(fit, 1000); // again once the name and menu have settled from their entrance
+  }
+  document.addEventListener('astro:page-load', () => setTimeout(start, 1200));
+</script>

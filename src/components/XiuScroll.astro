@@ -16,16 +16,11 @@ const data = { lodges: sky.lodges, groups: Object.entries(SIX) };
 <script type="application/json" data-xiu-data set:html={JSON.stringify(data)} />
 
 <script>
+  import { lst, BEIJING } from '../lib/sky';
   type Lodge = { name: string; start: number; width: number; segs: [number, number][][] };
   const NS = 'http://www.w3.org/2000/svg';
   const deg = Math.PI / 180;
-  const EPS = 23.4393 * deg, LAT = 39.9042 * deg, LON = 116.4074; // Beijing
-
-  /** local sidereal time in Beijing, degrees */
-  const lst = (t: number) => {
-    const jd = t / 86400000 + 2440587.5;
-    return (((280.46061837 + 360.98564736629 * (jd - 2451545) + LON) % 360) + 360) % 360;
-  };
+  const EPS = 23.4393 * deg, LAT = BEIJING.lat * deg;
   /** ecliptic longitude now on the meridian */
   const midheaven = (L: number) => (((Math.atan2(Math.sin(L * deg), Math.cos(L * deg) * Math.cos(EPS)) / deg) % 360) + 360) % 360;
   /** altitude (degrees) of an ecliptic point, for sidereal time L */

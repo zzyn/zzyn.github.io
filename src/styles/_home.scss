@@ -189,6 +189,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 }
 .dipper {
   position: absolute;
+  &.is-crowded { visibility: hidden; } // set by the script when its box would touch the text or the plate
   width: clamp(13rem, 19vw, 17.5rem);
   overflow: visible;
   animation: fade-in 3s $settle .8s backwards;
@@ -203,14 +204,19 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   .dipper__grade { font-size: 8.5px; fill: $cinnabar; fill-opacity: .85; }
   // the astronomical name shows only when you point at the star
   .dipper__sky { font-size: 9px; fill-opacity: 0; transition: fill-opacity .25s $settle; }
+  .is-side { text-anchor: start; }
   .dipper__star:hover {
     .dipper__dou { fill-opacity: 1; }
     .dipper__sky { fill-opacity: .7; }
     .dipper__dot { fill: $cinnabar; }
   }
   .dipper__label { font-size: 9.5px; letter-spacing: 3px; fill-opacity: .38; text-anchor: end; }
+  .dipper__horizon { fill: none; stroke: $bone; stroke-opacity: .3; stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+  .dipper__star { transition: opacity 1.2s $settle; }
+  .dipper__star.is-below { opacity: .35; } // under the horizon right now
 }
-.dipper--nan { top: 9vh; left: 37vw; width: clamp(11rem, 15vw, 14rem); }
+// 南斗 sits just below the top of the star scroll, between the name and the plate
+.dipper--nan { top: calc(clamp(34px, 5.5vh, 46px) + 34px); left: 38vw; width: clamp(9rem, 12vw, 11rem); }
 .dipper--bei { bottom: 10vh; left: 31vw; width: clamp(11rem, 15vw, 14rem); }
 @keyframes twinkle { 50% { fill-opacity: .3; } }
 
