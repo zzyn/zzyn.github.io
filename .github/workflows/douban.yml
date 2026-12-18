@@ -1,0 +1,73 @@
+name: Sync Douban books
+
+# Once a day, pull my Douban book marks (在读 / 读过 / 想读) into src/data/douban/, commit
+# them if anything changed, then start a deploy. Pushes made with GITHUB_TOKEN don't trigger
+# other workflows, so the deploy is started explicitly.
+
+on:
+  schedule:
+    - cron: '17 20 * * *' # 04:17 Beijing time
+  workflow_dispatch:
+  push: # first run, and whenever this file changes
+    branches: [master]
+    paths: ['.github/workflows/douban.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: douban
+  cancel-in-progress: false
+
+env:
+  DOUBAN_ID: '14069630'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 在读
+        uses: lizheming/doumark-action@master
+        with:
+          id: ${{ env.DOUBAN_ID }}
+          type: book
+          status: doing
+          format: json
+          dir: ./src/data/douban/doing
+
+      - name: 读过
+        uses: lizheming/doumark-action@master
+        with:
+          id: ${{ env.DOUBAN_ID }}
+          type: book
+          status: done
+          format: json
+          dir: ./src/data/douban/done
+
+      - name: 想读
+        uses: lizheming/doumark-action@master
+        with:
+          id: ${{ env.DOUBAN_ID }}
+          type: book
+          status: mark
+          format: json
+          dir: ./src/data/douban/mark
+
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" src/data/douban
+          git add src/data/douban
+          if git diff --cached --quiet; then
+            echo "No new marks."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Douban: sync book marks"
+          git push
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"

@@ -1,6 +1,7 @@
 // Plain-text knowledge base for the chat worker: everything public on the site,
 // rebuilt on every deploy. The worker fetches this and uses it as the AI's context.
 import type { APIRoute } from 'astro';
+import { getBooks, type Book } from '../../lib/douban';
 import {
   getProfile, getAbout, getAboutZh, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
 } from '../../lib/content';
@@ -27,8 +28,13 @@ export const GET: APIRoute = async () => {
     `- ${p.data.name}${p.data.year ? ` (${p.data.year})` : ''}: ${p.data.description || 'no description yet'}${p.data.tags.length ? ` [${p.data.tags.join(', ')}]` : ''}${p.data.url ? ` — ${p.data.url}` : ''}`));
   section('Takes', takes.map((tk) => `- "${tk.data.text}"${tk.data.date ? ` (${tk.data.date.toISOString().slice(0, 10)})` : ''}${tk.data.url ? ` — ${tk.data.url}` : ''}`));
   section('Journey', journey.map((j) => `- ${j.data.start}–${j.data.end || 'now'}: ${j.data.role ? `${j.data.role} at ` : ''}${j.data.title}${j.data.city.en ? `, ${j.data.city.en}` : ''}.${j.data.description ? ` ${j.data.description}` : ''}`));
-  section('Recommendations', recs.flatMap(([cat, items]) => items.map((r) =>
-    `- [${cat}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`)));
+  section('Recommended videos', [...recs.youtube, ...recs.bilibili].map((r) =>
+    `- [${r.data.category}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`));
+  const shelf = getBooks();
+  const bookLine = (b: Book) => `- ${b.title}${b.author ? ` — ${b.author}` : ''}${b.stars ? ` (${b.stars}/5)` : ''}${b.comment ? `: ${b.comment}` : ''}`;
+  section('Books I am reading (Douban)', shelf.doing.slice(0, 40).map(bookLine));
+  section('Books I have read (Douban)', shelf.done.slice(0, 80).map(bookLine));
+  section('Books I want to read (Douban)', shelf.mark.slice(0, 40).map(bookLine));
   section('Writings', writings.map((w) => {
     const head = `### ${w.data.title} (${w.data.date.toISOString().slice(0, 10)}) — ${abs(writingHref(w))}`;
     const body = w.data.url ? w.data.summary : plainText(w.body ?? '').slice(0, 6000);

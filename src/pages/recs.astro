@@ -1,34 +1,124 @@
 ---
+// Three tabs: books (my Douban shelf, synced daily), YouTube and Bilibili (videos added in
+// Keystatic). Tabs switch in place and remember themselves in the URL hash.
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
 import T from '../components/T.astro';
 import { getRecs } from '../lib/content';
+import { getBooks, type Shelf } from '../lib/douban';
+import { videoInfo } from '../lib/video';
 
-const groups = await getRecs();
-const labels: Record<string, { en: string; zh: string }> = {
-  books: { en: 'books', zh: '书' },
-  tools: { en: 'tools', zh: '工具' },
-  podcasts: { en: 'podcasts', zh: '播客' },
-  films: { en: 'films & shows', zh: '影视' },
-  music: { en: 'music', zh: '音乐' },
-  other: { en: 'other', zh: '其他' },
-};
+const shelf = getBooks();
+const recs = await getRecs();
+const videos = Object.fromEntries(
+  await Promise.all(
+    (['youtube', 'bilibili'] as const).map(async (p) => [
+      p,
+      await Promise.all(recs[p].map(async (r) => ({ ...r.data, info: await videoInfo(p, r.data.url) }))),
+    ]),
+  ),
+) as Record<'youtube' | 'bilibili', ((typeof recs)['youtube'][number]['data'] & { info: Awaited<ReturnType<typeof videoInfo>> })[]>;
+
+const tabs = [
+  { id: 'books', en: 'Books', zh: '书', count: shelf.doing.length + shelf.done.length + shelf.mark.length },
+  { id: 'youtube', en: 'YouTube', zh: 'YouTube', count: videos.youtube.length },
+  { id: 'bilibili', en: 'Bilibili', zh: 'B 站', count: videos.bilibili.length },
+];
+// the latest few from each shelf; the full lists live on Douban
+const DOUBAN = 'https://book.douban.com/people/14069630';
+const shelves: { id: Shelf; en: string; zh: string; show: number; all: string }[] = [
+  { id: 'doing', en: 'Reading', zh: '在读', show: 12, all: `${DOUBAN}/do` },
+  { id: 'done', en: 'Read', zh: '读过', show: 24, all: `${DOUBAN}/collect` },
+  { id: 'mark', en: 'Want to Read', zh: '想读', show: 12, all: `${DOUBAN}/wish` },
+];
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
-<Sheet section="recs">
-  {groups.length === 0 ? <Empty /> : groups.map(([category, items]) => (
-    <section class="recs">
-      <h2 class="year__title"><T text={labels[category] ?? { en: category, zh: category }} /></h2>
-      <ul class="recs__list">
-        {items.map((r) => (
-          <li class="rec">
-            <h3 class="rec__title">
-              {r.data.url ? <a href={r.data.url} target="_blank" rel="noopener">{r.data.title}</a> : r.data.title}
-              {r.data.by && <span class="rec__by"> — {r.data.by}</span>}
-            </h3>
-            {r.data.note && <p class="rec__note">{r.data.note}</p>}
-          </li>
-        ))}
-      </ul>
+<Sheet section="recs" wide>
+  <div class="rtabs" role="tablist" aria-label="Recommendations">
+    {tabs.map((tab, i) => (
+      <button class="rtab" role="tab" id={`rtab-${tab.id}`} aria-controls={`rpanel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={tab.id}>
+        <T en={tab.en} zh={tab.zh} />{tab.count > 0 && <span class="rtab__count">{tab.count}</span>}
+      </button>
+    ))}
+  </div>
+
+  <section class="rpanel" role="tabpanel" id="rpanel-books" aria-labelledby="rtab-books">
+    {tabs[0].count === 0 ? <Empty /> : shelves.filter((s) => shelf[s.id].length > 0).map((s) => (
+      <div class="shelf">
+        <h2 class="shelf__title"><T en={s.en} zh={s.zh} /> <span class="shelf__count">{shelf[s.id].length}</span></h2>
+        <ul class="books">
+          {shelf[s.id].slice(0, s.show).map((b) => (
+            <li class="book">
+              <a href={b.url} target="_blank" rel="noopener" class="book__link">
+                <span class="book__cover">
+                  <span class="book__blank" aria-hidden="true">{b.title.slice(0, 1)}</span>
+                  {b.cover && <img src={b.cover} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" />}
+                </span>
+                <span class="book__title">{b.title}</span>
+                {b.author && <span class="book__author">{b.author}</span>}
+                {s.id === 'done' && b.stars > 0 && <span class="book__stars" aria-label={`${b.stars} / 5`}>{stars(b.stars)}</span>}
+              </a>
+              {b.comment && <p class="book__comment">{b.comment}</p>}
+            </li>
+          ))}
+        </ul>
+        {shelf[s.id].length > s.show && (
+          <a class="shelf__more" href={s.all} target="_blank" rel="noopener">
+            <T en={`All ${shelf[s.id].length} on Douban`} zh={`豆瓣上的全部 ${shelf[s.id].length} 本`} /> <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    ))}
+  </section>
+
+  {(['youtube', 'bilibili'] as const).map((p) => (
+    <section class="rpanel" role="tabpanel" id={`rpanel-${p}`} aria-labelledby={`rtab-${p}`} hidden>
+      {videos[p].length === 0 ? <Empty /> : (
+        <ul class="videos">
+          {videos[p].map((v) => (
+            <li class="video">
+              <a href={v.url} target="_blank" rel="noopener" class="video__link">
+                <span class="video__thumb">
+                  {v.info.thumb && <img src={v.info.thumb} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+                  <span class="video__play" aria-hidden="true">▶</span>
+                </span>
+                <span class="video__title">{v.title}</span>
+                {(v.by || v.info.author) && <span class="video__by">{v.by || v.info.author}</span>}
+              </a>
+              {v.note && <p class="video__note">{v.note}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   ))}
 </Sheet>
+
+<script>
+  function setup() {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rtab')];
+    if (!tabs.length) return;
+    const show = (id: string, focus = false) => {
+      const tab = tabs.find((t) => t.dataset.tab === id) ?? tabs[0];
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(`rpanel-${t.dataset.tab}`)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { show(t.dataset.tab!); history.replaceState(null, '', `#${t.dataset.tab}`); });
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        show(next.dataset.tab!, true);
+        history.replaceState(null, '', `#${next.dataset.tab}`);
+      });
+    });
+    show(location.hash.slice(1));
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

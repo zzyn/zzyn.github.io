@@ -32,14 +32,12 @@ export async function getJourney() {
   const items = await getCollection('journey');
   return items.sort((a, b) => b.data.start - a.data.start || (b.data.end || 1e4) - (a.data.end || 1e4));
 }
+/** recommended videos, newest first, split by platform */
 export async function getRecs() {
-  const items = await getCollection('recs');
-  const order = ['books', 'tools', 'podcasts', 'films', 'music', 'other'];
-  const groups = new Map<string, typeof items>();
-  for (const r of items.sort((a, b) => a.data.title.localeCompare(b.data.title))) {
-    groups.set(r.data.category, [...(groups.get(r.data.category) ?? []), r]);
-  }
-  return [...groups.entries()].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+  const items = (await getCollection('recs')).sort(
+    (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.data.title.localeCompare(b.data.title),
+  );
+  return { youtube: items.filter((r) => r.data.category === 'youtube'), bilibili: items.filter((r) => r.data.category === 'bilibili') };
 }
 
 /** Where a writing lives: its external link, or its page on this site. */

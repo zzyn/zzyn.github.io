@@ -87,10 +87,11 @@ const recs = defineCollection({
   loader: glob({ pattern: '*.yaml', base: `${base}/recs` }),
   schema: z.object({
     title: z.string(),
-    category: z.string().default('other'),
+    category: z.enum(['youtube', 'bilibili']).default('youtube'),
     by: z.string().default(''),
     note: z.string().default(''),
-    url: z.string().default(''),
+    url: z.string().nullish().transform((v) => v ?? ''),
+    date: z.coerce.date().nullish(),
   }),
 });
 
