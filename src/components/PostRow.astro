@@ -1,0 +1,19 @@
+---
+import { postPath, excerpt, readingMinutes, formatDate, slugify, type Post } from '../lib/posts';
+interface Props { post: Post; showExcerpt?: boolean }
+const { post, showExcerpt = false } = Astro.props;
+---
+<article class="row">
+  <time class="row__date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+  <div class="row__main">
+    <h3 class="row__title">
+      <a href={postPath(post)}>{post.data.title}</a>
+      {post.data.draft && <span class="pill">draft</span>}
+    </h3>
+    {showExcerpt && <p class="row__excerpt">{excerpt(post)}</p>}
+  </div>
+  <div class="row__meta">
+    <span>{readingMinutes(post)} min read</span>
+    {post.data.tags.slice(0, 2).map((t) => <a class="pill" href={`/blog/tags/#${slugify(t)}`}>{t}</a>)}
+  </div>
+</article>

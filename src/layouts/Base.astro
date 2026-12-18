@@ -1,0 +1,69 @@
+---
+import '../styles/global.scss';
+import { site } from '../site.config';
+import Filters from '../components/Filters.astro';
+import Topbar from '../components/Topbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 'night' = ink-blue home page, 'paper' = everything else */
+  surface?: 'night' | 'paper';
+}
+const { title, description = site.tagline, surface = 'paper' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#231ccb" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, site.url)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+SC:wght@400;700&display=swap"
+    />
+
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch-icon-precomposed.png" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/atom.xml" />
+
+    {site.mathjax && (
+      <>
+        <script is:inline type="text/x-mathjax-config">
+          MathJax.Hub.Config({ tex2jax: { inlineMath: [['$','$'], ['\\(','\\)']], processEscapes: true } });
+        </script>
+        <script is:inline async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+      </>
+    )}
+    {site.googleAnalytics && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
+        <script is:inline define:vars={{ id: site.googleAnalytics }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date()); gtag('config', id);
+        </script>
+      </>
+    )}
+  </head>
+  <body class={surface}>
+    <Filters />
+    {surface === 'paper' ? (
+      <>
+        <Topbar />
+        <main class="sheet"><slot /></main>
+        <Footer />
+      </>
+    ) : (
+      <slot />
+    )}
+  </body>
+</html>

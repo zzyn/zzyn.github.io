@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import PostRow from '../../../../components/PostRow.astro';
+import {
+  getPosts, postPath, postDisqusId, excerpt, readingMinutes, formatDate, slugify, type Post,
+} from '../../../../lib/posts';
+import { site } from '../../../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => {
+    const [, year, month, day, slug] = postPath(post).split('/');
+    // "related": the neighbours in time, like Jekyll's site.related_posts
+    const related = [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 3);
+    return { params: { year, month, day, slug }, props: { post, related } };
+  });
+}
+
+const { post, related } = Astro.props as { post: Post; related: Post[] };
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={excerpt(post, 160)}>
+  <article class="post">
+    <header class="post-head">
+      <p class="post-head__meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, true)}</time>
+        <span>· {readingMinutes(post)} min read</span>
+      </p>
+      <h1 class="post-head__title">{post.data.title}</h1>
+      {post.data.tags.length > 0 && (
+        <p class="post-head__tags">
+          {post.data.tags.map((t) => <a class="pill" href={`/blog/tags/#${slugify(t)}`}>{t}</a>)}
+        </p>
+      )}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section">
+      <h2 class="section__title">more writings</h2>
+      {related.map((p) => <PostRow post={p} />)}
+    </section>
+  )}
+
+  {site.disqus && (
+    <section class="section comments">
+      <h2 class="section__title">comments</h2>
+      <div id="disqus_thread"></div>
+      <script
+        is:inline
+        define:vars={{ shortname: site.disqus, url: new URL(postPath(post), site.url).href, id: postDisqusId(post) }}
+      >
+        window.disqus_config = function () { this.page.url = url; this.page.identifier = id; };
+        var s = document.createElement('script');
+        s.src = 'https://' + shortname + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        document.body.appendChild(s);
+      </script>
+    </section>
+  )}
+</Base>

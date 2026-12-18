@@ -1,0 +1,36 @@
+---
+import { site } from '../site.config';
+import MoonMark from './MoonMark.astro';
+
+const path = Astro.url.pathname;
+const isActive = (url: string) =>
+  path === url ||
+  (url === '/blog/' && (/^\/blog\/\d+\/?$/.test(path) || /^\/\d{4}\/\d{2}\/\d{2}\//.test(path)));
+---
+<header class="topbar">
+  <a class="topbar__home" href="/" title={site.title}>
+    <MoonMark />
+    <span>{site.author.name}</span>
+  </a>
+  <nav class="topbar__nav">
+    {site.nav.map((item) => {
+      const external = !item.url.startsWith('/');
+      return (
+        <a
+          class:list={['tab', { 'is-active': isActive(item.url) }]}
+          href={item.url}
+          aria-current={isActive(item.url) ? 'page' : undefined}
+          {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+        >
+          <span class="tab__pool" aria-hidden="true">
+            <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+              <path d="M14 52 C 10 22, 50 6, 104 8 C 160 10, 192 26, 188 54 C 184 82, 140 94, 96 92 C 46 90, 18 80, 14 52 Z" filter="url(#rough-fine)" />
+            </svg>
+          </span>
+          <span class="tab__label">{item.title}</span>
+        </a>
+      );
+    })}
+  </nav>
+  <span class="topbar__rule" aria-hidden="true"></span>
+</header>
