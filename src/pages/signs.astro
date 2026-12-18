@@ -1,5 +1,5 @@
 ---
-// 每日一卦: one of the 64 hexagrams per day, the same for every visitor on that date.
+// 观象 (signs) — 「居则观其象而玩其辞」: one of the 64 hexagrams per day, the same for every visitor on that date.
 // The pick happens in the browser (the site is static), from the visitor's local date.
 import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
@@ -9,7 +9,7 @@ import { t } from '../i18n';
 
 const data = { hexagrams: HEXAGRAMS, trigrams: TRIGRAMS.map((tg, i) => ({ ...tg, ...TRIGRAM_NATURE[i] })) };
 ---
-<Sheet section="oracle">
+<Sheet section="signs">
   <section class="oracle" data-oracle>
     <p class="oracle__date" data-date>&nbsp;</p>
 
