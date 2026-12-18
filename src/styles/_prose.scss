@@ -15,7 +15,6 @@
   h2 { font-size: 1.7rem; }
   h3 { font-size: 1.35rem; }
   h4, h5, h6 { font-size: 1.12rem; }
-  html[data-lang="zh"] & :is(h1, h2, h3, h4, h5, h6) { font-family: $font-zh; font-weight: 600; }
 
   a {
     color: $ink;

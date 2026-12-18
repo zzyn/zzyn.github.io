@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Astrolabe from '../components/Astrolabe.astro';
 import Dippers from '../components/Dippers.astro';
 import Cosmos from '../components/Cosmos.astro';
+import Xiu from '../components/Xiu.astro';
 import T from '../components/T.astro';
 import { sections } from '../site.config';
 import Trigram from '../components/Trigram.astro';
@@ -14,6 +15,7 @@ const profile = await getProfile();
 <Base surface="home">
   <main class="stage" data-stage>
     <Cosmos />
+    <Xiu />
     <div class="stage__art" aria-hidden="true"><Astrolabe /></div>
     <div class="stage__sky" aria-hidden="true"><Dippers /></div>
 

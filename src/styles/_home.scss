@@ -49,6 +49,47 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   .cosmos .extra { display: none; }
 }
 
+/* ---------- 二十八星宿, framing the sky ---------- */
+
+.xiu {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: fade-in 3s $settle 1s backwards;
+  @media (max-width: 48rem) { display: none; }
+}
+.xiu__side { position: absolute; display: flex; justify-content: space-between; align-items: center; }
+// anticlockwise from 角: east (left) top → bottom, north (bottom) left → right,
+// west (right) bottom → top, south (top) right → left
+.xiu--east  { left: .9vw;  top: 22vh; bottom: 22vh; flex-direction: column; }
+.xiu--west  { right: .9vw; top: 24vh; bottom: 22vh; flex-direction: column-reverse; }
+.xiu--north { bottom: 1.2vh; left: 60vw; right: 9vw; flex-direction: row; }
+.xiu--south { top: 1.2vh;    left: 52vw; right: 13vw; flex-direction: row-reverse; }
+
+.xiu__lodge {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  svg { width: clamp(1.6rem, 2.2vw, 2.2rem); height: auto; overflow: visible; }
+  polyline { fill: none; stroke: $bone; stroke-opacity: .22; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  circle { fill: $bone; fill-opacity: .6; }
+  b { font-family: $font-zh; font-weight: 400; font-size: .72rem; color: rgba($bone, .5); }
+}
+.xiu--east .xiu__lodge, .xiu--west .xiu__lodge { flex-direction: column; gap: 0; }
+
+.xiu__title {
+  position: absolute;
+  font-family: $font-zh;
+  font-size: .62rem;
+  letter-spacing: .35em;
+  color: rgba($bone, .3);
+  white-space: nowrap;
+}
+.xiu--east .xiu__title, .xiu--west .xiu__title { top: -1.9rem; left: 50%; transform: translateX(-50%); writing-mode: vertical-rl; top: auto; bottom: calc(100% + .4rem); }
+.xiu--north .xiu__title { right: calc(100% + .8rem); }
+.xiu--south .xiu__title { right: calc(100% + .8rem); }
+
 /* ---------- astrolabe (罗盘) ---------- */
 
 // the whole plate is always on screen: right half on desktop, above the text on phones
@@ -145,21 +186,34 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   position: absolute;
   z-index: 1;
   inset: 0;
-  pointer-events: none;
+  pointer-events: none; // only the dipper stars take the pointer (see .dipper__hit)
   @media (max-width: 48rem) { display: none; }
 }
 .dipper {
   position: absolute;
-  width: clamp(8rem, 13vw, 13rem);
+  width: clamp(13rem, 19vw, 17.5rem);
   overflow: visible;
   animation: fade-in 3s $settle .8s backwards;
 
-  line { stroke: $bone; stroke-opacity: .16; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  circle { fill: $bone; fill-opacity: .75; animation: twinkle 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
-  text { fill: $bone; fill-opacity: .35; font-family: $font-zh; font-size: 9px; letter-spacing: 2px; }
+  line { stroke: $bone; stroke-opacity: .2; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .dipper__dot { fill: $bone; fill-opacity: .85; animation: twinkle 4.5s ease-in-out infinite; animation-delay: var(--d, 0s); transition: fill .2s $settle; }
+  .is-hidden .dipper__dot { fill: none; stroke: $bone; stroke-opacity: .6; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; animation: none; }
+  .dipper__hit { fill: transparent; pointer-events: all; }
+  .dipper__star { pointer-events: none; }
+  text { font-family: $font-zh; text-anchor: middle; fill: $bone; }
+  .dipper__dou { font-size: 11px; fill-opacity: .6; transition: fill-opacity .2s $settle; }
+  .dipper__grade { font-size: 8.5px; fill: $cinnabar; fill-opacity: .85; }
+  // the astronomical name shows only when you point at the star
+  .dipper__sky { font-size: 9px; fill-opacity: 0; transition: fill-opacity .25s $settle; }
+  .dipper__star:hover {
+    .dipper__dou { fill-opacity: 1; }
+    .dipper__sky { fill-opacity: .7; }
+    .dipper__dot { fill: $cinnabar; }
+  }
+  .dipper__label { font-size: 9.5px; letter-spacing: 3px; fill-opacity: .38; text-anchor: end; }
 }
-.dipper--nan { top: 6vh;  left: 41vw; transform: rotate(-8deg); }
-.dipper--bei { bottom: 7vh; left: 36vw; transform: rotate(12deg); }
+.dipper--nan { top: 1.2vh; left: 22vw; }
+.dipper--bei { bottom: 7.5vh; left: 30vw; }
 @keyframes twinkle { 50% { fill-opacity: .3; } }
 
 /* ---------- hello + menu (after the reference layout) ---------- */
@@ -175,12 +229,17 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   margin: 0 0 .1rem .3rem;
   font-style: italic;
   font-size: clamp(.9rem, min(1.5vw, 2.4vh), 1.25rem);
+  height: 1.6em;
+  line-height: 1.6;
   color: rgba($bone, .85);
 }
 .hello__name {
   @include bilingual-display;
   font-size: clamp(2.2rem, min(8vw, 10vh), 6.6rem);
   line-height: 1.02;
+  height: 1.02em;
+  white-space: nowrap;
+  > span { display: block; height: 100%; line-height: inherit; }
   margin-bottom: clamp(.6rem, 3.6vh, 2.6rem);
 }
 
@@ -249,6 +308,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   display: inline-block;
   font-size: clamp(1.3rem, min(4.2vw, 5vh), 3.3rem);
   line-height: 1.22;
+  height: 1.22em;
+  white-space: nowrap;
+  > span { display: block; height: 100%; line-height: inherit; }
 }
 
 // a clean pool of light that opens behind the hovered item

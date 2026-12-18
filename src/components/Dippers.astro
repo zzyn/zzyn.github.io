@@ -1,31 +1,55 @@
 ---
-// 北斗七星 and 南斗六星, drawn faintly in the sky beside the plate. The plate puts south
-// at the top, so 南斗 hangs above and 北斗 below.
+// 北斗 and 南斗 in the sky beside the plate (south is up, so 南斗 hangs above, 北斗 below).
+// Each star carries its 紫微斗数 name and grade, plus its astronomical name.
+// In 紫微斗数 all of these are 甲级: the fourteen main stars and the 六吉 (左辅, 右弼, 文曲 …)
+// and 禄存. 左辅 (洞明) is the real faint companion of 开阳; 右弼 (隐元) is traditionally
+// invisible, so it is drawn hollow.
+type Star = { x: number; y: number; dou: string; sky: string; grade: string; hidden?: boolean; dx?: number; dy?: number };
+
 const BEIDOU = {
-  label: '北斗',
+  label: '北斗七星 · 左辅右弼',
   stars: [
-    { name: '天枢', x: 14, y: 12 }, { name: '天璇', x: 18, y: 44 }, { name: '天玑', x: 58, y: 54 },
-    { name: '天权', x: 64, y: 26 }, { name: '玉衡', x: 98, y: 20 }, { name: '开阳', x: 128, y: 14 },
-    { name: '摇光', x: 160, y: 30 },
-  ],
+    { x: 14, y: 34, dou: '贪狼', sky: '天枢', grade: '甲' },
+    { x: 24, y: 104, dou: '巨门', sky: '天璇', grade: '甲' },
+    { x: 100, y: 118, dou: '禄存', sky: '天玑', grade: '甲' },
+    { x: 108, y: 54, dou: '文曲', sky: '天权', grade: '甲' },
+    { x: 172, y: 40, dou: '廉贞', sky: '玉衡', grade: '甲' },
+    { x: 232, y: 30, dou: '武曲', sky: '开阳', grade: '甲' },
+    { x: 290, y: 62, dou: '破军', sky: '摇光', grade: '甲' },
+    { x: 246, y: -6, dou: '左辅', sky: '洞明', grade: '甲' },
+    { x: 304, y: 14, dou: '右弼', sky: '隐元', grade: '甲', hidden: true },
+  ] as Star[],
   // bowl 枢-璇-玑-权-枢, handle 权-衡-阳-光
   path: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
+  box: '-14 -24 340 182',
 };
 const NANDOU = {
-  label: '南斗',
+  label: '南斗六星',
   stars: [
-    { name: '天府', x: 12, y: 40 }, { name: '天梁', x: 34, y: 18 }, { name: '天机', x: 62, y: 10 },
-    { name: '天同', x: 90, y: 18 }, { name: '天相', x: 102, y: 42 }, { name: '七杀', x: 132, y: 34 },
-  ],
+    { x: 14, y: 78, dou: '天府', sky: '司命', grade: '甲' },
+    { x: 66, y: 36, dou: '天梁', sky: '司禄', grade: '甲' },
+    { x: 124, y: 20, dou: '天机', sky: '延寿', grade: '甲' },
+    { x: 182, y: 36, dou: '天同', sky: '益算', grade: '甲' },
+    { x: 204, y: 90, dou: '天相', sky: '度厄', grade: '甲' },
+    { x: 268, y: 72, dou: '七杀', sky: '上生', grade: '甲' },
+  ] as Star[],
   path: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+  box: '-14 -10 310 150',
 };
 ---
 {[{ d: NANDOU, cls: 'dipper--nan' }, { d: BEIDOU, cls: 'dipper--bei' }].map(({ d, cls }) => (
-  <svg class:list={['dipper', cls]} viewBox="-6 -6 180 80" aria-hidden="true">
+  <svg class:list={['dipper', cls]} viewBox={d.box} aria-hidden="true">
     {d.path.map(([a, b]) => (
       <line x1={d.stars[a].x} y1={d.stars[a].y} x2={d.stars[b].x} y2={d.stars[b].y} />
     ))}
-    {d.stars.map((s, i) => <circle cx={s.x} cy={s.y} r={i === 0 ? 2.6 : 2.1} style={`--d:${i * 0.4}s`} />)}
-    <text x={d.stars.at(-1)!.x + 6} y={d.stars.at(-1)!.y + 22}>{d.label}</text>
+    {d.stars.map((s, i) => (
+      <g class:list={['dipper__star', { 'is-hidden': s.hidden }]}>
+        <circle class="dipper__hit" cx={s.x} cy={s.y + 8} r="16" />
+        <circle class="dipper__dot" cx={s.x} cy={s.y} r={s.hidden ? 3 : i === 0 ? 3.4 : 2.8} style={`--d:${i * 0.4}s`} />
+        <text class="dipper__dou" x={s.x} y={s.y + 16}>{s.dou}<tspan class="dipper__grade" dx="3">{s.grade}</tspan></text>
+        <text class="dipper__sky" x={s.x} y={s.y - 8}>{s.sky}</text>
+      </g>
+    ))}
+    <text class="dipper__label" x={Math.max(...d.stars.map((s) => s.x))} y={Math.max(...d.stars.map((s) => s.y)) + 36}>{d.label}</text>
   </svg>
 ))}

@@ -20,10 +20,11 @@ $settle: cubic-bezier(.25, 1, .5, 1);
 $measure: 42rem;
 $wide:    72rem;
 
-// Display text in either language: Young Serif for English, a heavy Song for Chinese.
+// Display text in either language, in one face: Young Serif draws every Latin letter
+// (so "Zack Zou" looks identical in both modes) and Noto Serif SC fills in only the
+// Chinese characters, at the same size and spacing — switching languages never reflows.
 @mixin bilingual-display {
-  .t-en { font-family: $font-display; font-weight: 400; letter-spacing: -.01em; }
-  .t-zh { font-family: $font-zh; font-weight: 900; letter-spacing: .04em; }
+  .t-en, .t-zh { font-family: $font-display; font-weight: 600; letter-spacing: -.01em; }
 }
 
 :root {

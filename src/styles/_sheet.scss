@@ -56,7 +56,6 @@
   color: $ink-2;
   transition: color .2s $settle, background-color .25s $settle;
 
-  .t-zh { font-family: $font-zh; letter-spacing: .1em; }
   &:hover { color: $ink; background: rgba($ink, .06); }
   &.is-active { color: $paper; background: $ink; }
 }
@@ -118,7 +117,6 @@
   border-top: 1px solid $hair;
   font-size: .85rem;
   color: $ink-3;
-  .t-zh { letter-spacing: .1em; }
 }
 
 /* ---------- shared bits ---------- */

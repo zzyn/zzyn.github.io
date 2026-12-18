@@ -94,7 +94,6 @@
   font-family: $font-display;
   font-size: clamp(1.35rem, 2.6vw, 1.9rem);
   a { @include underline-on-hover; }
-  html[data-lang="zh"] & { font-family: $font-zh; font-weight: 600; }
 }
 .row__summary { margin: .5rem 0 0; color: $ink-2; }
 .row__meta { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; font-size: .88rem; color: $ink-3; white-space: nowrap;
@@ -160,7 +159,6 @@
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.3;
   color: $ink;
-  html[data-lang="zh"] & { font-family: $font-zh; font-weight: 600; }
 }
 .about__links {
   display: flex;
