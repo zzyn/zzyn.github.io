@@ -10,7 +10,8 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: clamp(3.5rem, 9vh, 7rem) 6vw clamp(2rem, 6vh, 5rem) clamp(4.5rem, 12vw, 15rem);
+  // the left padding keeps the menu's trigram rings clear of the star scroll along the edge
+  padding: clamp(3.5rem, 9vh, 7rem) 6vw clamp(2rem, 6vh, 5rem) max(10rem, 12vw);
 
   @media (max-width: 48rem) { padding-left: 4.4rem; align-items: flex-end; }
 }
@@ -49,46 +50,33 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   .cosmos .extra { display: none; }
 }
 
-/* ---------- 二十八星宿, framing the sky ---------- */
+/* ---------- 二十八星宿: the ecliptic scroll around the edge ---------- */
 
-.xiu {
+.xiu-scroll {
   position: absolute;
   inset: 0;
   z-index: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   animation: fade-in 3s $settle 1s backwards;
-  @media (max-width: 48rem) { display: none; }
-}
-.xiu__side { position: absolute; display: flex; justify-content: space-between; align-items: center; }
-// anticlockwise from 角: east (left) top → bottom, north (bottom) left → right,
-// west (right) bottom → top, south (top) right → left
-.xiu--east  { left: .9vw;  top: 22vh; bottom: 22vh; flex-direction: column; }
-.xiu--west  { right: .9vw; top: 24vh; bottom: 22vh; flex-direction: column-reverse; }
-.xiu--north { bottom: 1.2vh; left: 60vw; right: 9vw; flex-direction: row; }
-.xiu--south { top: 1.2vh;    left: 52vw; right: 13vw; flex-direction: row-reverse; }
 
-.xiu__lodge {
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-  svg { width: clamp(1.6rem, 2.2vw, 2.2rem); height: auto; overflow: visible; }
-  polyline { fill: none; stroke: $bone; stroke-opacity: .22; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  circle { fill: $bone; fill-opacity: .6; }
-  b { font-family: $font-zh; font-weight: 400; font-size: .72rem; color: rgba($bone, .5); }
+  .xiu-scroll__ecliptic { fill: none; stroke: $bone; stroke-opacity: .14; stroke-width: 1; stroke-dasharray: 2 5; }
+  .xiu-scroll__tick { stroke: $bone; stroke-opacity: .16; stroke-width: 1; }
+  .xiu-scroll__line { fill: none; stroke: $bone; stroke-opacity: .26; stroke-width: 1; stroke-linejoin: round; }
+  .xiu-scroll__star { fill: $bone; fill-opacity: .8; }
+  text { font-family: $font-zh; text-anchor: middle; dominant-baseline: central; }
+  .xiu-scroll__name {
+    font-size: 11px;
+    fill: $bone;
+    fill-opacity: .62;
+    paint-order: stroke;
+    stroke: $xuan;
+    stroke-width: 3px;
+    stroke-opacity: .85;
+  }
+  .xiu-scroll__group { font-size: 9px; letter-spacing: 3px; fill: $bone; fill-opacity: .28; }
 }
-.xiu--east .xiu__lodge, .xiu--west .xiu__lodge { flex-direction: column; gap: 0; }
-
-.xiu__title {
-  position: absolute;
-  font-family: $font-zh;
-  font-size: .62rem;
-  letter-spacing: .35em;
-  color: rgba($bone, .3);
-  white-space: nowrap;
-}
-.xiu--east .xiu__title, .xiu--west .xiu__title { top: -1.9rem; left: 50%; transform: translateX(-50%); writing-mode: vertical-rl; top: auto; bottom: calc(100% + .4rem); }
-.xiu--north .xiu__title { right: calc(100% + .8rem); }
-.xiu--south .xiu__title { right: calc(100% + .8rem); }
 
 /* ---------- astrolabe (罗盘) ---------- */
 
@@ -97,13 +85,14 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   position: absolute;
   z-index: 1;
   top: 50%;
-  right: clamp(1rem, 4vw, 5rem);
-  width: min(88vh, 50vw);
+  right: clamp(4.5rem, 7vw, 7rem);
+  width: min(82vh, 46vw);
   aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
   animation: fade-in 2s $settle backwards;
 
+  @media (min-width: 48.01rem) and (max-width: 1100px) { width: min(82vh, 42vw); }
   @media (max-width: 48rem) {
     top: max(4.5rem, 6vh);
     right: 50%;
@@ -218,8 +207,8 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   }
   .dipper__label { font-size: 9.5px; letter-spacing: 3px; fill-opacity: .38; text-anchor: end; }
 }
-.dipper--nan { top: 1.2vh; left: 22vw; }
-.dipper--bei { bottom: 7.5vh; left: 30vw; }
+.dipper--nan { top: 9vh; left: 37vw; width: clamp(11rem, 15vw, 14rem); }
+.dipper--bei { bottom: 10vh; left: 31vw; width: clamp(11rem, 15vw, 14rem); }
 @keyframes twinkle { 50% { fill-opacity: .3; } }
 
 /* ---------- hello + menu (after the reference layout) ---------- */
@@ -241,7 +230,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 }
 .hello__name {
   @include bilingual-display;
-  font-size: clamp(2.2rem, min(8vw, 10vh), 6.6rem);
+  font-size: clamp(2.2rem, min(6.6vw, 10vh), 6.6rem);
   line-height: 1.02;
   height: 1.02em;
   white-space: nowrap;
