@@ -42,9 +42,6 @@ export function excerpt(post: Post, max = 120) {
 export const readingMinutes = (post: Post) =>
   Math.max(1, Math.round(stripMarkdown(post.body ?? '').length / 500));
 
-export const formatDate = (d: Date, long = false) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: long ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' });
-
 export const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/[\s_]+/g, '-').replace(/[^\p{L}\p{N}-]/gu, '');
 

@@ -1,0 +1,30 @@
+---
+import { t } from '../i18n';
+---
+{/* 太极 language switch: yang = English, yin = 中文. Spins half a turn on each flip. */}
+<button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language / 切换语言">
+  <svg class="lang-toggle__taiji" viewBox="0 0 40 40" aria-hidden="true">
+    <g filter="url(#rough-fine)">
+      <circle cx="20" cy="20" r="18" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" />
+      <path d="M20 2 a18 18 0 0 1 0 36 a9 9 0 0 1 0 -18 a9 9 0 0 0 0 -18 z" fill="var(--ink)" />
+      <circle cx="20" cy="11" r="3" fill="var(--paper)" />
+      <circle cx="20" cy="29" r="3" fill="var(--ink)" />
+    </g>
+  </svg>
+  <span class="lang-toggle__tip"><span class="t-en" lang="zh-CN">{t.toggle.en}</span><span class="t-zh" lang="en">{t.toggle.zh}</span></span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.lang === 'zh' ? 'en' : 'zh';
+      root.dataset.lang = next;
+      root.lang = next === 'zh' ? 'zh-CN' : 'en';
+      try { localStorage.setItem('lang', next); } catch {}
+      btn.classList.remove('is-flipping');
+      void btn.offsetWidth; // restart the animation
+      btn.classList.add('is-flipping');
+    });
+  });
+</script>

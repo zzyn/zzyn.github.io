@@ -1,0 +1,7 @@
+---
+// Bilingual text: renders both, CSS shows the active language.
+import type { Text } from '../i18n';
+interface Props { text?: Text; en?: string; zh?: string }
+const { text, en = text?.en ?? '', zh = text?.zh ?? '' } = Astro.props;
+---
+<span class="t-en" lang="en">{en}</span><span class="t-zh" lang="zh-CN">{zh}</span>

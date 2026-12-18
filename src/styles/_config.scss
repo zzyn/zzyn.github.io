@@ -1,12 +1,16 @@
-// Ink & paper — a single blue ink on grainy paper, hand-drawn lines.
-$ink:       #231ccb;
-$ink-2:     #3b35dc;
-$ink-deep:  #1a1594;
-$paper:     #fefefe;
-$speck:     #babafc;
-$wash:      rgba($ink, .07);
+// 水墨 — black ink on warm rice paper, light-ink washes, one cinnabar seal.
+$ink:       #1f1d1a;   // 焦墨 scorched ink
+$ink-2:     #45413b;   // 浓墨 thick ink
+$ink-deep:  #34312c;   // body text
+$paper:     #f3eee3;   // 宣纸 rice paper
+$speck:     #b9b2a4;   // 淡墨 light ink
+$mist:      #ddd6c8;   // 清墨 faint wash
+$cinnabar:  #b23a28;   // 朱砂 seal red
+$wash:      rgba($ink, .06);
 
-$font-serif: "Young Serif", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+$font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+$font-brush: "Ma Shan Zheng", "STXingkai", "Xingkai SC", "KaiTi", "Kaiti SC", serif;
+$font-serif: "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
 $font-read:  "Literata", "Noto Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
 $font-mono:  "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
@@ -16,9 +20,18 @@ $settle: cubic-bezier(.25, 1, .5, 1);
 $measure: 44rem;   // reading width
 $wide:    74rem;   // page width
 
+// Display text in either language: Young Serif for English, brush script for Chinese.
+@mixin bilingual-display {
+  .t-en { font-family: $font-display; font-weight: 400; letter-spacing: -.01em; }
+  .t-zh { font-family: $font-brush; font-weight: 400; letter-spacing: .06em; }
+}
+
 :root {
   --ink: #{$ink};
+  --ink-2: #{$ink-2};
   --ink-deep: #{$ink-deep};
   --paper: #{$paper};
   --speck: #{$speck};
+  --mist: #{$mist};
+  --cinnabar: #{$cinnabar};
 }

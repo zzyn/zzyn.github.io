@@ -35,3 +35,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+// Bilingual text: both languages are in the markup, only the active one shows.
+html[data-lang="en"] .t-zh,
+html[data-lang="zh"] .t-en { display: none !important; }

@@ -3,7 +3,9 @@ export const site = {
   title: '法天贵真',
   tagline: '人能常清静，天地悉皆归。',
   url: 'https://zzyn.github.io',
-  greeting: "hello, i'm",
+  // big name on the home page, per language (put your Chinese name in `zh` if you like)
+  name: { en: 'Zack Zou', zh: '法天贵真' },
+  verse: ['人能常清静', '天地悉皆归'],
   postsPerPage: 5,
   author: {
     name: 'Zack Zou',
@@ -16,11 +18,11 @@ export const site = {
   ],
   // numbered menu on the home page + tabs in the top bar
   nav: [
-    { title: 'blog', url: '/blog/' },
-    { title: 'categories', url: '/blog/categories/' },
-    { title: 'tags', url: '/blog/tags/' },
-    { title: 'about', url: '/about/' },
-    { title: 'github', url: 'https://github.com/zzyn' },
+    { en: 'writings', zh: '文章', url: '/blog/' },
+    { en: 'categories', zh: '分类', url: '/blog/categories/' },
+    { en: 'tags', zh: '标签', url: '/blog/tags/' },
+    { en: 'about', zh: '关于', url: '/about/' },
+    { en: 'github', zh: '代码', url: 'https://github.com/zzyn' },
   ],
   mathjax: true,
   googleAnalytics: '', // e.g. 'G-XXXXXXX'; leave blank to disable

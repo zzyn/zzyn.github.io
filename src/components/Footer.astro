@@ -4,7 +4,8 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <span class="wavy-rule" aria-hidden="true"></span>
-  <p class="footer__motto">{site.tagline}</p>
+  <p class="footer__motto t-zh" lang="zh-CN">{site.tagline}</p>
+  <p class="footer__motto t-en" lang="en">Be still and clear, and all of heaven and earth returns to you.</p>
   <p class="footer__links">
     {site.contact.map((c) => (<><a href={c.url}>{c.label}</a> · </>))}
     <a href="/atom.xml">rss</a>

@@ -2,7 +2,10 @@
 
 .year { margin-top: 3rem; }
 .year__title {
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-family: $font-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  letter-spacing: .04em;
   margin-bottom: 1rem;
   scroll-margin-top: 1rem;
 }
@@ -19,7 +22,9 @@
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    border-top: 2.5px solid $speck;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba($ink, .28) 8%, rgba($ink, .16) 70%, transparent);
+    border-radius: 50%;
     filter: url(#rough);
   }
   &:last-child::after { display: none; }
@@ -32,11 +37,14 @@
 
 .row__date {
   font-weight: 600;
+  color: $ink-2;
   font-size: .92rem;
 }
 
 .row__title {
-  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  font-family: $font-serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   a {
     text-decoration: none;
     background: linear-gradient($wash, $wash) no-repeat 0 88% / 0 .45em;
@@ -66,7 +74,8 @@
 
 .section { max-width: $wide; margin-top: 5rem; }
 .section__title {
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  @include bilingual-display;
+  font-size: clamp(2rem, 3.8vw, 2.7rem);
   padding-bottom: .4rem;
 }
 .comments #disqus_thread { margin-top: 1.5rem; }

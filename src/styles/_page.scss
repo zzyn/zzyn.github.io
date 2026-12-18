@@ -18,14 +18,17 @@
   gap: 2rem;
 }
 .page-head__title {
+  @include bilingual-display;
   font-size: clamp(3.6rem, 11vw, 7.5rem);
-  line-height: .95;
-  letter-spacing: -.01em;
+  line-height: 1;
+  .t-zh { font-size: 1.08em; }
 }
 .page-head__sub {
-  margin: 1rem 0 0;
+  margin: .6rem 0 0 .3rem;
   font-style: italic;
-  color: $ink-deep;
+  font-size: 1.1rem;
+  color: $ink-2;
+  &::before { content: ""; display: inline-block; width: 2.2em; height: 2px; margin-right: .6em; vertical-align: middle; background: $cinnabar; }
 }
 
 .desk-art {
@@ -71,6 +74,7 @@
   sup { font-size: .7em; opacity: .7; }
 
   &:hover { color: $paper; transform: rotate(-3deg); }
+  &:hover::before { filter: url(#bleed); }
   &:hover::before { background: $ink; border-color: $ink; }
 }
 
@@ -82,4 +86,4 @@
   justify-content: space-between;
   margin-top: 3rem;
 }
-.pager__count { font-family: $font-serif; font-size: 1.2rem; }
+.pager__count { font-family: $font-serif; font-size: 1.1rem; letter-spacing: .1em; }

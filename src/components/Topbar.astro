@@ -1,6 +1,6 @@
 ---
 import { site } from '../site.config';
-import MoonMark from './MoonMark.astro';
+import T from './T.astro';
 
 const path = Astro.url.pathname;
 const isActive = (url: string) =>
@@ -9,8 +9,8 @@ const isActive = (url: string) =>
 ---
 <header class="topbar">
   <a class="topbar__home" href="/" title={site.title}>
-    <MoonMark />
-    <span>{site.author.name}</span>
+    <span class="topbar__seal" aria-hidden="true">真</span>
+    <T text={site.name} />
   </a>
   <nav class="topbar__nav">
     {site.nav.map((item) => {
@@ -27,7 +27,7 @@ const isActive = (url: string) =>
               <path d="M14 52 C 10 22, 50 6, 104 8 C 160 10, 192 26, 188 54 C 184 82, 140 94, 96 92 C 46 90, 18 80, 14 52 Z" filter="url(#rough-fine)" />
             </svg>
           </span>
-          <span class="tab__label">{item.title}</span>
+          <span class="tab__label"><T en={item.en} zh={item.zh} /></span>
         </a>
       );
     })}

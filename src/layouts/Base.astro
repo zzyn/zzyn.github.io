@@ -4,31 +4,42 @@ import { site } from '../site.config';
 import Filters from '../components/Filters.astro';
 import Topbar from '../components/Topbar.astro';
 import Footer from '../components/Footer.astro';
+import LangToggle from '../components/LangToggle.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  /** 'night' = ink-blue home page, 'paper' = everything else */
-  surface?: 'night' | 'paper';
+  /** 'home' = full-bleed landscape page, 'paper' = everything else (top bar + footer) */
+  surface?: 'home' | 'paper';
 }
 const { title, description = site.tagline, surface = 'paper' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // apply the saved language before first paint (default: English)
+      try {
+        var l = localStorage.getItem('lang');
+        if (l === 'zh' || l === 'en') {
+          document.documentElement.dataset.lang = l;
+          document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#231ccb" />
+    <meta name="theme-color" content="#f3eee3" />
     <link rel="canonical" href={new URL(Astro.url.pathname, site.url)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+SC:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Ma+Shan+Zheng&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+SC:wght@400;600;900&display=swap"
     />
 
     <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch-icon-precomposed.png" />
@@ -54,8 +65,9 @@ const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site
       </>
     )}
   </head>
-  <body class={surface}>
+  <body class:list={["paper", { "is-home": surface === "home" }]}>
     <Filters />
+    <LangToggle />
     {surface === 'paper' ? (
       <>
         <Topbar />

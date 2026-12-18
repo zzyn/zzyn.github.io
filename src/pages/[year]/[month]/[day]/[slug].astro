@@ -2,8 +2,10 @@
 import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
 import PostRow from '../../../../components/PostRow.astro';
+import T from '../../../../components/T.astro';
+import { t, readTime, dateText } from '../../../../i18n';
 import {
-  getPosts, postPath, postDisqusId, excerpt, readingMinutes, formatDate, slugify, type Post,
+  getPosts, postPath, postDisqusId, excerpt, readingMinutes, slugify, type Post,
 } from '../../../../lib/posts';
 import { site } from '../../../../site.config';
 
@@ -24,13 +26,13 @@ const { Content } = await render(post);
   <article class="post">
     <header class="post-head">
       <p class="post-head__meta">
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, true)}</time>
-        <span>· {readingMinutes(post)} min read</span>
+        <time datetime={post.data.date.toISOString()}><T text={dateText(post.data.date, true)} /></time>
+        <span>· <T text={readTime(readingMinutes(post))} /></span>
       </p>
       <h1 class="post-head__title">{post.data.title}</h1>
       {post.data.tags.length > 0 && (
         <p class="post-head__tags">
-          {post.data.tags.map((t) => <a class="pill" href={`/blog/tags/#${slugify(t)}`}>{t}</a>)}
+          {post.data.tags.map((tag) => <a class="pill" href={`/blog/tags/#${slugify(tag)}`}>{tag}</a>)}
         </p>
       )}
     </header>
@@ -39,14 +41,14 @@ const { Content } = await render(post);
 
   {related.length > 0 && (
     <section class="section">
-      <h2 class="section__title">more writings</h2>
+      <h2 class="section__title"><T text={t.more} /></h2>
       {related.map((p) => <PostRow post={p} />)}
     </section>
   )}
 
   {site.disqus && (
     <section class="section comments">
-      <h2 class="section__title">comments</h2>
+      <h2 class="section__title"><T text={t.comments} /></h2>
       <div id="disqus_thread"></div>
       <script
         is:inline

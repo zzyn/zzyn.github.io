@@ -17,12 +17,24 @@
   display: inline-flex;
   align-items: center;
   gap: .6rem;
-  font-family: $font-serif;
-  font-size: 1.45rem;
+  @include bilingual-display;
+  font-size: 1.6rem;
   text-decoration: none;
 
-  .moon-mark { width: 1.9rem; height: 1.9rem; overflow: visible; transition: transform .4s $spring; }
-  &:hover .moon-mark { transform: rotate(-18deg) scale(1.1); }
+  .topbar__seal {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 3px;
+    background: $cinnabar;
+    color: $paper;
+    font-family: $font-brush;
+    font-size: 1.15rem;
+    filter: url(#rough-fine);
+    transition: transform .4s $spring;
+  }
+  &:hover .topbar__seal { transform: rotate(-10deg) scale(1.1); }
 }
 
 .topbar__nav {
@@ -36,7 +48,8 @@
   padding: .2rem .8rem .3rem;
   font-family: $font-read;
   font-weight: 600;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
+  .t-zh { font-family: $font-serif; letter-spacing: .12em; }
   text-decoration: none;
   transition: color .2s $settle;
 
@@ -48,7 +61,7 @@
     transform: scale(.7) rotate(-4deg);
     transition: opacity .2s $settle, transform .35s $spring;
     svg { width: 100%; height: 100%; overflow: visible; }
-    path { fill: $ink; }
+    path { fill: $ink; filter: url(#bleed); }
   }
 
   &:hover .tab__pool { opacity: .12; transform: none; }
@@ -61,5 +74,5 @@
   left: clamp(1.2rem, 4vw, 3rem);
   right: clamp(1.2rem, 4vw, 3rem);
   bottom: 0;
-  &::before { @include wavy-line($ink, 3px); }
+  &::before { @include wavy-line($ink, 4px); }
 }

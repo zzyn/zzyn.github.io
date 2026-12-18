@@ -1,41 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
 import HomeArt from '../components/HomeArt.astro';
+import T from '../components/T.astro';
 import { site } from '../site.config';
+import { t, numerals } from '../i18n';
 
-const numerals = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+// an ink blot that blooms behind the hovered item
+const blot =
+  'M18 50 C 8 26, 46 8, 110 10 C 168 8, 196 24, 192 50 C 190 74, 158 92, 102 90 C 50 92, 24 78, 18 50 Z';
 ---
-<Base surface="night">
+<Base surface="home">
   <main class="stage">
     <HomeArt />
+
+    <p class="verse t-zh" lang="zh-CN" aria-label={site.tagline}>
+      {site.verse.map((line) => <span>{line}</span>)}
+    </p>
+
     <section class="hello">
-      <p class="hello__greet">{site.greeting}</p>
-      <h1 class="hello__name">{site.author.name}</h1>
-      <p class="hello__motto"><span class="hello__title">{site.title}</span> {site.tagline}</p>
+      <p class="hello__greet"><T text={t.greeting} /></p>
+      <h1 class="hello__name"><T text={site.name} /></h1>
 
       <nav class="menu">
         {site.nav.map((item, i) => {
           const external = !item.url.startsWith('/');
           return (
-            <a class="menu__link" href={item.url} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <a class="menu__link" href={item.url} style={`--i:${i}`} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
               <span class="menu__mark" aria-hidden="true">
                 <svg viewBox="0 0 40 40"><circle class="menu__dot" cx="20" cy="20" r="14" filter="url(#rough-fine)" /></svg>
-                <i>{numerals[i]}</i>
+                <i><T en={numerals.en[i]} zh={numerals.zh[i]} /></i>
               </span>
-              <span class="menu__label">{item.title}</span>
+              <span class="menu__label">
+                <span class="menu__pool" aria-hidden="true">
+                  <svg viewBox="0 0 210 100" preserveAspectRatio="none">
+                    <path class="menu__blot" d={blot} fill="var(--ink)" filter="url(#bleed)" />
+                    <path d={blot} fill="var(--ink-2)" filter="url(#stipple)" opacity=".55" />
+                    <circle class="menu__drop" cx="202" cy="22" r="4.5" fill="var(--ink)" />
+                    <circle class="menu__drop" cx="12" cy="86" r="3.5" fill="var(--ink)" />
+                    <circle class="menu__drop" cx="186" cy="94" r="2.5" fill="var(--ink)" />
+                  </svg>
+                </span>
+                <span class="menu__text"><T en={item.en} zh={item.zh} /></span>
+              </span>
             </a>
           );
         })}
       </nav>
-
-      <p class="hello__links">
-        {site.contact.map((c, i) => (
-          <>
-            {i > 0 && <span aria-hidden="true">·</span>}
-            <a href={c.url}>{c.label}</a>
-          </>
-        ))}
-      </p>
     </section>
   </main>
 </Base>
