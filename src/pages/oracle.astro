@@ -1,0 +1,88 @@
+---
+// 每日一卦: one of the 64 hexagrams per day, the same for every visitor on that date.
+// The pick happens in the browser (the site is static), from the visitor's local date.
+import Sheet from '../layouts/Sheet.astro';
+import T from '../components/T.astro';
+import { HEXAGRAMS, TRIGRAM_NATURE } from '../lib/hexagrams';
+import { TRIGRAMS } from '../lib/trigrams';
+import { t } from '../i18n';
+
+const data = { hexagrams: HEXAGRAMS, trigrams: TRIGRAMS.map((tg, i) => ({ ...tg, ...TRIGRAM_NATURE[i] })) };
+---
+<Sheet section="oracle">
+  <section class="oracle" data-oracle>
+    <p class="oracle__date" data-date>&nbsp;</p>
+
+    <div class="oracle__main">
+      <div class="oracle__figure" data-lines aria-hidden="true"></div>
+
+      <div class="oracle__text">
+        <p class="oracle__no" data-no>&nbsp;</p>
+        <h2 class="oracle__name"><span data-name lang="zh-CN">&nbsp;</span></h2>
+        <p class="oracle__en" data-en>&nbsp;</p>
+        <p class="oracle__trigrams" data-trigrams>&nbsp;</p>
+        <blockquote class="oracle__judgment" lang="zh-CN" data-text>&nbsp;</blockquote>
+      </div>
+    </div>
+
+    <p class="oracle__note"><T text={t.oracleNote} /></p>
+  </section>
+
+  <script type="application/json" data-oracle-data set:html={JSON.stringify(data)} />
+
+  <script>
+    type Hex = { n: number; zh: string; en: string; lower: number; upper: number; text: string };
+    type Tri = { name: string; lines: number[]; zh: string; en: string };
+
+    // mulberry32: a tiny seeded PRNG, so a date always maps to the same hexagram
+    const seeded = (seed: number) => () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+
+    function render() {
+      const root = document.querySelector<HTMLElement>('[data-oracle]');
+      const raw = document.querySelector('[data-oracle-data]')?.textContent;
+      if (!root || !raw) return;
+      const { hexagrams, trigrams } = JSON.parse(raw) as { hexagrams: Hex[]; trigrams: Tri[] };
+
+      const now = new Date();
+      const key = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+      const rand = seeded(key);
+      rand(); // discard the first draw
+      const hex = hexagrams[Math.floor(rand() * 64)];
+      const lower = trigrams[hex.lower], upper = trigrams[hex.upper];
+      const zh = document.documentElement.dataset.lang === 'zh';
+
+      const set = (sel: string, text: string) => { const el = root.querySelector(sel); if (el) el.textContent = text; };
+      set('[data-date]', zh
+        ? `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`
+        : now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+      set('[data-no]', zh ? `第 ${hex.n} 卦` : `Hexagram ${hex.n}`);
+      set('[data-name]', hex.zh);
+      set('[data-en]', hex.en);
+      set('[data-trigrams]', zh
+        ? `上${upper.name}${upper.zh} · 下${lower.name}${lower.zh}`
+        : `${upper.en} over ${lower.en}  ·  ${upper.name} ${upper.zh} / ${lower.name} ${lower.zh}`);
+      set('[data-text]', hex.text);
+
+      // six lines, drawn bottom → top
+      const lines = [...lower.lines, ...upper.lines];
+      const figure = root.querySelector<HTMLElement>('[data-lines]')!;
+      figure.innerHTML = '';
+      lines.forEach((solid, i) => {
+        const line = document.createElement('div');
+        line.className = `oracle__line ${solid ? 'is-yang' : 'is-yin'}`;
+        line.style.setProperty('--i', String(i));
+        line.innerHTML = solid ? '<span></span>' : '<span></span><span></span>';
+        figure.prepend(line); // top of the column is the top line
+      });
+      root.classList.add('is-ready');
+    }
+
+    document.addEventListener('astro:page-load', render);
+    document.addEventListener('langchange', render);
+  </script>
+</Sheet>

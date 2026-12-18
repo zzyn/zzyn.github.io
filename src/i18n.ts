@@ -21,10 +21,12 @@ export const t = {
     en: "The chat isn't connected yet — check back soon.",
     zh: '聊天还没有接通，稍后再来吧。',
   },
+  oracleNote: {
+    en: 'A new hexagram each day, the same for everyone. Read it as a prompt for reflection, not a forecast.',
+    zh: '每天一卦，人人相同。权当一次静心的提示，而非预言。',
+  },
   chatError: { en: 'Something went wrong. Please try again.', zh: '出了点问题，请再试一次。' },
 } satisfies Record<string, Text>;
-
-export const roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 
 export const dateText = (d: Date, style: 'short' | 'long' = 'short'): Text => ({
   en: d.toLocaleDateString('en-US', { year: 'numeric', month: style === 'long' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC' }),

@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Sheet from '../layouts/Sheet.astro';
+import T from '../components/T.astro';
+import { getAbout, getSocials } from '../lib/content';
+
+const about = await getAbout();
+const { Content } = await render(about);
+const socials = await getSocials();
+---
+<Sheet section="about" description={about.data.headline.en}>
+  <div class="about">
+    {(about.data.headline.en || about.data.headline.zh) && (
+      <p class="about__lead"><T text={about.data.headline} /></p>
+    )}
+    <div class="prose"><Content /></div>
+    {socials.length > 0 && (
+      <p class="about__links">
+        {socials.map((l) => <a href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.platform}</a>)}
+      </p>
+    )}
+  </div>
+</Sheet>

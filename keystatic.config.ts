@@ -17,7 +17,7 @@ export default config({
   ui: {
     brand: { name: 'Zack Zou' },
     navigation: {
-      About: ['profile', 'socials', 'chat'],
+      About: ['profile', 'about', 'socials', 'chat'],
       Sections: ['takes', 'projects', 'writings', 'journey', 'recs'],
     },
   },
@@ -34,6 +34,20 @@ export default config({
           label: 'Notes for the AI',
           description: 'Extra facts the chat may use when answering as you (background, interests, how you like to answer). This is public in the repo.',
           multiline: true,
+        }),
+      },
+    }),
+    about: singleton({
+      label: 'About page',
+      path: 'src/content/about',
+      format: { contentField: 'content' },
+      entryLayout: 'content',
+      schema: {
+        headline: bilingual('Headline', true),
+        content: fields.markdoc({
+          label: 'Body',
+          extension: 'md',
+          options: { image: { directory: 'public/img/about', publicPath: '/img/about/' } },
         }),
       },
     }),

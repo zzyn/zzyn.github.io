@@ -6,6 +6,9 @@ export async function getProfile() {
 export async function getSocials() {
   return (await getEntry('socials', 'socials'))?.data.links ?? [];
 }
+export async function getAbout() {
+  return (await getEntry('about', 'about'))!;
+}
 export async function getChat() {
   return (await getEntry('chat', 'chat'))!.data;
 }

@@ -2,13 +2,13 @@
 // rebuilt on every deploy. The worker fetches this and uses it as the AI's context.
 import type { APIRoute } from 'astro';
 import {
-  getProfile, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
+  getProfile, getAbout, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
 } from '../../lib/content';
 import { site } from '../../site.config';
 
 export const GET: APIRoute = async () => {
-  const [profile, socials, takes, projects, writings, journey, recs] = await Promise.all([
-    getProfile(), getSocials(), getTakes(), getProjects(), getWritings(), getJourney(), getRecs(),
+  const [profile, about, socials, takes, projects, writings, journey, recs] = await Promise.all([
+    getProfile(), getAbout(), getSocials(), getTakes(), getProjects(), getWritings(), getJourney(), getRecs(),
   ]);
   const abs = (href: string) => (href.startsWith('/') ? new URL(href, site.url).href : href);
   const out: string[] = [];
@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
 
   out.push(`# ${profile.name.en}${profile.name.zh && profile.name.zh !== profile.name.en ? ` (${profile.name.zh})` : ''}`, '');
   out.push(`Website: ${site.url}`, `Tagline: ${profile.tagline.en} / ${profile.tagline.zh}`, `Bio: ${profile.bio.en} / ${profile.bio.zh}`, '');
+  section('About (from the About page)', [plainText(about.body ?? '')]);
   if (profile.aiNotes.trim()) section('Notes from Zack', [profile.aiNotes.trim()]);
   section('Socials', socials.map((l) => `- ${l.platform}: ${l.handle} (${l.url})`));
   section('Projects', projects.map((p) =>

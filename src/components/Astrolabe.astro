@@ -1,7 +1,7 @@
 ---
 // A full line-drawn compass plate (罗盘), south at the top (南上北下), outside → in:
-//   64 ticks · 十二地支 · 十天干 · 先天八卦 · 奇门八门 · 二十四节气 · 阴阳五行 · 洛书九宫 · 太极
-// Each ring drifts at its own speed. Hovering a menu item turns the trigram ring
+//   六十四卦 · 二十八星宿 · 十二地支 · 二十四山 · 先天八卦 · 奇门八门 · 二十四节气 · 阴阳五行 · 洛书九宫 · 太极
+// Each ring drifts at its own pace. Hovering a menu item turns the trigram ring
 // (CSS var --turn) so that section's trigram faces the menu, and lights it.
 import { TRIGRAMS } from '../lib/trigrams';
 
@@ -11,12 +11,31 @@ const at = (r: number, a: number) => {
   const rad = (a * Math.PI) / 180;
   return { x: +(C + r * Math.sin(rad)).toFixed(2), y: +(C - r * Math.cos(rad)).toFixed(2) };
 };
-const ring = (r: number, cls = '') => ({ r, cls });
+const spoke = (r1: number, r2: number, a: number) => {
+  const p = at(r1, a), q = at(r2, a);
+  return { x1: p.x, y1: p.y, x2: q.x, y2: q.y };
+};
+
+// 六十四卦, 伏羲先天圆图: 乾 at the top; 乾…复 run down the east (left) half, 姤…坤 down the west (right).
+// In 先天 order k = 0…63 the hexagram's value is 63 − k, bottom line as the high bit.
+const HEX = Array.from({ length: 64 }, (_, k) => {
+  const v = 63 - k;
+  const lines = Array.from({ length: 6 }, (_, i) => (v >> (5 - i)) & 1); // bottom → top
+  const angle = k < 32 ? -(k + 0.5) * 5.625 : (k - 32 + 0.5) * 5.625;
+  return { lines, angle };
+});
+
+// 二十八星宿 by 四象: 青龙 east (left), 玄武 north (bottom), 白虎 west (right), 朱雀 south (top)
+const XIU = '角亢氐房心尾箕斗牛女虚危室壁奎娄胃昴毕觜参井鬼柳星张翼轸'.split('');
+const xiuAngle = (n: number) => 270 + 3 * (360 / 28) - n * (360 / 28);
 
 // 十二地支, 午 at the top (south), clockwise: west on the right, east on the left
 const ZHI = ['午', '未', '申', '酉', '戌', '亥', '子', '丑', '寅', '卯', '辰', '巳'];
-// 十天干 in 五行相生 order from the top: 丙丁(火) 戊己(土) 庚辛(金) 壬癸(水) 甲乙(木)
-const GAN = ['丙', '丁', '戊', '己', '庚', '辛', '壬', '癸', '甲', '乙'];
+
+// 二十四山, clockwise from 午 (south). 天干 dim, 地支 and the four trigrams bright.
+const SHAN = '午丁未坤申庚酉辛戌乾亥壬子癸丑艮寅甲卯乙辰巽巳丙'.split('');
+const GAN = new Set('甲乙丙丁庚辛壬癸'.split(''));
+
 // 奇门八门 on their 后天 directions, clockwise from the top (south)
 const MEN = ['景门', '死门', '惊门', '开门', '休门', '生门', '伤门', '杜门'];
 // 先天八卦 positions (degrees clockwise from the top): 乾南 坤北 离东 坎西 …
@@ -26,11 +45,10 @@ const WUXING = ['火', '土', '金', '水', '木'];
 // 洛书 with 9 at the top (south)
 const LUOSHU = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
 
-const ticks = Array.from({ length: 64 }, (_, i) => i * (360 / 64));
 const terms = Array.from({ length: 24 }, (_, i) => i * 15 + 7.5);
-const wx = WUXING.map((name, i) => ({ name, ...at(200, i * 72), inner: at(176, i * 72) }));
+const wx = WUXING.map((name, i) => ({ name, ...at(196, i * 72), inner: at(172, i * 72) }));
 const star = [0, 2, 4, 1, 3].map((i) => `${wx[i].inner.x},${wx[i].inner.y}`).join(' ');
-const cell = 62;
+const cell = 58;
 ---
 <svg class="astrolabe" viewBox="0 0 1000 1000" aria-hidden="true">
   <defs>
@@ -39,53 +57,76 @@ const cell = 62;
       <stop offset="1" stop-color="var(--bone)" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0" stop-color="var(--bone)" stop-opacity=".1" />
+      <stop offset="0" stop-color="var(--bone)" stop-opacity=".14" />
+      <stop offset=".6" stop-color="var(--bone)" stop-opacity=".09" />
       <stop offset="1" stop-color="var(--bone)" stop-opacity="0" />
     </linearGradient>
   </defs>
 
-  {/* a faint wedge of light reaching toward the menu */}
-  <path class="astrolabe__beam" d={`M${C} ${C - 40} L-1600 ${C - 460} L-1600 ${C + 300} L${C} ${C + 40} Z`} fill="url(#beam)" />
+  {/* a beam of light from the plate; index.astro turns it (CSS var --beam) toward
+      the hovered menu item, or the name when nothing is hovered */}
+  <path class="astrolabe__beam" d={`M${C} ${C - 26} L${C - 2400} ${C - 150} L${C - 2400} ${C + 150} L${C} ${C + 26} Z`} fill="url(#beam)" />
   <circle cx={C} cy={C} r="320" fill="url(#glow)" class="no-stroke" />
 
-  {/* 64 ticks */}
-  <g class="ring ring--ticks">
-    <circle cx={C} cy={C} r="492" />
-    {ticks.map((a, i) => {
-      const p = at(492, a), q = at(i % 8 === 0 ? 466 : 480, a);
-      return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} />;
-    })}
+  {/* 六十四卦 */}
+  <g class="ring ring--hex">
+    <circle cx={C} cy={C} r="497" />
+    <circle cx={C} cy={C} r="456" class="faint" />
+    {HEX.map(({ lines, angle }) => (
+      <g transform={`rotate(${angle} ${C} ${C})`}>
+        {lines.map((solid, i) => {
+          const y = C - 463 - 3 - i * 4.9; // bottom line innermost
+          return solid ? (
+            <rect x={C - 12} y={y} width="24" height="3" />
+          ) : (
+            <>
+              <rect x={C - 12} y={y} width="10" height="3" />
+              <rect x={C + 2} y={y} width="10" height="3" />
+            </>
+          );
+        })}
+      </g>
+    ))}
+  </g>
+
+  {/* 二十八星宿 */}
+  <g class="ring ring--xiu">
+    <circle cx={C} cy={C} r="414" class="faint" />
+    {XIU.map((ch, n) => (
+      <text class="glyph glyph--xiu" transform={`rotate(${xiuAngle(n)} ${C} ${C})`} x={C} y={C - 435}>{ch}</text>
+    ))}
+    {[0, 7, 14, 21].map((n) => <line {...spoke(414, 456, xiuAngle(n) + 180 / 28)} class="faint" />)}
   </g>
 
   {/* 十二地支 */}
   <g class="ring ring--zhi">
-    <circle cx={C} cy={C} r="424" class="faint" />
+    <circle cx={C} cy={C} r="372" class="faint" />
     {ZHI.map((ch, i) => (
-      <text class="glyph glyph--zhi" transform={`rotate(${i * 30} ${C} ${C})`} x={C} y={C - 445}>{ch}</text>
+      <text class="glyph glyph--zhi" transform={`rotate(${i * 30} ${C} ${C})`} x={C} y={C - 393}>{ch}</text>
     ))}
-    {ZHI.map((_, i) => { const p = at(424, i * 30 + 15), q = at(466, i * 30 + 15); return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="faint" />; })}
+    {ZHI.map((_, i) => <line {...spoke(372, 414, i * 30 + 15)} class="faint" />)}
   </g>
 
-  {/* 十天干 */}
-  <g class="ring ring--gan">
-    <circle cx={C} cy={C} r="378" class="faint" />
-    {GAN.map((ch, i) => (
-      <text class="glyph glyph--gan" transform={`rotate(${i * 36} ${C} ${C})`} x={C} y={C - 400}>{ch}</text>
+  {/* 二十四山 */}
+  <g class="ring ring--shan">
+    <circle cx={C} cy={C} r="336" class="faint" />
+    {SHAN.map((ch, i) => (
+      <text class:list={['glyph', 'glyph--shan', { 'is-gan': GAN.has(ch) }]} transform={`rotate(${i * 15} ${C} ${C})`} x={C} y={C - 354}>{ch}</text>
     ))}
   </g>
 
-  {/* 先天八卦 — bottom line innermost, as on a real plate */}
+  {/* 先天八卦 — bottom line innermost */}
   <g class="astrolabe__trigrams">
     {TRIGRAMS.map((tg, i) => (
       <g class="astrolabe__trigram" data-trigram={i} data-angle={XIANTIAN[tg.name]} transform={`rotate(${XIANTIAN[tg.name]} ${C} ${C})`}>
         {tg.lines.map((solid, j) => {
-          const y = C - 326 - j * 18;
+          const y = C - 302 - j * 14;
           return solid ? (
-            <rect x={C - 30} y={y} width="60" height="10" rx="2" />
+            <rect x={C - 26} y={y} width="52" height="8" rx="1.5" />
           ) : (
             <>
-              <rect x={C - 30} y={y} width="25" height="10" rx="2" />
-              <rect x={C + 5} y={y} width="25" height="10" rx="2" />
+              <rect x={C - 26} y={y} width="22" height="8" rx="1.5" />
+              <rect x={C + 4} y={y} width="22" height="8" rx="1.5" />
             </>
           );
         })}
@@ -95,23 +136,23 @@ const cell = 62;
 
   {/* 奇门八门 */}
   <g class="ring ring--men">
-    <circle cx={C} cy={C} r="302" />
-    <circle cx={C} cy={C} r="250" class="faint" />
+    <circle cx={C} cy={C} r="284" />
+    <circle cx={C} cy={C} r="244" class="faint" />
     {MEN.map((name, i) => (
-      <text class="glyph glyph--men" transform={`rotate(${i * 45} ${C} ${C})`} x={C} y={C - 270}>{name}</text>
+      <text class="glyph glyph--men" transform={`rotate(${i * 45} ${C} ${C})`} x={C} y={C - 264}>{name}</text>
     ))}
-    {MEN.map((_, i) => { const p = at(250, i * 45 + 22.5), q = at(302, i * 45 + 22.5); return <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} class="faint" />; })}
+    {MEN.map((_, i) => <line {...spoke(244, 284, i * 45 + 22.5)} class="faint" />)}
   </g>
 
   {/* 二十四节气 */}
   <g class="ring ring--terms">
-    {terms.map((a, i) => { const p = at(236, a); return <circle cx={p.x} cy={p.y} r={i % 6 === 2 ? 3.6 : 2} class="dot" />; })}
-    <circle cx={C} cy={C} r="222" class="faint" />
+    {terms.map((a, i) => { const p = at(232, a); return <circle cx={p.x} cy={p.y} r={i % 6 === 2 ? 3.4 : 1.9} class="dot" />; })}
+    <circle cx={C} cy={C} r="220" class="faint" />
   </g>
 
   {/* 阴阳五行: 相生 around the circle, 相克 along the star */}
   <g class="ring ring--wuxing">
-    <circle cx={C} cy={C} r="176" class="faint" />
+    <circle cx={C} cy={C} r="172" class="faint" />
     <polygon points={star} class="faintest" />
     {wx.map((p) => <text class="glyph glyph--wx" x={p.x} y={p.y}>{p.name}</text>)}
   </g>
@@ -132,9 +173,9 @@ const cell = 62;
 
   {/* 太极 at the heart */}
   <g class="astrolabe__core">
-    <circle cx={C} cy={C} r="22" class="core-yang" />
-    <path d={`M${C} ${C - 22} a22 22 0 0 1 0 44 a11 11 0 0 1 0 -22 a11 11 0 0 0 0 -22 z`} class="core-yin" />
-    <circle cx={C} cy={C - 11} r="3.4" class="core-yang" />
-    <circle cx={C} cy={C + 11} r="3.4" class="core-point" />
+    <circle cx={C} cy={C} r="21" class="core-yang" />
+    <path d={`M${C} ${C - 21} a21 21 0 0 1 0 42 a10.5 10.5 0 0 1 0 -21 a10.5 10.5 0 0 0 0 -21 z`} class="core-yin" />
+    <circle cx={C} cy={C - 10.5} r="3.2" class="core-yang" />
+    <circle cx={C} cy={C + 10.5} r="3.2" class="core-point" />
   </g>
 </svg>

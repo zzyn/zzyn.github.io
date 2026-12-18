@@ -89,4 +89,9 @@ const recs = defineCollection({
   }),
 });
 
-export const collections = { profile, socials, chat, takes, projects, writings, journey, recs };
+const about = defineCollection({
+  loader: glob({ pattern: 'about.{md,mdoc}', base }),
+  schema: z.object({ headline: bilingual.default({ en: '', zh: '' }) }),
+});
+
+export const collections = { profile, socials, chat, about, takes, projects, writings, journey, recs };

@@ -1,0 +1,96 @@
+---
+// 天地玄黄，宇宙洪荒 — the far background of the home page: a faint Milky Way crossing
+// from lower left to upper right, star dust that thickens along it, and two breaths of
+// nebula (玄 red, 黄 gold) at the edges. Everything is drawn once at build time; the sky
+// turns as one GPU layer. Twinkling stars live on their own light layer so the dusty
+// band never has to be repainted.
+
+// tiny seeded PRNG so the sky is the same on every build
+let seed = 20261218;
+const rand = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+  return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+};
+const gauss = () => (rand() + rand() + rand() - 1.5) / 1.5; // roughly normal, in [-1, 1]
+
+const BAND_ANGLE = -32; // degrees: lower-left → upper-right
+const rad = (BAND_ANGLE * Math.PI) / 180;
+const along = { x: Math.cos(rad), y: Math.sin(rad) };
+const across = { x: -along.y, y: along.x };
+
+type Star = { x: number; y: number; r: number; o: number; extra: boolean };
+const stars: Star[] = [];
+for (let i = 0; i < 900; i++) {
+  let x: number, y: number;
+  if (rand() < 0.55) {
+    // in and around the band
+    const t = (rand() - 0.5) * 1100;
+    const d = gauss() * 120;
+    x = 500 + along.x * t + across.x * d;
+    y = 500 + along.y * t + across.y * d;
+  } else {
+    x = rand() * 1000;
+    y = rand() * 1000;
+  }
+  const bright = rand();
+  stars.push({
+    x: +x.toFixed(1),
+    y: +y.toFixed(1),
+    r: +(bright > 0.97 ? 0.75 + rand() * 0.35 : 0.22 + rand() * 0.38).toFixed(2),
+    o: +(0.25 + rand() * 0.6).toFixed(2),
+    extra: i % 2 === 1, // dropped on small screens
+  });
+}
+const twinkles = Array.from({ length: 48 }, () => ({
+  x: +(rand() * 1000).toFixed(1),
+  y: +(rand() * 1000).toFixed(1),
+  r: +(0.45 + rand() * 0.45).toFixed(2),
+  delay: +(rand() * 8).toFixed(2),
+  dur: +(3 + rand() * 5).toFixed(2),
+}));
+---
+<div class="cosmos" aria-hidden="true">
+  <div class="cosmos__layer">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="mw-glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#e9e1d2" stop-opacity=".22" />
+          <stop offset=".55" stop-color="#e9e1d2" stop-opacity=".09" />
+          <stop offset="1" stop-color="#e9e1d2" stop-opacity="0" />
+        </radialGradient>
+        <filter id="mw-dust" x="-20%" y="-60%" width="140%" height="220%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="soft" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="4" seed="7" result="noise" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -.45" result="clouds" />
+          <feComposite in="soft" in2="clouds" operator="in" />
+        </filter>
+        <filter id="mw-lane" x="-20%" y="-100%" width="140%" height="300%">
+          <feGaussianBlur stdDeviation="10" />
+        </filter>
+      </defs>
+
+      <g transform={`rotate(${BAND_ANGLE} 500 500)`}>
+        <ellipse cx="500" cy="500" rx="640" ry="105" fill="url(#mw-glow)" filter="url(#mw-dust)" />
+        <ellipse cx="500" cy="500" rx="560" ry="40" fill="url(#mw-glow)" filter="url(#mw-dust)" />
+        {/* the dark rift running along the middle */}
+        <ellipse cx="520" cy="506" rx="420" ry="9" fill="var(--xuan)" opacity=".55" filter="url(#mw-lane)" />
+      </g>
+
+      <g class="cosmos__stars">
+        {stars.map((s) => (
+          <circle cx={s.x} cy={s.y} r={s.r} fill="#efe9dd" fill-opacity={s.o} class={s.extra ? 'extra' : undefined} />
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <div class="cosmos__layer cosmos__layer--twinkle">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+      {twinkles.map((s) => (
+        <circle cx={s.x} cy={s.y} r={s.r} fill="#f4efe4" style={`animation-delay:-${s.delay}s;animation-duration:${s.dur}s`} />
+      ))}
+    </svg>
+  </div>
+</div>

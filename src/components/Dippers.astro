@@ -1,0 +1,31 @@
+---
+// 北斗七星 and 南斗六星, drawn faintly in the sky beside the plate. The plate puts south
+// at the top, so 南斗 hangs above and 北斗 below.
+const BEIDOU = {
+  label: '北斗',
+  stars: [
+    { name: '天枢', x: 14, y: 12 }, { name: '天璇', x: 18, y: 44 }, { name: '天玑', x: 58, y: 54 },
+    { name: '天权', x: 64, y: 26 }, { name: '玉衡', x: 98, y: 20 }, { name: '开阳', x: 128, y: 14 },
+    { name: '摇光', x: 160, y: 30 },
+  ],
+  // bowl 枢-璇-玑-权-枢, handle 权-衡-阳-光
+  path: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
+};
+const NANDOU = {
+  label: '南斗',
+  stars: [
+    { name: '天府', x: 12, y: 40 }, { name: '天梁', x: 34, y: 18 }, { name: '天机', x: 62, y: 10 },
+    { name: '天同', x: 90, y: 18 }, { name: '天相', x: 102, y: 42 }, { name: '七杀', x: 132, y: 34 },
+  ],
+  path: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
+};
+---
+{[{ d: NANDOU, cls: 'dipper--nan' }, { d: BEIDOU, cls: 'dipper--bei' }].map(({ d, cls }) => (
+  <svg class:list={['dipper', cls]} viewBox="-6 -6 180 80" aria-hidden="true">
+    {d.path.map(([a, b]) => (
+      <line x1={d.stars[a].x} y1={d.stars[a].y} x2={d.stars[b].x} y2={d.stars[b].y} />
+    ))}
+    {d.stars.map((s, i) => <circle cx={s.x} cy={s.y} r={i === 0 ? 2.6 : 2.1} style={`--d:${i * 0.4}s`} />)}
+    <text x={d.stars.at(-1)!.x + 6} y={d.stars.at(-1)!.y + 22}>{d.label}</text>
+  </svg>
+))}
