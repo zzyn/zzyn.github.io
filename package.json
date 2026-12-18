@@ -2,6 +2,10 @@
   "name": "zzyn.github.io",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
