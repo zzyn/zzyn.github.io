@@ -2,6 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// optional: which row of the asks page's materials map an entry sits in (else guessed)
+const topic = z.enum(['ai', 'eng', 'biz', 'dao', 'mind', 'hist', 'other']).nullish().transform((v) => v ?? undefined);
+
 // Everything here is edited through Keystatic (keystatic.config.ts) or by hand.
 const base = './src/content';
 const bilingual = z.object({ en: z.string().default(''), zh: z.string().default('') });
@@ -45,6 +48,7 @@ const projects = defineCollection({
     tags: z.array(z.string()).default([]),
     year: z.number().optional(),
     order: z.number().default(100),
+    topic,
   }),
 });
 
@@ -57,6 +61,7 @@ const writings = defineCollection({
     url: z.string().default(''), // external article; leave empty to publish here
     source: z.string().default(''),
     draft: z.boolean().default(false),
+    topic,
   }),
 });
 
@@ -69,6 +74,7 @@ const journey = defineCollection({
     start: z.number().default(0), // year
     end: z.number().nullish().transform((v) => v ?? 0), // year; 0 = present
     description: z.string().default(''),
+    topic,
   }),
 });
 
@@ -81,6 +87,7 @@ const recs = defineCollection({
     note: z.string().default(''),
     url: z.string().nullish().transform((v) => v ?? ''),
     date: z.coerce.date().nullish(),
+    topic,
   }),
 });
 

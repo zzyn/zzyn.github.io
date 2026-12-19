@@ -1,10 +1,12 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 
 export default defineConfig({
 	worker: {
 		name: "zzyn-chat",
 		compatibilityDate: "2026-12-01",
 		entrypoint: "src/index.ts",
+		// re-embed new or changed materials every hour (the Douban sync lands around 04:17 Beijing)
+		triggers: [triggers.scheduled({ schedule: "40 * * * *" })],
 		env: {
 			SITE_URL: bindings.text("https://zzyn.github.io"),
 			ALLOWED_ORIGINS: bindings.text("https://zzyn.github.io,http://localhost:4321,http://127.0.0.1:4321"),
@@ -17,6 +19,9 @@ export default defineConfig({
 			DEEPSEEK_BASE_URL: bindings.text("https://api.deepseek.com"),
 			// public questions for the asks page (created on first deploy)
 			DB: bindings.d1({ name: "zzyn-asks" }),
+			// materials the asks page can cite, embedded with @cf/baai/bge-m3 (1024 dims, cosine);
+			// created with: cf vectorize create --name zzyn-materials --index-config-dimensions 1024 --index-config-metric cosine
+			VECTORS: bindings.vectorize({ name: "zzyn-materials" }),
 			// review token for /admin/asks: cf workers secrets update ADMIN_TOKEN --worker zzyn-chat
 			ADMIN_TOKEN: bindings.secret(),
 			RATE_LIMITER: bindings.rateLimit({

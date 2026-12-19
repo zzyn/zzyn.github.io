@@ -8,7 +8,7 @@ const projects = await getProjects();
   {projects.length === 0 ? <Empty /> : (
     <ol class="projects">
       {projects.map((p, i) => (
-        <li class="project">
+        <li class="project" id={`p-${p.id}`}>
           <span class="project__no">{String(i + 1).padStart(2, '0')}</span>
           <div class="project__main">
             <h2 class="project__name">

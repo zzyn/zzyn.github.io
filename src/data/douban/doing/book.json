@@ -14,7 +14,8 @@
     "【加】Richard S. Sutton（理查德·桑顿）",
     "【美】Andrew G. Barto（安德鲁·巴图） 著"
    ],
-   "card_subtitle": "【加】Richard S. Sutton（理查德·桑顿） 【美】Andrew G. Barto（安德鲁·巴图） 著 / 2019 / 电子工业出版社"
+   "card_subtitle": "【加】Richard S. Sutton（理查德·桑顿） 【美】Andrew G. Barto（安德鲁·巴图） 著 / 2019 / 电子工业出版社",
+   "intro": "《强化学习（第2版）》作为强化学习思想的深度解剖之作，被业内公认为是一本强化学习基础理论的经典著作。它从强化学习的基本思想出发，深入浅出又严谨细致地介绍了马尔可夫决策过程、蒙特卡洛方法、时序差分方法、同轨离轨策略等强化学习的基本概念和方法，并以大量的实例帮助读者理解强化学习的问题建模过程以及核心的算法细节。 《强化学习"
   }
  },
  {
@@ -31,7 +32,8 @@
    "author": [
     "Sebastian Raschka"
    ],
-   "card_subtitle": "Sebastian Raschka / 2025 / Manning Publications Co."
+   "card_subtitle": "Sebastian Raschka / 2025 / Manning Publications Co.",
+   "intro": "LLM reasoning models have the power to tackle truly challenging problems that require finding the right path through multiple steps. In Build A Reasoning Model "
   }
  },
  {
@@ -48,7 +50,8 @@
    "author": [
     "华杉"
    ],
-   "card_subtitle": "华杉 / 2019 / 上海文艺出版社"
+   "card_subtitle": "华杉 / 2019 / 上海文艺出版社",
+   "intro": "《资治通鉴》从战国写到五代十国，生动展现了16个朝代1362年的历史中一个个活生生的人和故事，可以说是中国政治和文化遗产的“大数据”和“超级案例集”。我们今天遇到的问题和困惑，无论是个人的还是国家的，历史先辈们都遇到过、处理过，有经验教训。 本书作者华杉用“通篇大白话”翻译整部《资治通鉴》，并尽量保留原文的韵味，让人像"
   }
  },
  {
@@ -65,7 +68,8 @@
    "author": [
     "Chip Huyen"
    ],
-   "card_subtitle": "Chip Huyen / 2022 / O’Reilly"
+   "card_subtitle": "Chip Huyen / 2022 / O’Reilly",
+   "intro": "Machine learning systems are both complex and unique. They are complex because they consist of many different components and involve many different stakeholders"
   }
  },
  {
@@ -80,7 +84,8 @@
    "author": [
     "Rob Fitzpatrick"
    ],
-   "card_subtitle": "Rob Fitzpatrick / 2013 / CreateSpace Independent Publishing Platform"
+   "card_subtitle": "Rob Fitzpatrick / 2013 / CreateSpace Independent Publishing Platform",
+   "intro": ""
   }
  },
  {
@@ -95,7 +100,8 @@
    "author": [
     "Michael E. Gerber"
    ],
-   "card_subtitle": "Michael E. Gerber / 1995 / HarperCollins"
+   "card_subtitle": "Michael E. Gerber / 1995 / HarperCollins",
+   "intro": "In this first new and totally revised edition of the over two million copy bestseller, The E-Myth, Michael Gerber dispels the myths surrounding starting your ow"
   }
  },
  {
@@ -115,7 +121,8 @@
     "李沐（Mu Li）",
     "[德] 亚历山大·J. 斯莫拉（Alexander J. Smola）"
    ],
-   "card_subtitle": "阿斯顿·张（Aston Zhang） [美] 扎卡里·C. 立顿（Zachary C. Lipton） 李沐（Mu Li） [德] 亚历山大·J. 斯莫拉（Alexander J. Smola） / 2023 / 人民邮电出版社"
+   "card_subtitle": "阿斯顿·张（Aston Zhang） [美] 扎卡里·C. 立顿（Zachary C. Lipton） 李沐（Mu Li） [德] 亚历山大·J. 斯莫拉（Alexander J. Smola） / 2023 / 人民邮电出版社",
+   "intro": "★深度学习领域重磅作品《动手学深度学习》重磅推出PyTorch版本； ★李沐、阿斯顿·张等大咖作者强强联合，精心编撰； ★全球400多所大学采用的教科书，提供视频课程、教学PPT、习题，方便教师授课与学生自学； ★能运行、可讨论的深度学习入门书，可在线运行源码并与作译者实时讨论。 ★编辑推荐： 本书同时覆盖深度学习的方"
   }
  },
  {
@@ -130,7 +137,8 @@
    "author": [
     "[美] 史蒂芬·普拉达（Stephen Prata）"
    ],
-   "card_subtitle": "[美] 史蒂芬·普拉达（Stephen Prata） / 2020 / 人民邮电出版社"
+   "card_subtitle": "[美] 史蒂芬·普拉达（Stephen Prata） / 2020 / 人民邮电出版社",
+   "intro": "本书是畅销书《C Primer Plus（第6版）中文版》的配套习题答案，针对书中的复习题和编程练习，给出了解题思路和答案。 本书共分为17章，每一章的主题与《C Primer Plus（第6版）中文版》完全一致。每章开篇采用思维导图的方式列出本章的知识点，然后对每章的重点内容进行了梳理总结，最后则对每章中的复习题和编"
   }
  },
  {
@@ -145,7 +153,8 @@
    "author": [
     "[美] 斯蒂芬·普拉达"
    ],
-   "card_subtitle": "[美] 斯蒂芬·普拉达 / 2016 / 人民邮电出版社"
+   "card_subtitle": "[美] 斯蒂芬·普拉达 / 2016 / 人民邮电出版社",
+   "intro": "《C Primer Plus（第6版）中文版》详细讲解了C语言的基本概念和编程技巧。 《C Primer Plus（第6版）中文版》共17章。第1、2章介绍了C语言编程的预备知识。第3~15章详细讲解了C语言的相关知识，包括数据类型、格式化输入/输出、运算符、表达式、语句、循环、字符输入和输出、函数、数组和指针、字符和"
   }
  },
  {
@@ -162,7 +171,8 @@
    "author": [
     "[美] K.N.金"
    ],
-   "card_subtitle": "[美] K.N.金 / 2021 / 图灵丨人民邮电出版社"
+   "card_subtitle": "[美] K.N.金 / 2021 / 图灵丨人民邮电出版社",
+   "intro": "◎ 本书特色 近30年来珍宝级C语言入门经典，累计印数10万+，豆瓣评分9.3分 哈佛、麻省理工、斯坦福等诸多名校C语言教材 基于C1X标准全新升级 浙江大学教授翁恺、哈尔滨工业大学教授苏小红、Boolan首席咨询师吴咏炜、资深Linux专家宋宝华联合推荐 ◎ 内容简介 时至今日，C语言仍然是计算机领域的通用语言之一，"
   }
  },
  {
@@ -178,7 +188,8 @@
     "邵浩",
     "刘一烽"
    ],
-   "card_subtitle": "邵浩 刘一烽 / 2021 / 电子工业出版社"
+   "card_subtitle": "邵浩 刘一烽 / 2021 / 电子工业出版社",
+   "intro": "预训练语言模型作为自然语言处理领域的重要突破，得到了越来越广泛的关注，相关研究者和从业人员在实际应用的过程中，亟需一本理论翔实、代码细节充分的参考书。《预训练语言模型》详细梳理了预训练语言模型的基本概念和理论基础，并通过实际代码的讲解，阐述了具有代表性的预训练语言模型的实现细节，非常适合需要快速、全面掌握预训练语言模型"
   }
  },
  {
@@ -194,7 +205,8 @@
     "诸葛越",
     "葫芦娃"
    ],
-   "card_subtitle": "诸葛越 葫芦娃 / 2018 / 人民邮电出版社"
+   "card_subtitle": "诸葛越 葫芦娃 / 2018 / 人民邮电出版社",
+   "intro": "人工智能领域正在以超乎人们想象的速度发展，本书赶在人工智能彻底占领世界之前完成编写，实属万幸。 书中收录了超过100道机器学习算法工程师的面试题目和解答，其中大部分源于Hulu算法研究岗位的真实场景。本书从日常工作、生活中各种有趣的现象出发，不仅囊括了机器学习的基本知识 ，而且还包含了成为出众算法工程师的相关技能，更重"
   }
  },
  {
@@ -211,7 +223,8 @@
     "江云胜",
     "葫芦娃"
    ],
-   "card_subtitle": "诸葛越 江云胜 葫芦娃 / 2020 / 人民邮电出版社"
+   "card_subtitle": "诸葛越 江云胜 葫芦娃 / 2020 / 人民邮电出版社",
+   "intro": "深度学习是目前学术界和工业界都非常火热的话题，在许多行业有着成功应用。本书由Hulu的近30位算法研究员和算法工程师共同编写完成，专门针对深度学习领域，是《百面机器学习：算法工程师带你去面试》的延伸。全书内容大致分为两个部分，第一部分介绍经典的深度学习算法和模型，包括卷积神经网络、循环神经网络、图神经网络、生成模型、生"
   }
  },
  {
@@ -228,7 +241,8 @@
    "author": [
     "William Zinsser"
    ],
-   "card_subtitle": "William Zinsser / 2008 / HarperCollins Publishers, New"
+   "card_subtitle": "William Zinsser / 2008 / HarperCollins Publishers, New",
+   "intro": "\"On Writing Well\" has been praised for its sound advice, its clarity and the warmth of its style. It is a book for everybody who wants to learn how to write or "
   }
  },
  {
@@ -245,7 +259,8 @@
    "author": [
     "Jeff Walker"
    ],
-   "card_subtitle": "Jeff Walker / 2014 / Morgan James Publishing"
+   "card_subtitle": "Jeff Walker / 2014 / Morgan James Publishing",
+   "intro": "\"Launch\" will build your business---fast. Whether you’ve already got a business or you’re itching to start one, this is a recipe for getting more traction. Thin"
   }
  },
  {
@@ -262,7 +277,8 @@
    "author": [
     "Jim Edwards"
    ],
-   "card_subtitle": "Jim Edwards / 2019 / Author Academy Elite; Illustrated edition"
+   "card_subtitle": "Jim Edwards / 2019 / Author Academy Elite; Illustrated edition",
+   "intro": "\"Being one of the highest paid copywriters on the planet, I went into this book thinking it'd be a good review session . . . I was wrong. Jim put together a che"
   }
  },
  {
@@ -279,7 +295,8 @@
    "author": [
     "[美] 戴维·迈尔斯"
    ],
-   "card_subtitle": "[美] 戴维·迈尔斯 / 2014 / 人民邮电出版社"
+   "card_subtitle": "[美] 戴维·迈尔斯 / 2014 / 人民邮电出版社",
+   "intro": "戴维·迈尔斯的《社会心理学》是美国700 多所大专院校社会心理学教学所采用的教材，自出版以来深受广大师生和社会心理学爱好者的喜爱，并被翻译成多种语言，有着广泛的影响力。本书译自第11 版。 全书共分四编：社会思维、社会影响、社会关系和应用社会心理学。第1 章（社会心理学导论）着重介绍社会心理学的基本概念、重要观点、价值"
   }
  },
  {
@@ -296,7 +313,8 @@
    "author": [
     "[美] 罗伯特·S.费尔德曼"
    ],
-   "card_subtitle": "[美] 罗伯特·S.费尔德曼 / 2015 / 机械工业出版社"
+   "card_subtitle": "[美] 罗伯特·S.费尔德曼 / 2015 / 机械工业出版社",
+   "intro": "北京大学心理学系教授苏彦捷领衔翻译 全面、综合介绍儿童、青少年发展的指南 世界著名发展心理学大师费尔德曼代表作 哈佛大学等200多所美国高校采用的经典教材 ◆ 内容简介 ◆ 本书是一本全面、综合介绍发展领域的指南，以发展阶段为线索，详尽地综述了从怀孕伊始到青春期结束的发展，内容涵盖胎儿期、婴儿期、幼儿期、学龄前期、童年"
   }
  },
  {
@@ -314,7 +332,8 @@
     "Brendan Gregg",
     "布伦丹·格雷格"
    ],
-   "card_subtitle": "Brendan Gregg 布伦丹·格雷格 / 2019 / Addison Wesley"
+   "card_subtitle": "Brendan Gregg 布伦丹·格雷格 / 2019 / Addison Wesley",
+   "intro": "BPF (eBPF) tracing is the superpower that can analyze everything, helping you find performance wins, troubleshoot software, and more. This book covers over one "
   }
  },
  {
@@ -331,7 +350,8 @@
    "author": [
     "Brendan Gregg"
    ],
-   "card_subtitle": "Brendan Gregg / 2020 / Prentice Hall"
+   "card_subtitle": "Brendan Gregg / 2020 / Prentice Hall",
+   "intro": "Operating system performance analysis and tuning leads to a better end-user experience and lower costs, especially for cloud computing environments that pay by "
   }
  },
  {
@@ -348,7 +368,8 @@
    "author": [
     "王亭之"
    ],
-   "card_subtitle": "王亭之 / 2013 / 复旦大学出版社"
+   "card_subtitle": "王亭之 / 2013 / 复旦大学出版社",
+   "intro": "《斗数玄空系列•易学:周易象数例解》主要讲述了，易学分“汉易”与“宋易”二种，《斗数玄空系列•易学:周易象数例解》讲述汉易。汉易以象数为主，汉代易师都有自己的体例。宋人治易则不同，他们不需体例，一卦一爻，人人可以作文。现在谈易，多为宋易学。作者则专门研究汉易四十余年，这本书系统总结了汉儒易例。 《周易象数例解》为《周易"
   }
  },
  {
@@ -365,7 +386,8 @@
     "Leandro von Werra",
     "Thomas Wolf"
    ],
-   "card_subtitle": "Lewis Tunstall Leandro von Werra Thomas Wolf / 2022 / O'Reilly Media"
+   "card_subtitle": "Lewis Tunstall Leandro von Werra Thomas Wolf / 2022 / O'Reilly Media",
+   "intro": "Since their introduction in 2017, Transformers have quickly become the dominant architecture for achieving state-of-the-art results on a variety of natural lang"
   }
  },
  {
@@ -382,7 +404,8 @@
    "author": [
     "[明] 尹真人高第"
    ],
-   "card_subtitle": "[明] 尹真人高第 / 2013 / 中央编译出版社"
+   "card_subtitle": "[明] 尹真人高第 / 2013 / 中央编译出版社",
+   "intro": "《性命圭旨》，作者不详。分元、亨、利、贞四集。相传出於尹真人高弟之手。前有万历四十三年（1615）余永宁序，此书或为明代著作。全书以图配文，阐述内炼理论与功法，博采众家之说。书中首标三圣图，叙述吸取儒佛之说，有明显的三教合一思想，最终归结於道教。"
   }
  },
  {
@@ -397,7 +420,8 @@
    "author": [
     "米晶子"
    ],
-   "card_subtitle": "米晶子 / 2012 / 深圳报业集团出版社"
+   "card_subtitle": "米晶子 / 2012 / 深圳报业集团出版社",
+   "intro": "《炁体源流(套装共2册)》辑录道藏及其他道家原典中的经典篇章，配以直观形象的绘图，精准实用的注解，是编者云游参访毕生所集，且都是自己身心实证的真实体验，对真修实证的同道人特别具有参阅和印证的价值。编者分享的本怀是那么温暖博大：望同道侣友藉此省却数十年参访功夫，早日成就。"
   }
  },
  {
@@ -414,7 +438,8 @@
    "author": [
     "[商] 容成公"
    ],
-   "card_subtitle": "[商] 容成公 / 2018 / 中医古籍出版社"
+   "card_subtitle": "[商] 容成公 / 2018 / 中医古籍出版社",
+   "intro": "《玄隐遗密》由《九真要》《九常记》《黄帝内经》（太乙版）《阴阳大论》四部分组成。皆是以自然现象、天地形物的变化来探究、阐释人体脏腑功能，用天地之理讲医学、讲人体的古典医学。皆是在道家、道教医学人士中，主要以口口相传、师徒相传的形式保存下来，至今未有刊行。其中《黄帝内经》与现在通行本有很大的不同，无论是篇幅、内容，环是理"
   }
  },
  {
@@ -429,7 +454,8 @@
    "author": [
     "瑞米"
    ],
-   "card_subtitle": "瑞米 / 2022 / 人民邮电出版社"
+   "card_subtitle": "瑞米 / 2022 / 人民邮电出版社",
+   "intro": "学习敏锐度，是指一个人从经验中学习的愿望和能力，以及最终将所学到的东西成功地应用于新的或陌生的环境的能力。如果具备学习敏锐度，一个人就能将自己所具备的知识、智慧及经验转化为新情境或变化环境下的绩效，挖掘成长的潜力。 🔳 如何不再画地为牢、自我设限、拥有自由幸福的人生？ 🔳 自卑敏感，如何在竞争激烈的职场中有所收获?"
   }
  },
  {
@@ -444,7 +470,8 @@
    "author": [
     "斯蒂芬妮▪斯蒂尔"
    ],
-   "card_subtitle": "斯蒂芬妮▪斯蒂尔 / 2019 / 北京联合出版公司"
+   "card_subtitle": "斯蒂芬妮▪斯蒂尔 / 2019 / 北京联合出版公司",
+   "intro": "没有完美的原生家庭，我们都曾受过伤。 或许是爸爸妈妈期望太高，管教太严，总绷着脸，在提心吊胆中，我们无从反抗，只能压抑自己，讨好他们。或许是父母太忙，没有时间照顾，在孤独和无助中，我们变得性格孤僻。或许是父母不和，常大吵大闹，对孩子也怒目相向，为了保护自己，我们开始反抗，逐渐变得脾气暴躁。 无论是性格中的讨好、孤僻，还"
   }
  },
  {
@@ -459,7 +486,8 @@
    "author": [
     "维吉尼亚·萨提亚"
    ],
-   "card_subtitle": "维吉尼亚·萨提亚 / 2006 / 世界图书出版公司"
+   "card_subtitle": "维吉尼亚·萨提亚 / 2006 / 世界图书出版公司",
+   "intro": "这是美国最具影响力的首席治疗大师维琴尼亚·萨提尔的经典着作。 1972年本书在美国出版，即引起广大的重视，读者纷纷致函提及许多联想、疑问和建议，为此，萨提尔又增列青春期、晚年、退休和人生转捩点、和平、精神等章节，使内容益趋完备。 增订版的《新家庭塑造人》清楚地分析人在家庭所经历的成长和蜕变，从中探讨人如何建立自我价值、"
   }
  },
  {
@@ -474,7 +502,8 @@
    "author": [
     "【美】乔希•西普（Josh Shipp）"
    ],
-   "card_subtitle": "【美】乔希•西普（Josh Shipp） / 2019 / 湖南教育出版社"
+   "card_subtitle": "【美】乔希•西普（Josh Shipp） / 2019 / 湖南教育出版社",
+   "intro": "这是一本帮助青春期孩子的父母和教育工作者洞悉青少年心理和行为，并对其进行科学引导的实用手册。 本书勾勒了青春期不同年龄段孩子的行为和心理特征，将青春期常见棘手问题融入生动的案例中，通过真实、有启发性的故事来帮助家长破译青少年行为背后的动因，并提供了切实可行的应对策略来与青春期孩子建立牢固的信任关系，解决他们的实际问题，"
   }
  },
  {
@@ -490,7 +519,8 @@
     "[美]达琳·斯威特兰",
     "[美]罗恩·施托尔伯格"
    ],
-   "card_subtitle": "[美]达琳·斯威特兰 [美]罗恩·施托尔伯格 / 2019 / 四川人民出版社"
+   "card_subtitle": "[美]达琳·斯威特兰 [美]罗恩·施托尔伯格 / 2019 / 四川人民出版社",
+   "intro": "20余年的资深临床心理咨询经验总结 教你避开5个家长陷阱 在信息爆炸的时代，培养出信心十足、独立自信和勤于思考的孩子 ◎ 编辑推荐 ☆ 更多维的探索角度 每一章分别聚焦“如何科学地犯错”“如何避免过度依赖别人”“如何合理使用高科技产品”“如何爱上体育运动”“如何科学面对升学与择校”等主题，各章中则贯穿时间线索，覆盖幼儿"
   }
  },
  {
@@ -505,7 +535,8 @@
    "author": [
     "[美] 艾莉森·高普尼克"
    ],
-   "card_subtitle": "[美] 艾莉森·高普尼克 / 2019 / 浙江人民出版社"
+   "card_subtitle": "[美] 艾莉森·高普尼克 / 2019 / 浙江人民出版社",
+   "intro": "你以为孩子总爱胡乱地打闹？其实孩子在学习社交互动；你以为孩子在安静地玩玩具？其实孩子是在探索世界奥秘；你以为孩子因为无聊才问为什么?其实孩子是在寻找答案；…… 孩子在玩的时候，究竟在学什么？他们又究竟是怎么学的？孩子能从父母身上学到什么？ 在本书中，国际儿童学习研究泰斗艾莉森·高普尼克带你看懂孩子行为背后的学习规律，用"
   }
  },
  {
@@ -520,7 +551,8 @@
    "author": [
     "[美] 梅拉妮·米歇尔"
    ],
-   "card_subtitle": "[美] 梅拉妮·米歇尔 / 2011 / 湖南科学技术出版社"
+   "card_subtitle": "[美] 梅拉妮·米歇尔 / 2011 / 湖南科学技术出版社",
+   "intro": "《复杂》内容简介：蚂蚁在组成群体时为何会表现出如此的精密性和具有目的性7数以亿计的神经元是如何产生出像意识这样极度复杂的事物7是什么在引导免疫系统、互联网、全球经济和人类基因组等自组织结构7这些都是复杂系统科学尝试回答的迷人而令人费解的问题的一部分。 理解复杂系统需要有全新的方法.需要超越传统的科学还原论，并重新划定学"
   }
  },
  {
@@ -539,7 +571,8 @@
     "Ewan Klein",
     "Edward Loper"
    ],
-   "card_subtitle": "Steven Bird Ewan Klein Edward Loper / 2009 / O'Reilly Media"
+   "card_subtitle": "Steven Bird Ewan Klein Edward Loper / 2009 / O'Reilly Media",
+   "intro": "This book offers a highly accessible introduction to Natural Language Processing, the field that underpins a variety of language technologies, ranging from pred"
   }
  },
  {
@@ -557,7 +590,8 @@
     "[美] Robert Sedgewick",
     "[美] Kevin Wayne"
    ],
-   "card_subtitle": "[美] Robert Sedgewick [美] Kevin Wayne / 2012 / 人民邮电出版社"
+   "card_subtitle": "[美] Robert Sedgewick [美] Kevin Wayne / 2012 / 人民邮电出版社",
+   "intro": "本书作为算法领域经典的参考书，全面介绍了关于算法和数据结构的必备知识，并特别针对排序、搜索、图处理和字符串处理进行了论述。第4版具体给出了每位程序员应知应会的50个算法，提供了实际代码，而且这些 Java 代码实现采用了模块化的编程风格，读者可以方便地加以改造。配套网站 algs4.cs.princeton.edu 提"
   }
  },
  {
@@ -577,7 +611,8 @@
     "Harshit Surana",
     "Bodhisattwa Majumder"
    ],
-   "card_subtitle": "Sowmya Vajjala Anuj Gupta Harshit Surana Bodhisattwa Majumder / 2020 / O'Reilly Media"
+   "card_subtitle": "Sowmya Vajjala Anuj Gupta Harshit Surana Bodhisattwa Majumder / 2020 / O'Reilly Media",
+   "intro": "If you want to build, iterate and scale NLP systems in a business setting and to tailor them for various industry verticals, this is your guide. Consider the ta"
   }
  },
  {
@@ -592,7 +627,8 @@
    "author": [
     "麗莎．克隆"
    ],
-   "card_subtitle": "麗莎．克隆 / 2014 / 大寫出版"
+   "card_subtitle": "麗莎．克隆 / 2014 / 大寫出版",
+   "intro": ""
   }
  },
  {
@@ -609,7 +645,8 @@
     "伊丽莎白•斯塔基-弗伦奇",
     "内德•斯塔基-弗伦奇"
    ],
-   "card_subtitle": "[美] 珍妮特·伯罗薇 伊丽莎白•斯塔基-弗伦奇 内德•斯塔基-弗伦奇 / 2017 / 中国人民大学出版社"
+   "card_subtitle": "[美] 珍妮特·伯罗薇 伊丽莎白•斯塔基-弗伦奇 内德•斯塔基-弗伦奇 / 2017 / 中国人民大学出版社",
+   "intro": "《小说写作：叙事技巧指南》在写作指导书中一直备受推崇，是美国使用最多的创意写作教材之一。迄今为止，本书已出版9版，并持续畅销，旨在为小说作者提供从获得创作灵感到定稿的全程指导。 本书探究了小说的诸多要素，提供了实用的写作技巧和具体的作品范本。文风亲切，详尽分析了写作过程中的每一个步骤，并辅以大量富有针对性的练习，以激发"
   }
  },
  {
@@ -624,7 +661,8 @@
    "author": [
     "[美] 安妮·拉莫特"
    ],
-   "card_subtitle": "[美] 安妮·拉莫特 / 2013 / 商务印书馆"
+   "card_subtitle": "[美] 安妮·拉莫特 / 2013 / 商务印书馆",
+   "intro": "“三十年前，我的哥哥十岁，第二天得交一篇鸟类报告。虽然他之前有三个月的时间写这份作业，却一直没有进展。当时他坐在餐桌前，周围散置着作业簿、铅笔和一本本未打开的鸟类书籍。面对眼前的艰巨任务，他不知如何着手，简直快哭出来了。后来身为作家的父亲在他身旁坐下，把手放在他肩上说 ：‘一只鸟接着一只鸟，伙伴。只要一只鸟接着一只鸟，"
   }
  },
  {
@@ -639,7 +677,8 @@
    "author": [
     "[美] 托马斯·福斯特"
    ],
-   "card_subtitle": "[美] 托马斯·福斯特 / 2016 / 南海出版公司"
+   "card_subtitle": "[美] 托马斯·福斯特 / 2016 / 南海出版公司",
+   "intro": "遇到这本书之前，你并不知道你会爱上文学 美国密歇根大学最受欢迎的文学公开课 美国常春藤大学指定读物 位居美国亚马逊畅销榜超过8年 《如何阅读一本小说》姊妹篇 梁文道《开卷八分钟》推荐 读出一本文学书的深刻不容易，读出趣味更难 “故事一直在我们周围飞翔，我们只要伸手摘下一片就是。” ==================="
   }
  },
  {
@@ -654,7 +693,8 @@
    "author": [
     "Brooks Landon"
    ],
-   "card_subtitle": "Brooks Landon / 2013 / Plume"
+   "card_subtitle": "Brooks Landon / 2013 / Plume",
+   "intro": "Great writing begins with the sentence. Whether it’s two words (“Jesus wept.”) or William Faulkner’s 1,287-word sentence in Absalom! Absalom!, sentences have th"
   }
  },
  {
@@ -669,7 +709,8 @@
    "author": [
     "刘杨"
    ],
-   "card_subtitle": "刘杨 / 2017 / 九州出版社"
+   "card_subtitle": "刘杨 / 2017 / 九州出版社",
+   "intro": "写作是通向未来影响力的决定性因素。7步方法，18种模板，50个写作问答，让你成为真正会表达的人。 7步方法，让你从提笔就怕、无从下笔到能够持续写下去：快速热身、积累素材、掌握叙述方法、把握逻辑、锤炼语言、写作套路、适应新媒体写作。 这本书你既可以从头到尾按照线性阅读，一步步掌握写作需要的技与道。也可以用来快速查缺补漏，"
   }
  },
  {
@@ -684,7 +725,8 @@
    "author": [
     "毕飞宇"
    ],
-   "card_subtitle": "毕飞宇 / 2017 / 人民文学出版社"
+   "card_subtitle": "毕飞宇 / 2017 / 人民文学出版社",
+   "intro": "►关于阅读，他们这样说： 通过认真阅读小说，我在年轻的时候学会了认真对待生活——[土耳其] 奥尔罕·帕慕克 不管多忙，生活多困苦，读书和听音乐，对我来说始终都是不变的巨大喜悦。唯有那喜悦是任何人都无法夺走的。——[日本] 村上春树 在青少年时代，每一次阅读跟每一次经验一样，都会产生独特的滋味和意义；而在成熟的年龄，一个"
   }
  },
  {
@@ -699,7 +741,8 @@
    "author": [
     "[日] 大岩俊之"
    ],
-   "card_subtitle": "[日] 大岩俊之 / 2017 / 江西人民出版社"
+   "card_subtitle": "[日] 大岩俊之 / 2017 / 江西人民出版社",
+   "intro": "牢记每一本书的内容 切实转化成自身能力 ................... ※编辑推荐※ ☆ 每年阅读300本书以上的日本知名讲师，告诉你如何运用“思维导图”“二八法则”“艾宾斯曲线”牢牢掌握每一本书中的知识，让你每一次的读书都不再是无用功。 ☆ 书中整理记录了大量作者亲身实践的读书案例和思维导图，如“读书+创业”"
   }
  },
  {
@@ -714,7 +757,8 @@
    "author": [
     "[美]埃姆·格里芬（Em Griffin)"
    ],
-   "card_subtitle": "[美]埃姆·格里芬（Em Griffin) / 2016 / 北京联合出版公司"
+   "card_subtitle": "[美]埃姆·格里芬（Em Griffin) / 2016 / 北京联合出版公司",
+   "intro": "畅销全美20年的传播学经典入门书 ................... ※编辑推荐※ ☆ 人际沟通、影响力、团队决策、认知内心及外在世界……现代社会每个至关重要的领域，都离不开传播学的核心——信息解读与处理。 ☆ 在信息与人类生活须臾不可分离的今天，传播学是人人都必须 掌握的一门艺术。 ☆ 学界资深名师倾力打造，专为"
   }
  },
  {
@@ -729,7 +773,8 @@
    "author": [
     "[美]拉约什·埃格里"
    ],
-   "card_subtitle": "[美]拉约什·埃格里 / 2013 / 北京联合出版公司"
+   "card_subtitle": "[美]拉约什·埃格里 / 2013 / 北京联合出版公司",
+   "intro": "《编剧的艺术》是一部论述编剧方法的名著，同其他一些剧作法书籍不同，它是从戏剧的基本要素出发，深层剖析了戏剧结构的秘密。在作者埃格里看来，一部成功的戏剧必须具有一个逻辑清晰的前提，发源于具有三个维度的人物，并且拥有预示和升级的冲突。全书引用大量经典戏剧剧本如《玩偶之家》《伪君子》《悲悼》《推销员之死》等，对人物性格、冲突"
   }
  },
  {
@@ -744,7 +789,8 @@
    "author": [
     "[美] 简 • 耶格尔（Jan Yager）"
    ],
-   "card_subtitle": "[美] 简 • 耶格尔（Jan Yager） / 2019 / 北京联合出版公司"
+   "card_subtitle": "[美] 简 • 耶格尔（Jan Yager） / 2019 / 北京联合出版公司",
+   "intro": "★★★ 宾夕法尼亚州立大学写作课，畅销20年的完全写作指南 有效写作的7大步骤，突破障碍的8大方案，职场晋升与自我提升的必备教程。 …………………… ◎ 编辑推荐 ★ 报告、论文、贺卡、演讲稿、商务信函、畅销书……求学、求职、晋升、人际交往、职业作家……适用范围广，所有 人都能用的非虚构写作指南； ★ 论述专业，语言精"
   }
  },
  {
@@ -759,7 +805,8 @@
    "author": [
     "[美] 劳伦斯·布洛克"
    ],
-   "card_subtitle": "[美] 劳伦斯·布洛克 / 2019 / 中国友谊出版公司"
+   "card_subtitle": "[美] 劳伦斯·布洛克 / 2019 / 中国友谊出版公司",
+   "intro": "风靡全球的推理小说大师为你解锁写作的八百万种可能 ◎ 编辑推荐 ☆ 享誉世界的美国推理小说大师、当代“硬汉派”侦探小说最杰出的代表、“爱伦·坡奖”终身成就奖得主、“纽约犯罪风景的吟游诗人”——劳伦斯·布洛克数十年创作经验全公开！ ☆ 本书由劳伦斯·布洛克在《作家文摘》开设了十四年的专栏汇集整理而成，出版四十余年畅销不衰"
   }
  },
  {
@@ -776,7 +823,8 @@
     "[美] C.迈克尔·豪尔",
     "[美] 凯文·坎农"
    ],
-   "card_subtitle": "[美] 马特·厄普森 [美] C.迈克尔·豪尔 [美] 凯文·坎农 / 2019 / 四川文艺出版社"
+   "card_subtitle": "[美] 马特·厄普森 [美] C.迈克尔·豪尔 [美] 凯文·坎农 / 2019 / 四川文艺出版社",
+   "intro": "📁 编辑推荐 📚 大学生必读，写论文、做研究必备 如果你是在校大学生、研究生，或者是经常要跟信息打交道的人，这本书你越早看越好。它能让你了解信息组织原理、掌握信息辨识技巧、成为信息检索高手，让你在写论文、做研究的时候底气十足。 📕 芝加哥大学权威出版，风靡全美的信息科普宝典 美国大学推荐必读书籍，几乎涵盖了每个准"
   }
  },
  {
@@ -791,7 +839,8 @@
    "author": [
     "[美] 凯特·L.杜拉宾"
    ],
-   "card_subtitle": "[美] 凯特·L.杜拉宾 / 2015 / 新华出版社"
+   "card_subtitle": "[美] 凯特·L.杜拉宾 / 2015 / 新华出版社",
+   "intro": "本书是作者集数十年论文写作方法和格式规范的研究经验写成，全新的第八版，又由领域顶级专家《研究是一门艺术》的三位作者花费数年联合修订完成，融入全球最新的论文写作方法和最标准的格式规范，也已成为全美论文写作指导书中的经典，是全美乃至全球学生和研究者写作各类论文的入门指导书和必备参考书。杜拉宾体例，已成为全球社科类论文和研究"
   }
  },
  {
@@ -807,7 +856,8 @@
     "夏丏尊",
     "叶绍钧"
    ],
-   "card_subtitle": "夏丏尊 叶绍钧 / 2008 / 生活·读书·新知三联书店"
+   "card_subtitle": "夏丏尊 叶绍钧 / 2008 / 生活·读书·新知三联书店",
+   "intro": "《国文百八课》的内容安排，用书前边的编辑大意里的话来说，就是“每课为一单元，有一定的目标，内含文话、文选、文法或修辞、习问四项，各项打成一片”。其中文话是编排的纲领，文选配合文话，文法修辞又取材于文选，这样就不但是让每一课成为一个单元，并且让全书成为一个有机的整体。 这部书全称《初中国文科教学自修用国文百八课》，是夏丐"
   }
  },
  {
@@ -823,7 +873,8 @@
     "William Strunk Jr.",
     "E. B. White"
    ],
-   "card_subtitle": "William Strunk Jr. E. B. White / 1999 / Pearson"
+   "card_subtitle": "William Strunk Jr. E. B. White / 1999 / Pearson",
+   "intro": "The Elements of Style is a prescriptive American English writing style guide in numerous editions. The original was composed by William Strunk Jr., in 1918, and"
   }
  },
  {
@@ -838,7 +889,8 @@
    "author": [
     "William Zinsser"
    ],
-   "card_subtitle": "William Zinsser / 2006 / Harper Perennial"
+   "card_subtitle": "William Zinsser / 2006 / Harper Perennial",
+   "intro": "在线阅读本书 On Writing Well has been praised for its sound advice, its clarity and the warmth of its style. It is a book for everybody who wants to learn how to writ"
   }
  },
  {
@@ -854,7 +906,8 @@
     "[美] W.斯特伦克",
     "[美] E.B.怀特"
    ],
-   "card_subtitle": "[美] W.斯特伦克 [美] E.B.怀特 / 1992 / 上海译文出版社"
+   "card_subtitle": "[美] W.斯特伦克 [美] E.B.怀特 / 1992 / 上海译文出版社",
+   "intro": "本书介绍了英文写作中的诸多问题。如：惯用法的基本原则、常误用的词与词组、写作的基本原则、文体初探等。"
   }
  },
  {
@@ -869,7 +922,8 @@
    "author": [
     "[美] 悉德·菲尔德"
    ],
-   "card_subtitle": "[美] 悉德·菲尔德 / 2002 / 中国电影出版社"
+   "card_subtitle": "[美] 悉德·菲尔德 / 2002 / 中国电影出版社",
+   "intro": "当我最初考虑写这本书时，我希望找到一种可以供电影剧作者使用的工具——用它去识别和确认在电影剧本写作中出现的各种各样的问题。但是一旦我开始写作时，我开始意识到我正在写的是关于各种问题的解决答案，而不是如何去识别它们。这种方法不奏效。于是我重新思考我的运作方式。要解决任何一个问题就意味着你必须有能力去认识它、鉴别它，然后再"
   }
  },
  {
@@ -884,7 +938,8 @@
    "author": [
     "[美] 悉德·菲尔德"
    ],
-   "card_subtitle": "[美] 悉德·菲尔德 / 2002 / 中国电影出版社"
+   "card_subtitle": "[美] 悉德·菲尔德 / 2002 / 中国电影出版社",
+   "intro": "内容包括：电影剧本是什么、主题、人物、构成人物、结尾和开端、段落、情节点、写电影剧本、剧本的形式、改编、用电脑来写作等。"
   }
  },
  {
@@ -899,7 +954,8 @@
    "author": [
     "[美] 约翰·盖利肖"
    ],
-   "card_subtitle": "[美] 约翰·盖利肖 / 1987 / 北京十月文艺出版社"
+   "card_subtitle": "[美] 约翰·盖利肖 / 1987 / 北京十月文艺出版社",
+   "intro": ""
   }
  },
  {
@@ -914,7 +970,8 @@
    "author": [
     "[日] 大泽在昌"
    ],
-   "card_subtitle": "[日] 大泽在昌 / 2017 / 江西人民出版社"
+   "card_subtitle": "[日] 大泽在昌 / 2017 / 江西人民出版社",
+   "intro": "日本推理大师的私人写作训练课堂 超全面的作家职业成长规划书 ……………… ※编辑推荐※ ★ 直木赏、吉川英治文学奖、日本推理小说大奖获得者，前日本推理协会会长大泽在昌创作秘诀完整公开! ★ 30余年创作历程、千万本畅销保证、近百本小说创作技法精髓，浓缩成10堂写作技巧必修课、42个实用小说写作案例 ★ 完整阐述了作家写"
   }
  },
  {
@@ -929,7 +986,8 @@
    "author": [
     "[美] 艾丽斯·马蒂森"
    ],
-   "card_subtitle": "[美] 艾丽斯·马蒂森 / 2017 / 北京联合出版公司"
+   "card_subtitle": "[美] 艾丽斯·马蒂森 / 2017 / 北京联合出版公司",
+   "intro": "不教条、不取巧、不浅尝辄止的文学创作指南，带你上一堂既有料、又有趣的写作课。 英语界小小说最高奖项——小推车奖得主告诉你：关于写作这件事，何为好，为何写不好，如何能写好。 …………………… ◎ 编辑推荐 国内掀起“全民写作潮”，所有期待进步与成功的作家、写手 都需要一本具备足够指导意义的写作指南。 作者马蒂森拥有作家与"
   }
  },
  {
@@ -944,7 +1002,8 @@
    "author": [
     "[美] 劳拉·布朗"
    ],
-   "card_subtitle": "[美] 劳拉·布朗 / 2017 / 江西人民出版社"
+   "card_subtitle": "[美] 劳拉·布朗 / 2017 / 江西人民出版社",
+   "intro": "哥伦比亚大学教师三十年教学经验锤炼而成， 人手必备的实用写作宝典，二百余个写作模板即学即用 ……………… ※编辑推荐※ 如何在最紧急的情况下，快速写出一封能切实解决问题的商务致歉信？如何在毫无准备的情况下，顺利写出一篇精彩而鼓舞人心的演讲稿？如何在阻力重重的环境中，轻松写出一份让人过目不忘的简历？无论你打算写什么，本书"
   }
  },
  {
@@ -959,7 +1018,8 @@
    "author": [
     "詹姆斯．傅瑞"
    ],
-   "card_subtitle": "詹姆斯．傅瑞 / 2013 / 雲夢千里"
+   "card_subtitle": "詹姆斯．傅瑞 / 2013 / 雲夢千里",
+   "intro": "「如果你在寫作，什麼都別問，買這本書就對了！」 ◎所有「說故事者」的必備指南 ◎美國熱銷二十五年，首度引進華人世界 ◎柏克萊大學的創意寫作名師、最受歡迎的小說課 ◎精采呈現歷代超棒小說家，經過實戰與驗證、可以複製與學習的寫作觀念 ◎沒有廢話、不耍噱頭，真實幫助許多小說創作者蛻變為持續出版的職業作家 為什麼你的小說不好看"
   }
  },
  {
@@ -974,7 +1034,8 @@
    "author": [
     "[日]高杉尚孝"
    ],
-   "card_subtitle": "[日]高杉尚孝 / 2013 / 北京联合出版公司"
+   "card_subtitle": "[日]高杉尚孝 / 2013 / 北京联合出版公司",
+   "intro": "职场人士必读的商务文案写作指南、前麦肯锡顾问高杉尚孝倾力之作 为什么麦肯锡的文案最具说服力？看问题永远能直击要害？ 本书归纳了麦肯锡公司盛行数十年的经典写作方法，结合作者自创极具实用价值的思考表达技巧，一次性帮你完成商 务文案写作的四大关键目标： 【逻辑思考】遇到问题思考周密严谨，不重复、不遗漏。利用读报纸、喝咖啡的时"
   }
  },
  {
@@ -989,7 +1050,8 @@
    "author": [
     "史迪芬．平克"
    ],
-   "card_subtitle": "史迪芬．平克 / 2016 / 商周出版"
+   "card_subtitle": "史迪芬．平克 / 2016 / 商周出版",
+   "intro": "紐時暢銷作家、《語言本能》作者 享譽國際的認知科學 ╳ 心理語言學家 結合科學家的洞見及語法的最新發展 傳授你寫好文章的藝術 為什麼那麼多文章如此糟糕，該怎樣改善？ 英語正因為短訊和社交媒體而變壞嗎？ 今天的孩子還會注重良好的寫作嗎？ 那我們任何人為什麼還要注重它？ 在這本有趣而富啟迪意義的書裡，認知科學家、語言學家暨"
   }
  },
  {
@@ -1004,7 +1066,8 @@
    "author": [
     "杜春雷"
    ],
-   "card_subtitle": "杜春雷 / 2003 / 清华大学出版社"
+   "card_subtitle": "杜春雷 / 2003 / 清华大学出版社",
+   "intro": "ARM体系结构与编程，ISBN：9787302062240，作者：杜春雷编著"
   }
  },
  {
@@ -1021,7 +1084,8 @@
     "卢传富",
     "李立夏"
    ],
-   "card_subtitle": "蔡志明 卢传富 李立夏 / 2011 / 电子工业出版社"
+   "card_subtitle": "蔡志明 卢传富 李立夏 / 2011 / 电子工业出版社",
+   "intro": "本书详细介绍了qt的基础知识和gui编程应用，举例翔实，内容全面，基本涵盖了qt编程的各个方面。全书共分3篇25章，包括qt gui编程的基础知识（对话框、基础窗口部件、程序主窗口、布局管理）、中级编程（2d绘图、拖放操作与剪贴板、文件处理、网络编程、多线程、事件机制、数据库及qt风格）和高级应用（xml应用、模型/视"
   }
  },
  {
@@ -1036,7 +1100,8 @@
    "author": [
     "Drew Neil"
    ],
-   "card_subtitle": "Drew Neil / 2012 / Pragmatic Bookshelf"
+   "card_subtitle": "Drew Neil / 2012 / Pragmatic Bookshelf",
+   "intro": "Vim, a vast improvement over its classic ancestor vi, is a serious tool for programmers, web developers, and sysadmins. No other text editor comes close to Vim "
   }
  },
  {
@@ -1049,7 +1114,8 @@
    "title": "Learning the vi and Vim Editors",
    "url": "https://book.douban.com/subject/3767413/",
    "author": [],
-   "card_subtitle": "2009 / 开明出版社"
+   "card_subtitle": "2009 / 开明出版社",
+   "intro": "《学习Vi和vim编辑器(影印版)》内容为：在过去将近30年的时间里，vi已经成为Unix和Linux的标准编辑器，而从1986年开始《学习Vi和vim编辑器(影印版)》也已成为vi的主要指南。但是现在Unix已经不是三十年前的样子，这《学习Vi和vim编辑器(影印版)》也同样不会是。《学习vi和Vim 第七版》已经进"
   }
  },
  {
@@ -1064,7 +1130,8 @@
    "author": [
     "Wolfgang Mauerer"
    ],
-   "card_subtitle": "Wolfgang Mauerer / 2010 / 人民邮电出版社"
+   "card_subtitle": "Wolfgang Mauerer / 2010 / 人民邮电出版社",
+   "intro": "众所周知，Linux操作系统的源代码复杂、文档少，对程序员的要求高，要想看懂这些代码并不是一件容易事。本书结合内核版本2.6.24源代码中最关键的部分，深入讨论Linux内核的概念、结构和实现。具体包括进程管理和调度、虚拟内存、进程间通信、设备驱动程序、虚拟文件系统、网络、时间管理、数据同步等方面的内容。本书引导你阅读"
   }
  },
  {
@@ -1079,7 +1146,8 @@
    "author": [
     "Frederick P. Brooks, Jr."
    ],
-   "card_subtitle": "Frederick P. Brooks, Jr. / 2011 / 机械工业出版社"
+   "card_subtitle": "Frederick P. Brooks, Jr. / 2011 / 机械工业出版社",
+   "intro": "无论是软件开发、工程还是建筑，有效的设计都是工作的核心。《设计原本:计算机科学巨匠Frederick P. Brooks的思考》将对设计过程进行深入分析，揭示进行有效和优雅设计的方法。 本书包含了多个行业设计者的特别领悟。Frederick P. Brooks, Jr.精确发现了所有设计项目中内在的不变因素，揭示 了进"
   }
  },
  {
@@ -1094,7 +1162,8 @@
    "author": [
     "莫维尼"
    ],
-   "card_subtitle": "莫维尼 / 2005年8月1日 / 电子工业出版社"
+   "card_subtitle": "莫维尼 / 2005年8月1日 / 电子工业出版社",
+   "intro": "本书主要讲述了有限元的基本理论和通用有限元程序ANSYS在有限元分析中的应用。全书遵循从理论到实践的原则，先用具体的实例介绍了有限元分析的手工计算过程和步骤，然后再辅以详细的ANSYS分析过程，是一本介绍有限元分析的入门教材。"
   }
  },
  {
@@ -1109,7 +1178,8 @@
    "author": [
     "沃尔夫"
    ],
-   "card_subtitle": "沃尔夫 / 2009 / 机械工业出版社"
+   "card_subtitle": "沃尔夫 / 2009 / 机械工业出版社",
+   "intro": "嵌入式计算系统设计原理（第2版），ISBN：9787111270683，作者：（美）沃尔夫 著，李仁发 等译"
   }
  },
  {
@@ -1124,7 +1194,8 @@
    "author": [
     "Paul Graham"
    ],
-   "card_subtitle": "Paul Graham / 1995 / Prentice Hall"
+   "card_subtitle": "Paul Graham / 1995 / Prentice Hall",
+   "intro": "For use as a core text supplement in any course covering common LISP such as Artificial Intelligence or Concepts of Programming Languages. Teaching students new"
   }
  },
  {
@@ -1139,7 +1210,8 @@
    "author": [
     "Terence Parr"
    ],
-   "card_subtitle": "Terence Parr / 2012 / 华中科技大学出版社"
+   "card_subtitle": "Terence Parr / 2012 / 华中科技大学出版社",
+   "intro": "《编程语言实现模式》旨在传授开发语言应用（工具）的经验和理念，帮助读者构建自己的语言应用。这里的语言应用并非特指用编译器或解释器实现编程语言，而是泛指任何处理、分析、翻译输入文件的程序，比如配置文件读取器、数据读取器、模型驱动的代码生成器、源码到源码的翻译器、源码分析工具、解释器，以及诸如此类的工具。为此，作者举例讲解"
   }
  },
  {
@@ -1154,7 +1226,8 @@
    "author": [
     "Martin Fowler"
    ],
-   "card_subtitle": "Martin Fowler / 2013 / 机械工业出版社"
+   "card_subtitle": "Martin Fowler / 2013 / 机械工业出版社",
+   "intro": "本书是DSL领域的丰碑之作，由世界级软件开发大师和软件开发“教父”Martin Fowler历时多年写作而成，ThoughtWorks中国翻译。全面详尽地讲解了各种DSL及其构造方式，揭示了与编程语言无关的通用原则和模式，阐释了如何通过DSL有效提高开发人员的生产力以及增进与领域专家的有效沟通，能为开发人员选择和使用D"
   }
  },
  {
@@ -1169,7 +1242,8 @@
    "author": [
     "[日] 川合秀实"
    ],
-   "card_subtitle": "[日] 川合秀实 / 2012 / 人民邮电出版社"
+   "card_subtitle": "[日] 川合秀实 / 2012 / 人民邮电出版社",
+   "intro": "自己编写一个操作系统，是许多程序员的梦想。也许有人曾经挑战过，但因为太难而放弃了。其实你错了，你的失败并不是因为编写操作系统太难，而是因为没有人告诉你那其实是一件很简单的事。那么，你想不想再挑战一次呢？ 这是一本兼具趣味性、实用性与学习性的书籍。作者从计算机的构造、汇编语言、C语言开始解说，让你在实践中掌握算法。在这本"
   }
  },
  {
@@ -1184,7 +1258,8 @@
    "author": [
     "[巴西] 莱鲁"
    ],
-   "card_subtitle": "[巴西] 莱鲁 / 2008 / 电子工业出版社"
+   "card_subtitle": "[巴西] 莱鲁 / 2008 / 电子工业出版社",
+   "intro": "周惟迪（www.zhouweidi.name），在少年时由于喜好计算机游戏而喜爱上计算机编程，对各类开发技术皆有涉猎。曾从事过2年游戏程序设计专业的教育工作，之后在上海Ubisoft工作，参与Splinter Cell 4(Xbox 360)、Rayman 4(Xbox 360)等项目开发。现就职于Epic Games"
   }
  },
  {
@@ -1199,7 +1274,8 @@
    "author": [
     "Peter Seibel"
    ],
-   "card_subtitle": "Peter Seibel / 2005 / Apress"
+   "card_subtitle": "Peter Seibel / 2005 / Apress",
+   "intro": "Lisp is often thought of as an academic language, but it need not be. This is the first book that introduces Lisp as a language for the real world. Practical Co"
   }
  },
  {
@@ -1214,7 +1290,8 @@
    "author": [
     "韩宏"
    ],
-   "card_subtitle": "韩宏 / 2012 / 电子工业出版社"
+   "card_subtitle": "韩宏 / 2012 / 电子工业出版社",
+   "intro": "《老\"码\"识途:从机器码到框架的系统观逆向修炼之路》以逆向反汇编为线索，自底向上，从探索者的角度，原生态地刻画了对系统机制的学习，以及相关问题的猜测、追踪和解决过程，展现了系统级思维方式的淬炼方法。该思维方式是架构师应具备的一种重要素质。《老\"码\"识途:从机器码到框架的系统观逆向修炼之路》内容涉及反汇编、底层调试、链接"
   }
  },
  {
@@ -1229,7 +1306,8 @@
    "author": [
     "Michael J.Pont"
    ],
-   "card_subtitle": "Michael J.Pont / 2004 / 中国电力出版社"
+   "card_subtitle": "Michael J.Pont / 2004 / 中国电力出版社",
+   "intro": ""
   }
  },
  {
@@ -1244,7 +1322,8 @@
    "author": [
     "沃瑞恩"
    ],
-   "card_subtitle": "沃瑞恩 / 2004 / 机械工业出版社"
+   "card_subtitle": "沃瑞恩 / 2004 / 机械工业出版社",
+   "intro": "本书适合程序库、编译器开发者及追求优美程序设计的人员阅读，适合用作计算机专业高年级学生及研究生的参考用书。 本书直观明了地讲述了计算机算术的更深层次的、更隐秘的技术，汇集了各种编辑的小技巧，包括常购的任务的小算法，2的幂边界和边界检测、位和字节的重排列、整数除法和常量除法、针对整数的基涵义，空间填充曲线、素数公式等。"
   }
  },
  {
@@ -1260,7 +1339,8 @@
     "Brian Harvey",
     "Matthew Wright"
    ],
-   "card_subtitle": "Brian Harvey Matthew Wright / 1999 / The MIT Press"
+   "card_subtitle": "Brian Harvey Matthew Wright / 1999 / The MIT Press",
+   "intro": "This lively introduction to computer science and computer programming in Scheme is for non-computer science majors with a strong interest in the subject and for"
   }
  },
  {
@@ -1275,7 +1355,8 @@
    "author": [
     "邓志"
    ],
-   "card_subtitle": "邓志 / 2012 / 电子工业出版社"
+   "card_subtitle": "邓志 / 2012 / 电子工业出版社",
+   "intro": "本书是对Intel手册所述处理器架构的探索和论证。全书共五大部分，从多个方面对处理器架构相关的知识进行了梳理介绍。书中每个章节都有相应的测试实验，所运行的实验例子都可以在真实的机器上执行。 通过阅读本书，读者应能培养自己动手实验的能力。如果再有一些OS方面的相关知识，基本上就可以写出自己简易的OS核心。 本书适合有一定"
   }
  },
  {
@@ -1292,7 +1373,8 @@
     "Eric Haines",
     "Naty Hoffman"
    ],
-   "card_subtitle": "Tomas Akenine-Moller Eric Haines Naty Hoffman / 2008 / A K Peters/CRC Press"
+   "card_subtitle": "Tomas Akenine-Moller Eric Haines Naty Hoffman / 2008 / A K Peters/CRC Press",
+   "intro": "Thoroughly revised, this third edition focuses on modern techniques used to generate synthetic three-dimensional images in a fraction of a second. With the adve"
   }
  },
  {
@@ -1307,7 +1389,8 @@
    "author": [
     "佩措尔德 (Charles Petzold)"
    ],
-   "card_subtitle": "佩措尔德 (Charles Petzold) / 2013 / 人民邮电出版社"
+   "card_subtitle": "佩措尔德 (Charles Petzold) / 2013 / 人民邮电出版社",
+   "intro": "《Windows 程序设计（第6版）（英文版）（套装上下册）》系经典图书《Windows程序设计》的第6版，全书为最新的Windows 8操作系统进行了改写。作者在《Windows 程序设计（第6版 英文版）》中细致地介绍了如何使用现有的C#技能和XAML以及Windows Runtime，创建全屏幕的Windows "
   }
  },
  {
@@ -1322,7 +1405,8 @@
    "author": [
     "莱文 (Jonathan Levin)"
    ],
-   "card_subtitle": "莱文 (Jonathan Levin) / 2014 / 清华大学出版社"
+   "card_subtitle": "莱文 (Jonathan Levin) / 2014 / 清华大学出版社",
+   "intro": "《深入解析Mac OS X & iOS操作系统》编著者莱文。 系统开发者、内核黑客和对苹果感到好奇的人们注意了！本书探讨了MacOSX系统和iOS系统的方方面面，深入讲解了两个系统的架构，讨论了框架手册没有讨论的内容。本书清晰而详细地讨论了苹果操作系统的内部工作原理，包括苹果私有的API，书中的大部分内容都是首次披露。"
   }
  },
  {
@@ -1337,7 +1421,8 @@
    "author": [
     "Mark Dalrymple"
    ],
-   "card_subtitle": "Mark Dalrymple / 2011 / Big Nerd Ranch Guides"
+   "card_subtitle": "Mark Dalrymple / 2011 / Big Nerd Ranch Guides",
+   "intro": "While there are several books on programming for Mac OS X, Advanced Mac OS X Programming: The Big Nerd Ranch Guide is the only one that contains explanations of"
   }
  },
  {
@@ -1353,7 +1438,8 @@
     "Aaron Hillegass",
     "Adam Preble"
    ],
-   "card_subtitle": "Aaron Hillegass Adam Preble / 2011 / Addison-Wesley Professional"
+   "card_subtitle": "Aaron Hillegass Adam Preble / 2011 / Addison-Wesley Professional",
+   "intro": "The best-selling introduction to Cocoa, once again updated to cover the latest Mac programming technologies, and still enthusiastically recommended by experienc"
   }
  },
  {
@@ -1369,7 +1455,8 @@
     "Mark Dalrymple",
     "Aaron Hillegass"
    ],
-   "card_subtitle": "Mark Dalrymple Aaron Hillegass / 2005 / Big Nerd Ranch"
+   "card_subtitle": "Mark Dalrymple Aaron Hillegass / 2005 / Big Nerd Ranch",
+   "intro": "There are several other books on programming for Mac OS X, but none of them comtain explanations of how to leverage the powerful underlying technologies. This b"
   }
  },
  {
@@ -1386,7 +1473,8 @@
     "Brian Jepson",
     "Rich Rosen"
    ],
-   "card_subtitle": "Ernest E. Rothman Brian Jepson Rich Rosen / 2008 / O'Reilly Media"
+   "card_subtitle": "Ernest E. Rothman Brian Jepson Rich Rosen / 2008 / O'Reilly Media",
+   "intro": "If you're a developer or system administrator lured to Mac OS X because of its Unix roots, you'll quickly discover that performing Unix tasks on a Mac is differ"
   }
  },
  {
@@ -1402,7 +1490,8 @@
     "Frank Swiderski",
     "Window Snyder"
    ],
-   "card_subtitle": "Frank Swiderski Window Snyder / 2004 / Microsoft Press"
+   "card_subtitle": "Frank Swiderski Window Snyder / 2004 / Microsoft Press",
+   "intro": "Threat modeling has become one of the top security analysis methodologies that Microsoft's developers use to identify risks and make better design, coding, and "
   }
  },
  {
@@ -1419,7 +1508,8 @@
     "Aaron Hillegass",
     "Christian Keur"
    ],
-   "card_subtitle": "Joe Conway Aaron Hillegass Christian Keur / 2014 / Big Nerd Ranch Guides"
+   "card_subtitle": "Joe Conway Aaron Hillegass Christian Keur / 2014 / Big Nerd Ranch Guides",
+   "intro": "Updated and expanded to cover iOS 7 and Xcode 5, iOS Programming: The Big Nerd Ranch Guide leads you through the essential concepts, tools, and techniques for d"
   }
  },
  {
@@ -1436,7 +1526,8 @@
     "Dick Buttlar",
     "Jacqueline Proulx Farrell"
    ],
-   "card_subtitle": "Bradford Nichols Dick Buttlar Jacqueline Proulx Farrell / 1996 / O'Reilly Media"
+   "card_subtitle": "Bradford Nichols Dick Buttlar Jacqueline Proulx Farrell / 1996 / O'Reilly Media",
+   "intro": "POSIX threads, or pthreads, allow multiple tasks to run concurrently within the same program. They can share a single CPU as processes do, or take advantage of "
   }
  },
  {
@@ -1451,7 +1542,8 @@
    "author": [
     "[日] 青木峰郎"
    ],
-   "card_subtitle": "[日] 青木峰郎 / 2016 / 人民邮电出版社"
+   "card_subtitle": "[日] 青木峰郎 / 2016 / 人民邮电出版社",
+   "intro": "本书将带领读者从头开始制作一门语言的编译器。笔者特意为本书设计了CЬ语言，CЬ可以说是C语言的子集，实现了包括指针运算等在内的C语言的主要部分。本书所实现的编译器就是C Ь语言的编译器， 是实实在在的编译器，而非有诸多限制的玩具。另外，除编译器之外，本书对以编译器为中心的编程语言的运行环境，即编译器、汇编器、链接器、硬"
   }
  },
  {
@@ -1466,7 +1558,8 @@
    "author": [
     "［日］ 前桥和弥"
    ],
-   "card_subtitle": "［日］ 前桥和弥 / 2013 / 人民邮电出版社"
+   "card_subtitle": "［日］ 前桥和弥 / 2013 / 人民邮电出版社",
+   "intro": "本书手把手地教读者用C语言制作两种编程语言：crowbar与Diksam。crowbar是运行分析树的无类型语言，Diksam是运行字节码的静态类型语言。这两种语言都具备四则运算、变量、条件分支、循环、函数定义、垃圾回收等功能，最终版则可以支持面向对象、异常处理等高级机制。所有源代码都提供下载，读者可以一边对照书中的说"
   }
  },
  {
@@ -1483,7 +1576,8 @@
     "[日] 米泽辽",
     "[日] 藤田裕士"
    ],
-   "card_subtitle": "[日] 水头一寿 [日] 米泽辽 [日] 藤田裕士 / 2014 / 人民邮电出版社"
+   "card_subtitle": "[日] 水头一寿 [日] 米泽辽 [日] 藤田裕士 / 2014 / 人民邮电出版社",
+   "intro": "一直以来CPU内部是绝大多数IT工程师难以触及的领域。纵使学习过计算机架构相关课程，自己动手实现CPU也始终遥不可及，因为这涉及计算机系统的最底层——芯片设计。而近年来FPGA芯片产品的发展与普及打破了这一阻碍，利用内部电路可重编程的FPGA，我们几乎可以实现任何逻辑电路，自然也包括CPU。 本书就是在这样一个背景下孕"
   }
  },
  {
@@ -1498,7 +1592,8 @@
    "author": [
     "吴军"
    ],
-   "card_subtitle": "吴军 / 2016 / 中信出版社"
+   "card_subtitle": "吴军 / 2016 / 中信出版社",
+   "intro": "大数据和机器智能的出现，对我们的技术发展、商业和社会都会产生重大的影响。作者吴军在《智能时代：大数据与智能革命重新定义未来》中指出，首先，我们在过去认为非常难以解决的问题，会因为大数据和机器智能的使用而迎刃而解，比如解决癌症个性化治疗的难题。同时，大数据和机器智能还会彻底改变未来的商业模式，很多传统的行业都将采用智能技"
   }
  },
  {
@@ -1514,7 +1609,8 @@
     "Keith Cooper",
     "Linda Torczon"
    ],
-   "card_subtitle": "Keith Cooper Linda Torczon / 2012 / 人民邮电出版社"
+   "card_subtitle": "Keith Cooper Linda Torczon / 2012 / 人民邮电出版社",
+   "intro": "深入剖析现代编译器运用的算法和技术 强调代码优化和代码生成 体现编译原理教学的最新理念 本书旨在介绍编译器构造法中的艺术和科学。书中深入分析现代编译器后端所用的算法和技术，重点讨论代码优化和代码生成，详细介绍了用几个编程语言编写的示例等。 Keith D. Cooper 莱斯大学计算机科学系计算工程专业Doerr特聘教"
   }
  },
  {
@@ -1529,7 +1625,8 @@
    "author": [
     "John R. Levine"
    ],
-   "card_subtitle": "John R. Levine / October 1999 / Morgan Kaufmann"
+   "card_subtitle": "John R. Levine / October 1999 / Morgan Kaufmann",
+   "intro": "Whatever your programming language, whatever your platform, you probably tap into linker and loader functions all the time. But do you know how to use them to t"
   }
  },
  {
@@ -1545,7 +1642,8 @@
     "毛德操",
     "胡希明"
    ],
-   "card_subtitle": "毛德操 胡希明 / 2001 / 浙江大学出版社"
+   "card_subtitle": "毛德操 胡希明 / 2001 / 浙江大学出版社",
+   "intro": "这本书采取类似于英语教学中行之有效的情景会话的教学方法，全面深入地剖析了Linux最新版本核心源代码，并对Linux核心的独特优点和需要进一步改进的问题作了精辟的评述。上册的内容包括预备知识、存储管理、中断和系统调用、进程和进程调度、文件系统以及传统的Unix进程通讯六章。"
   }
  },
  {
@@ -1561,7 +1659,8 @@
     "毛德操",
     "胡希明"
    ],
-   "card_subtitle": "毛德操 胡希明 / 2001 / 浙江大学出版社"
+   "card_subtitle": "毛德操 胡希明 / 2001 / 浙江大学出版社",
+   "intro": "下册的内容包括设备驱动、多处理器SMP系统结构以及系统引导和初始化四章。"
   }
  },
  {
@@ -1576,7 +1675,8 @@
    "author": [
     "[韩] 李承远"
    ],
-   "card_subtitle": "[韩] 李承远 / 2014 / 人民邮电出版社"
+   "card_subtitle": "[韩] 李承远 / 2014 / 人民邮电出版社",
+   "intro": "本书十分详尽地介绍了代码逆向分析的核心原理。作者在Ahnlab 研究所工作多年，书中不仅包括其以此经验为基础亲自编写的大量代码，还包含了逆向工程研究人员必须了解的各种技术和技巧。彻底理解并切实掌握逆向工程这门技术，就能在众多IT 相关领域进行拓展运用，这本书就是通向逆向工程大门的捷径。 想成为逆向工程研究员的读者或正在"
   }
  },
  {
@@ -1591,7 +1691,8 @@
    "author": [
     "Christer Ericson  著"
    ],
-   "card_subtitle": "Christer Ericson  著 / 2010年6月 / 清华大学出版社"
+   "card_subtitle": "Christer Ericson  著 / 2010年6月 / 清华大学出版社",
+   "intro": "《实时碰撞检测算法技术》详细阐述了与碰撞检测问题相关的高效解决方案及相应的数据结构和算法，主要包括：碰撞检测系统中的设计问题、数学和几何学入门、包围体、基本图元测试、层次包围体技术、空间划分、BSP树层次结构、凸体算法、基于GPU的碰撞检测、数值健壮性、几何健壮性以及优化操作。另外，《实时碰撞检测算法技术》还提供了相应"
   }
  },
  {
@@ -1606,7 +1707,8 @@
    "author": [
     "陈勇勋"
    ],
-   "card_subtitle": "陈勇勋 / 2009 / 电子工业出版社"
+   "card_subtitle": "陈勇勋 / 2009 / 电子工业出版社",
+   "intro": "《更安全的Linux网络》是一本将理论与实务完美结合的书，由网络的基本概念开始，采取以由浅入深的讲解方式，逐步引导读者进入网络安全的世界。让读者从无到有地快速向下扎根，以帮助有心跨入网络安全领域的IT技术人员，能够完整且正确地构建企业网络的安全屏障。内容包括Netfilter/Iptables（Linux系统下功能最为"
   }
  },
  {
@@ -1621,7 +1723,8 @@
    "author": [
     "陈勇勋"
    ],
-   "card_subtitle": "陈勇勋 / 2012 / 清华大学出版社"
+   "card_subtitle": "陈勇勋 / 2012 / 清华大学出版社",
+   "intro": "《Linux网络安全技术与实现(第2版)》是一本将理论与实践完美结合的书。从网络的基本概念开始，采用由浅入深的方式，逐步引导读者进入网络安全的世界，让读者从无到有地快速理解，以帮助愿意迈入网络安全领域的IT技术人员，完整、正确地构建企业网络的安全屏障。"
   }
  },
  {
@@ -1636,7 +1739,8 @@
    "author": [
     "Robert C. Seacord"
    ],
-   "card_subtitle": "Robert C. Seacord / 2010 / 机械工业出版社"
+   "card_subtitle": "Robert C. Seacord / 2010 / 机械工业出版社",
+   "intro": "本书提供了在C编程语言中进行安全编码的指导方针，描述了C语言程序中导致软件潜在风险根源的编码错误，并根据严重性、被利用的可能性以及修补成本设置了优先级。每个指导方针提供了不安全代码的例子以及安全的替代方案。如果统一应用这些指导方针，可帮助消除导致缓冲区溢出、格式字符串潜在风险、整数溢出和常见的软件潜在风险的关键编码错误"
   }
  },
  {
@@ -1654,7 +1758,8 @@
     "[美] Elias Bachaalany",
     "[法] Sébastien Josse"
    ],
-   "card_subtitle": "[美] Bruce Dang [法] Alexandre Gazet [美] Elias Bachaalany [法] Sébastien Josse / 2015 / 人民邮电出版社"
+   "card_subtitle": "[美] Bruce Dang [法] Alexandre Gazet [美] Elias Bachaalany [法] Sébastien Josse / 2015 / 人民邮电出版社",
+   "intro": "本书是一本涵盖x86、x64和ARM操作系统的逆向工程类图书，由浅入深地讲解了包括Windows内核模式代码的恶意软件和驱动程序、虚拟机保护技术等内容。作者通过大量真实案例和示例，提供了系统化的解决方案。"
   }
  },
  {
@@ -1670,7 +1775,8 @@
     "[美] James E. Smith",
     "Ravi Nair"
    ],
-   "card_subtitle": "[美] James E. Smith Ravi Nair / 2009 / 机械工业出版社"
+   "card_subtitle": "[美] James E. Smith Ravi Nair / 2009 / 机械工业出版社",
+   "intro": "《虚拟机:系统与进程的通用平台》的作者从计算机体系结构研究者的角度，以计算机系统接口抽象层次中两个最重要的接口——应用的二进制接口（Application Binary Interface，ABI）和应用程序接口（Application Program Interface，API）为边界，将计算机系统资源的各种虚拟化技"
   }
  },
  {
@@ -1686,7 +1792,8 @@
     "[美] Calvin Lin",
     "[美] Lawrence Snyder"
    ],
-   "card_subtitle": "[美] Calvin Lin [美] Lawrence Snyder / 2009 / 机械工业出版社"
+   "card_subtitle": "[美] Calvin Lin [美] Lawrence Snyder / 2009 / 机械工业出版社",
+   "intro": "《并行程序设计原理》内容新颖，涉及现代并行硬件和软件技术，包括多核体系结构及其并行程序设计技术。《并行程序设计原理》侧重论述并行程序设计的原理，并论述了并行程序设计中一些深层次问题，如可扩展性、可移植性以及并行程序设计应遵循的方法学等。"
   }
  },
  {
@@ -1701,7 +1808,8 @@
    "author": [
     "周伟明"
    ],
-   "card_subtitle": "周伟明 / 2009 / 华中科技大学出版社"
+   "card_subtitle": "周伟明 / 2009 / 华中科技大学出版社",
+   "intro": "《多核计算与程序设计》主要介绍适应于多核（或多处理器）计算机系统的算法和程序，共分为五个部分进行讲解。第1部分介绍多核编程的基础知识，包括多核编程常见问题、锁竞争、加速比、负载均衡等基本概念，多线程退出算法、读写锁、旋转锁、原子操作等多线程编程基础知识，基于OpenMP标准的并行程序设计基础等； 第2部分介绍基础的数据"
   }
  },
  {
@@ -1716,7 +1824,8 @@
    "author": [
     "塞奇威克"
    ],
-   "card_subtitle": "塞奇威克 / 2010 / 机械工业出版社"
+   "card_subtitle": "塞奇威克 / 2010 / 机械工业出版社",
+   "intro": "《算法:C语言实现(第5部分)图算法(原书第3版)》是深入论述算法的三卷本教程《算法：C语言实现》（第3版）中的第二卷——图算法。作者在这次修订中重写了许多内容，增加了数千个新练习、数百个新图表、数十个新程序，并对图表和程序做了详尽的注释说明。新版中不仅涵盖了新的主题，而且还提供了对许多经典算法的更充分的解释，包括图的"
   }
  },
  {
@@ -1731,7 +1840,8 @@
    "author": [
     "Aaron Hillegass"
    ],
-   "card_subtitle": "Aaron Hillegass / 2008 / Addison-Wesley Professional"
+   "card_subtitle": "Aaron Hillegass / 2008 / Addison-Wesley Professional",
+   "intro": "Amazon.com There's a reason that a large slice of the open-source movement has defected from running Linux on its laptops to running Mac OS X. The reason is the"
   }
  },
  {
@@ -1746,7 +1856,8 @@
    "author": [
     "Amit Singh"
    ],
-   "card_subtitle": "Amit Singh / 2006 / Addison-Wesley Professional"
+   "card_subtitle": "Amit Singh / 2006 / Addison-Wesley Professional",
+   "intro": "Mac OS X was released in March 2001, but many components, such as Mach and BSD, are considerably older. Understanding the design, implementation, and workings o"
   }
  },
  {
@@ -1761,7 +1872,8 @@
    "author": [
     "[美]PeterShirley"
    ],
-   "card_subtitle": "[美]PeterShirley / 2007 / 人民邮电出版社"
+   "card_subtitle": "[美]PeterShirley / 2007 / 人民邮电出版社",
+   "intro": "本书是国外高校采用率很高的计算机图形学教材，共分为26章，全面系统地讲解了计算机图形学的基本概念和相关技术。书中先介绍图形学相关的数学知识，然后依次讲解图形学的光栅算法、三三维观察、隐藏面消除、光照、纹理、绘制等算法和理论，并介绍可视感知、计算机动画、基于图像的绘制、可视化以及构建交互式图形应用等。 本书可作为信息技术"
   }
  },
  {
@@ -1776,7 +1888,8 @@
    "author": [
     "戈德曼"
    ],
-   "card_subtitle": "戈德曼 / 2011 / 清华大学出版社"
+   "card_subtitle": "戈德曼 / 2011 / 清华大学出版社",
+   "intro": "《世界著名计算机教材精选:计算机图形学与几何造型导论》是世界著名计算机教材精选之一。《世界著名计算机教材精选:计算机图形学与几何造型导论》共四部分三十章节，内容包括乌龟绘图，应用递归乌龟程序生成分形，分形的奇特性质，仿射变换，仿射几何：二维计算机图形学的连点过程，应用迭代函数系统生成分形，不动点定理及其推论，递归乌龟程"
   }
  },
  {
@@ -1791,7 +1904,8 @@
    "author": [
     "Francis S Hill, Jr."
    ],
-   "card_subtitle": "Francis S Hill, Jr. / 2009 / 清华大学出版社"
+   "card_subtitle": "Francis S Hill, Jr. / 2009 / 清华大学出版社",
+   "intro": "《计算机图形学(OpenGL版)(第3版)》是利用计算机研究图形的表示、生成、处理和显示的一门重要的计算机学科分支，它是计算机科学中最活跃的分支之一。近年来，随着计算机及互联网技术的迅速发展，计算机图形学正越来越深入我们的生活，它在工业建模、视频处理、游戏制作、影视特技、生物信息和医药医疗等各行各业都有着及其重要的作用"
   }
  },
  {
@@ -1806,7 +1920,8 @@
    "author": [
     "Sukumar Ghosh"
    ],
-   "card_subtitle": "Sukumar Ghosh / 2014 / Chapman and Hall/CRC"
+   "card_subtitle": "Sukumar Ghosh / 2014 / Chapman and Hall/CRC",
+   "intro": "Distributed Systems: An Algorithmic Approach, Second Edition provides a balanced and straightforward treatment of the underlying theory and practical applicatio"
   }
  },
  {
@@ -1824,7 +1939,8 @@
     "王太峰",
     "高飞"
    ],
-   "card_subtitle": "刘铁岩 陈薇 王太峰 高飞 / 2018 / 机械工业出版社"
+   "card_subtitle": "刘铁岩 陈薇 王太峰 高飞 / 2018 / 机械工业出版社",
+   "intro": "人工智能和大数据时代，解决最有挑战性问题的主流方案是分布式机器学习！本书旨在全面介绍分布式机器学习的现状，深入分析其中的核心技术问题，并且讨论该领域未来的发展方向。 由微软亚洲研究院机器学习核心团队潜心力作！鄂维南院士、周志华教授倾心撰写推荐序！ 本书旨在全面介绍分布式机器学习的现状，深入分析其中的核心技术问题，并且讨"
   }
  },
  {
@@ -1839,7 +1955,8 @@
    "author": [
     "Terence Parr"
    ],
-   "card_subtitle": "Terence Parr / 2017 / 机械工业出版社"
+   "card_subtitle": "Terence Parr / 2017 / 机械工业出版社",
+   "intro": "ANTLR是一款强大的语法分析器生成工具，可用于读取、处理、执行和翻译结构化的文本或二进制文件。它被广泛应用于学术领域和工业生产实践，是众多语言、工具和框架的基石。Twitter搜索使用ANTLR进行语法分析，每天处理超过20亿次查询；Hadoop生态系统中的Hive、Pig、数据仓库和分析系统所使用的语言都用到了AN"
   }
  },
  {
@@ -1854,7 +1971,8 @@
    "author": [
     "赵军"
    ],
-   "card_subtitle": "赵军 / 2018 / 高等教育出版社"
+   "card_subtitle": "赵军 / 2018 / 高等教育出版社",
+   "intro": "本书聚焦于知识图谱，分十个章节围绕知识建模、知识获取、知识融合、存储和检索、知识推理以及知识服务等知识图谱生命周期各个主要环节展开介绍。每章以任务为导引，引出任务描述、难点问题、基本方法、研究现状和存在的问题，并从多个相关的研究方向对各个任务的发展进程进行系统的、多维度的梳理，注重介绍传统知识工程的思想和理论以及机器学"
   }
  },
  {
@@ -1869,7 +1987,8 @@
    "author": [
     "Andriy Burkov"
    ],
-   "card_subtitle": "Andriy Burkov / 2019"
+   "card_subtitle": "Andriy Burkov / 2019",
+   "intro": "Everything you really need to know in Machine Learning in a hundred pages. This is the first of its kind \"read first, buy later\" book. You can find the book onl"
   }
  },
  {
@@ -1886,7 +2005,8 @@
     "Terrence J. Sejnowski",
     "杰弗里·辛顿"
    ],
-   "card_subtitle": "Geoffrey Hinton Terrence J. Sejnowski 杰弗里·辛顿 / 1999 / A Bradford Book"
+   "card_subtitle": "Geoffrey Hinton Terrence J. Sejnowski 杰弗里·辛顿 / 1999 / A Bradford Book",
+   "intro": "Since its founding in 1989 by Terrence Sejnowski, Neural Computation has become the leading journal in the field. Foundations of Neural Computationcollects, by "
   }
  },
  {
@@ -1901,7 +2021,8 @@
    "author": [
     "Yoshua Bengio"
    ],
-   "card_subtitle": "Yoshua Bengio / 2009 / Now Publishers"
+   "card_subtitle": "Yoshua Bengio / 2009 / Now Publishers",
+   "intro": "Theoretical results suggest that in order to learn the kind of complicated functions that can represent high-level abstractions (e.g., in vision, language, and "
   }
  },
  {
@@ -1918,7 +2039,8 @@
     "Anand Rajaraman",
     "Jeffrey David Ullman"
    ],
-   "card_subtitle": "Jure Leskovec Anand Rajaraman Jeffrey David Ullman / 2014 / Cambridge University Press"
+   "card_subtitle": "Jure Leskovec Anand Rajaraman Jeffrey David Ullman / 2014 / Cambridge University Press",
+   "intro": "Written by leading authorities in database and Web technologies, this book is essential reading for students and practitioners alike. The popularity of the Web "
   }
  },
  {
@@ -1933,7 +2055,8 @@
    "author": [
     "Csaba Szepesvari"
    ],
-   "card_subtitle": "Csaba Szepesvari / 2010 / Morgan and Claypool Publishers"
+   "card_subtitle": "Csaba Szepesvari / 2010 / Morgan and Claypool Publishers",
+   "intro": ""
   }
  },
  {
@@ -1946,7 +2069,8 @@
    "title": "Neural Networks and Deep Learning: Deep Learning explained to your granny",
    "url": "https://book.douban.com/subject/27602113/",
    "author": [],
-   "card_subtitle": ""
+   "card_subtitle": "",
+   "intro": ""
   }
  },
  {
@@ -1962,7 +2086,8 @@
     "Xiaojin Zhu",
     "Andrew B. Goldberg"
    ],
-   "card_subtitle": "Xiaojin Zhu Andrew B. Goldberg / 2009 / Morgan and Claypool Publishers"
+   "card_subtitle": "Xiaojin Zhu Andrew B. Goldberg / 2009 / Morgan and Claypool Publishers",
+   "intro": "Semi-supervised learning is a learning paradigm concerned with the study of how computers and natural systems such as humans learn in the presence of both label"
   }
  },
  {
@@ -1978,7 +2103,8 @@
     "Josh Patterson",
     "Adam Gibson"
    ],
-   "card_subtitle": "Josh Patterson Adam Gibson / 2017 / O'Reilly Media"
+   "card_subtitle": "Josh Patterson Adam Gibson / 2017 / O'Reilly Media",
+   "intro": ""
   }
  },
  {
@@ -1996,7 +2122,8 @@
     "[美] 扎卡里·C.立顿",
     "[德] 亚历山大·J.斯莫拉"
    ],
-   "card_subtitle": "阿斯顿·张 李沐 [美] 扎卡里·C.立顿 [德] 亚历山大·J.斯莫拉 / 2019 / 人民邮电出版社"
+   "card_subtitle": "阿斯顿·张 李沐 [美] 扎卡里·C.立顿 [德] 亚历山大·J.斯莫拉 / 2019 / 人民邮电出版社",
+   "intro": "本书旨在向读者交付有关深度学习的交互式学习体验。书中不仅阐述深度学习的算法原理，还演示它们的实现和运行。与传统图书不同，本书的每一节都是一个可以下载并运行的 Jupyter记事本，它将文字、公式、图像、代码和运行结果结合在了一起。此外，读者还可以访问并参与书中内容的讨论。 全书的内容分为3个部分：第一部分介绍深度学习的"
   }
  },
  {
@@ -2011,7 +2138,8 @@
    "author": [
     "Tariq Rashid"
    ],
-   "card_subtitle": "Tariq Rashid / 2016 / CreateSpace Independent Publishing Platform"
+   "card_subtitle": "Tariq Rashid / 2016 / CreateSpace Independent Publishing Platform",
+   "intro": ""
   }
  },
  {
@@ -2026,7 +2154,8 @@
    "author": [
     "Aurélien Géron"
    ],
-   "card_subtitle": "Aurélien Géron / 2017 / 东南大学出版社"
+   "card_subtitle": "Aurélien Géron / 2017 / 东南大学出版社",
+   "intro": "通过具体的例子、很少的理论以及两款成熟的Python框架：Scikit-Learn和TensorFlow，作者Aurélien Géron会帮助你掌握构建智能系统所需要的概念和工具。你将会学习到各种技术，从简单的线性回归及发展到深度神经网络。每章的练习有助于你运用所学到的知识，你只需要有一些编程经验就行了。 探索机器学"
   }
  },
  {
@@ -2041,7 +2170,8 @@
    "author": [
     "[美] 弗朗索瓦·肖莱"
    ],
-   "card_subtitle": "[美] 弗朗索瓦·肖莱 / 2018 / 人民邮电出版社"
+   "card_subtitle": "[美] 弗朗索瓦·肖莱 / 2018 / 人民邮电出版社",
+   "intro": "本书由 Keras 之父、现任 Google 人工智能研究员的弗朗索瓦·肖莱（François Chollet）执笔，详尽介绍了使用 Python 和 Keras 进行深度学习的探索实践，涉及计算机视觉、自然语言处理、生成式模型等应用。书中包含30多个代码示例，步骤讲解详细透彻。由于本书立足于人工智能的可达性和大众化，"
   }
  },
  {
@@ -2057,7 +2187,8 @@
     "Kevin Murphy",
     "Kevin P·Murphy"
    ],
-   "card_subtitle": "Kevin Murphy Kevin P·Murphy / 2012 / MIT Press"
+   "card_subtitle": "Kevin Murphy Kevin P·Murphy / 2012 / MIT Press",
+   "intro": "Today's Web-enabled deluge of electronic data calls for automated methods of data analysis. Machine learning provides these, developing methods that can automat"
   }
  },
  {
@@ -2072,7 +2203,8 @@
    "author": [
     "[加] Cameron Davidson-Pilon"
    ],
-   "card_subtitle": "[加] Cameron Davidson-Pilon / 2017 / 人民邮电出版社"
+   "card_subtitle": "[加] Cameron Davidson-Pilon / 2017 / 人民邮电出版社",
+   "intro": "贝叶斯推理的方法非常自然和极其强大。然而，大多数图书讨论贝叶斯推理，依赖于非常复杂的数学分析和人工的例子，使没有强大数学背景的人无法接触。不过，现在好了，卡梅伦的这本书从编程、计算的角度来介绍贝叶斯推理，把贝叶斯理论和编程实践结合起来，使大多数程序员都可以入门并掌握。 本书通过强大的Python语言库PyMC，以及相关"
   }
  },
  {
@@ -2087,7 +2219,8 @@
    "author": [
     "Francois Chollet"
    ],
-   "card_subtitle": "Francois Chollet / 2017 / Manning Publications"
+   "card_subtitle": "Francois Chollet / 2017 / Manning Publications",
+   "intro": "Deep Learning with Python introduces the field of deep learning using the Python language and the powerful Keras library. Written by Keras creator and Google AI"
   }
  },
  {
@@ -2105,7 +2238,8 @@
     "Aaron Courville",
     "约书亚·本吉奥"
    ],
-   "card_subtitle": "Ian Goodfellow Yoshua Bengio Aaron Courville 约书亚·本吉奥 / 2016 / The MIT Press"
+   "card_subtitle": "Ian Goodfellow Yoshua Bengio Aaron Courville 约书亚·本吉奥 / 2016 / The MIT Press",
+   "intro": "\"Written by three experts in the field, Deep Learning is the only comprehensive book on the subject.\" -- Elon Musk, co-chair of OpenAI; co-founder and CEO of Te"
   }
  },
  {
@@ -2120,7 +2254,8 @@
    "author": [
     "陈云"
    ],
-   "card_subtitle": "陈云 / 2018 / 电子工业出版社"
+   "card_subtitle": "陈云 / 2018 / 电子工业出版社",
+   "intro": "《深度学习框架PyTorch：入门与实践》从多维数组Tensor开始，循序渐进地带领读者了解PyTorch各方面的基础知识。结合基础知识和前沿研究，带领读者从零开始完成几个经典有趣的深度学习小项目，包括GAN生成动漫头像、AI滤镜、AI写诗等。《深度学习框架PyTorch：入门与实践》没有简单机械地介绍各个函数接口的使"
   }
  },
  {
@@ -2136,7 +2271,8 @@
     "[意] 罗伯托·巴蒂蒂",
     "[意] 毛罗·布鲁纳托"
    ],
-   "card_subtitle": "[意] 罗伯托·巴蒂蒂 [意] 毛罗·布鲁纳托 / 2018 / 人民邮电出版社"
+   "card_subtitle": "[意] 罗伯托·巴蒂蒂 [意] 毛罗·布鲁纳托 / 2018 / 人民邮电出版社",
+   "intro": "本书是机器学习实战领域的一本佳作，从机器学习的基本概念讲起，旨在将初学者引入机器学习的大门，并走上实践的道路。本书通过讲解机器学习中的监督学习和无监督学习，并结合特征选择和排序、聚类方法、文本和网页挖掘等热点问题，论证了“优化是力量之源”这一观点，为机器学习在企业中的应用提供了切实可行的操作建议。"
   }
  },
  {
@@ -2151,7 +2287,8 @@
    "author": [
     "[日］斋藤康毅"
    ],
-   "card_subtitle": "[日］斋藤康毅 / 2018 / 人民邮电出版社"
+   "card_subtitle": "[日］斋藤康毅 / 2018 / 人民邮电出版社",
+   "intro": "本书是深度学习真正意义上的入门书，深入浅出地剖析了深度学习的原理和相关技术。书中使用Python3，尽量不依赖外部库或工具，从基本的数学知识出发，带领读者从零创建一个经典的深度学习网络，使读者在此过程中逐步理解深度学习。书中不仅介绍了深度学习和神经网络的概念、特征等基础知识，对误差反向传播法、卷积神经网络等也有深入讲解"
   }
  },
  {
@@ -2168,7 +2305,8 @@
     "[加] 约书亚·本吉奥",
     "[加] 亚伦·库维尔"
    ],
-   "card_subtitle": "[美] 伊恩·古德费洛 [加] 约书亚·本吉奥 [加] 亚伦·库维尔 / 2017 / 人民邮电出版社"
+   "card_subtitle": "[美] 伊恩·古德费洛 [加] 约书亚·本吉奥 [加] 亚伦·库维尔 / 2017 / 人民邮电出版社",
+   "intro": "《深度学习》由全球知名的三位专家Ian Goodfellow、Yoshua Bengio 和Aaron Courville撰写，是深度学习领域奠基性的经典教材。全书的内容包括3个部分：第1部分介绍基本的数学工具和机器学习的概念，它们是深度学习的预备知识；第2部分系统深入地讲解现今已成熟的深度学习方法和技术；第3部分讨论"
   }
  },
  {
@@ -2183,7 +2321,8 @@
    "author": [
     "唐亘"
    ],
-   "card_subtitle": "唐亘 / 2018 / 人民邮电出版社"
+   "card_subtitle": "唐亘 / 2018 / 人民邮电出版社",
+   "intro": "数据科学是一门内涵很广的学科，它涉及到统计分析、机器学习以及计算机科学三方面的知识和技能。本书深入浅出、全面系统地介绍了这门学科的内容。 本书分为13章，最初的3章主要介绍数据科学想要解决的问题、常用的IT工具Python以及这门学科所涉及的数学基础。第4-7章主要讨论数据模型，主要包含三方面的内容：一是统计中最经典的"
   }
  },
  {
@@ -2199,7 +2338,8 @@
     "Sarah Guido",
     "Andreas C. Mueller"
    ],
-   "card_subtitle": "Sarah Guido Andreas C. Mueller / 2016 / O'Reilly Media"
+   "card_subtitle": "Sarah Guido Andreas C. Mueller / 2016 / O'Reilly Media",
+   "intro": "Machine learning has become an integral part of many commercial applications and research projects, but this field is not exclusive to large companies with exte"
   }
  },
  {
@@ -2215,7 +2355,8 @@
     "Bernhard Schlkopf",
     "Alexander J. Smola"
    ],
-   "card_subtitle": "Bernhard Schlkopf Alexander J. Smola / 2001 / The MIT Press"
+   "card_subtitle": "Bernhard Schlkopf Alexander J. Smola / 2001 / The MIT Press",
+   "intro": "In the 1990s, a new type of learning algorithm was developed, based on results from statistical learning theory: the Support Vector Machine (SVM). This gave ris"
   }
  },
  {
@@ -2230,7 +2371,8 @@
    "author": [
     "Peter Harrington"
    ],
-   "card_subtitle": "Peter Harrington / 2012 / Manning Publications"
+   "card_subtitle": "Peter Harrington / 2012 / Manning Publications",
+   "intro": "It's been said that data is the new \"dirt\"—the raw material from which and on which you build the structures of the modern world. And like dirt, data can seem l"
   }
  },
  {
@@ -2246,7 +2388,8 @@
     "Willi Richert",
     "Luis Pedro Coelho"
    ],
-   "card_subtitle": "Willi Richert Luis Pedro Coelho / 2013 / Packt Publishing"
+   "card_subtitle": "Willi Richert Luis Pedro Coelho / 2013 / Packt Publishing",
+   "intro": ""
   }
  },
  {
@@ -2262,7 +2405,8 @@
     "Stuart Russell",
     "Peter Norvig"
    ],
-   "card_subtitle": "Stuart Russell Peter Norvig / 2009 / Pearson"
+   "card_subtitle": "Stuart Russell Peter Norvig / 2009 / Pearson",
+   "intro": "The long-anticipated revision of this #1 selling book offers the most comprehensive, state of the art introduction to the theory and practice of artificial inte"
   }
  },
  {
@@ -2278,7 +2422,8 @@
     "(希)Sergios Theodoridis",
     "(希)Konstantinos Koutroumbas"
    ],
-   "card_subtitle": "(希)Sergios Theodoridis (希)Konstantinos Koutroumbas / 2010 / 电子工业出版社"
+   "card_subtitle": "(希)Sergios Theodoridis (希)Konstantinos Koutroumbas / 2010 / 电子工业出版社",
+   "intro": "本书全面阐述了模式识别的基础理论、最新方法以及各种应用。模式识别是信息科学和人工智能的重要组成部分，主要应用领域有图像分析、光学字符识别、信道均衡、语言识别和音频分类等。本书在完美地结合当前的理论与实践的基础上，讨论了贝叶斯分类、贝叶斯网络、线性和非线性分类器设计、上下文相关分类、特征生成、特征选取技术、学习理论的基本"
   }
  },
  {
@@ -2293,7 +2438,8 @@
    "author": [
     "周志华"
    ],
-   "card_subtitle": "周志华 / 2016 / 清华大学出版社"
+   "card_subtitle": "周志华 / 2016 / 清华大学出版社",
+   "intro": "机器学习是计算机科学与人工智能的重要分支领域。本书作为该领域的入门教材，在内容上尽可能涵盖机器学习基础知识的各方面。为了使尽可能多的读者通过本书对机器学习有所了解，作者试图尽可能少地使用数学知识。然而，少量的概率、统计、代数、优化、逻辑知识似乎不可避免。因此，本书更适合大学三年级以上的理工科本科生和研究生，以及具有类似"
   }
  },
  {
@@ -2308,7 +2454,8 @@
    "author": [
     "Christopher Bishop"
    ],
-   "card_subtitle": "Christopher Bishop / 2007 / Springer"
+   "card_subtitle": "Christopher Bishop / 2007 / Springer",
+   "intro": "The dramatic growth in practical applications for machine learning over the last ten years has been accompanied by many important developments in the underlying"
   }
  },
  {
@@ -2323,7 +2470,8 @@
    "author": [
     "Peter Harrington"
    ],
-   "card_subtitle": "Peter Harrington / 2013 / 人民邮电出版社"
+   "card_subtitle": "Peter Harrington / 2013 / 人民邮电出版社",
+   "intro": "机器学习是人工智能研究领域中一个极其重要的研究方向，在现今的大数据时代背景下，捕获数据并从中萃取有价值的信息或模式，成为各行业求生存、谋发展的决定性手段，这使得这一过去为分析师和数学家所专属的研究领域越来越为人们所瞩目。 本书第一部分主要介绍机器学习基础，以及如何利用算法进行分类，并逐步介绍了多种经典的监督学习算法，如"
   }
  },
  {
@@ -2338,7 +2486,8 @@
    "author": [
     "[美] Tom M. Mitchell"
    ],
-   "card_subtitle": "[美] Tom M. Mitchell / 2008 / 机械工业出版社"
+   "card_subtitle": "[美] Tom M. Mitchell / 2008 / 机械工业出版社",
+   "intro": "本书展示了机器学习中核心的算法和理论，并阐明了算法的运行过程。综合了许多的研究成果，例如统计学、人工智能、哲学、信息论、生物学、认知科学、计算复杂性和控制论等，并以此来理解问题的背景、算法和其中的隐含假定。 本书可作为计算机专业 本科生、研究生 教材，也可作为相关领域研究人员、教师的参考书。"
   }
  },
  {
@@ -2353,7 +2502,8 @@
    "author": [
     "李航"
    ],
-   "card_subtitle": "李航 / 2012 / 清华大学出版社"
+   "card_subtitle": "李航 / 2012 / 清华大学出版社",
+   "intro": "详细介绍支持向量机、Boosting、最大熵、条件随机场等十个统计学习方法。"
   }
  },
  {
@@ -2368,7 +2518,8 @@
    "author": [
     "蒂莫西·C·厄丹"
    ],
-   "card_subtitle": "蒂莫西·C·厄丹 / 2013 / 中国人民大学出版社"
+   "card_subtitle": "蒂莫西·C·厄丹 / 2013 / 中国人民大学出版社",
+   "intro": "本书对统计学原理和术语进行了简洁、清晰而准确的解释，并通过大量实例讲述统计技术的操作方法。书中涵盖了社会科学研究所使用的大部分统计原理和方法，诸如集中趋势、变异程度、正态分布、z分数、标准误等基本概念，t检验、回归分析、方差分析、卡方检验、因子分析等较复杂的工具和方法。全书内容体系精炼，语言通俗易懂，表述严谨准确；既不"
   }
  },
  {
@@ -2383,7 +2534,8 @@
    "author": [
     "Cameron Davidson-Pilon"
    ],
-   "card_subtitle": "Cameron Davidson-Pilon / 2015 / Addison-Wesley Professional"
+   "card_subtitle": "Cameron Davidson-Pilon / 2015 / Addison-Wesley Professional",
+   "intro": ""
   }
  },
  {
@@ -2402,7 +2554,8 @@
     "翁海燕",
     "朱涛江"
    ],
-   "card_subtitle": "David LeBlanc 程永敬 Michael Howard 翁海燕 朱涛江 / 2005 / 机械工业出版社"
+   "card_subtitle": "David LeBlanc 程永敬 Michael Howard 翁海燕 朱涛江 / 2005 / 机械工业出版社",
+   "intro": "编写安全的代码（第二版），ISBN：9787111112105，作者：（美）Michael Howard，（美）David LeBlanc著；程永敬[等]译；程永敬译"
   }
  },
  {
@@ -2417,7 +2570,8 @@
    "author": [
     "(美)W. Richard Stevens"
    ],
-   "card_subtitle": "(美)W. Richard Stevens / 2010 / 人民邮电出版社"
+   "card_subtitle": "(美)W. Richard Stevens / 2010 / 人民邮电出版社",
+   "intro": "两卷本的《UNIX网络编程》是已故著名技术作家W. Richard Stevens的传世之作。卷2着重讨论如何让应用程序与在其他机器上的应用程序进行对话。良好的进程间通信（IPC）机制是提高UNIX程序性能的关键。本书全面深入地讲解了各种进程间通信形式，包括消息传递、同步、共享内存及远程调用（RPC）。书中包含了大量经"
   }
  },
  {
@@ -2432,7 +2586,8 @@
    "author": [
     "（美）多纳霍，（美）卡尔弗特"
    ],
-   "card_subtitle": "（美）多纳霍，（美）卡尔弗特 / 2009 / 清华大学出版社"
+   "card_subtitle": "（美）多纳霍，（美）卡尔弗特 / 2009 / 清华大学出版社",
+   "intro": "TCP/IP Sockets编程（C语言实现 第2版），ISBN：9787302211372，作者：（美）多纳霍，（美）卡尔弗特 著，陈宗斌 等译"
   }
  },
  {
@@ -2449,7 +2604,8 @@
     "Bill Fenner",
     "Andrew M. Rudoff"
    ],
-   "card_subtitle": "W. Richard Stevens Bill Fenner Andrew M. Rudoff / 2003 / Addison-Wesley Professional"
+   "card_subtitle": "W. Richard Stevens Bill Fenner Andrew M. Rudoff / 2003 / Addison-Wesley Professional",
+   "intro": "This is THE guide to UNIX network programming APIs. Whether you write Web servers, client/server applications, or any other network software, you need to unders"
   }
  },
  {
@@ -2464,7 +2620,8 @@
    "author": [
     "戚利"
    ],
-   "card_subtitle": "戚利 / 2011 / 机械工业出版社"
+   "card_subtitle": "戚利 / 2011 / 机械工业出版社",
+   "intro": "内容全面，详尽地剖析了Windows PE文件格式的原理及其编程技术，涉及安全领域的各个方面和Windows系统的进程管理和底层机制；实战性强，以案例驱动的方式讲解了Windows PE文件格式在加密与解密、软件汉化、逆向工程、反病毒等安全领域的应用，不仅每个知识点都配有小案例，而且还有多个完整的商业案例。 全书共分为"
   }
  },
  {
@@ -2479,7 +2636,8 @@
    "author": [
     "罗云彬"
    ],
-   "card_subtitle": "罗云彬 / 2006 / 电子工业出版社"
+   "card_subtitle": "罗云彬 / 2006 / 电子工业出版社",
+   "intro": "Windows环境下32位汇编语言是一种全新的编程语言。它使用与C++语言相同的API接口，不仅可以用来开发出大型的软件，而且是了解操作系统运行细节的最佳方式。 本书从编写应用程序的角度，从“Hello World!”这个简单的例子开始到编写多线程、注册表和网络通信等复 杂的程序，通过70多个实例逐步深入Win32汇编"
   }
  },
  {
@@ -2495,7 +2653,8 @@
     "Jeffrey Richter",
     "Christophe Nasarre"
    ],
-   "card_subtitle": "Jeffrey Richter Christophe Nasarre / 2008 / 清华大学出版社"
+   "card_subtitle": "Jeffrey Richter Christophe Nasarre / 2008 / 清华大学出版社",
+   "intro": "这是一本经典的Windows核心编程指南，从第1版到第5版，引领着数十万程序员走入Windows开发阵营，培养了大批精英。. 作为Windows开发人员的必备参考，本书是为打算理解Windows的C和C++程序员精心设计的。第5版全面覆盖Windows XP，Windows Vista和Windows Server 2"
   }
  },
  {
@@ -2511,7 +2670,8 @@
     "Brian W. Kernighan",
     "Rob Pike"
    ],
-   "card_subtitle": "Brian W. Kernighan Rob Pike / 1983 / Prentice-Hall"
+   "card_subtitle": "Brian W. Kernighan Rob Pike / 1983 / Prentice-Hall",
+   "intro": "In their preface, the authors explain, \"This book is meant to help the reader learn how to program in C. It contains tutorial introduction to get new users star"
   }
  },
  {
@@ -2530,7 +2690,8 @@
     "安部東洋",
     "吉田俊輔"
    ],
-   "card_subtitle": "吉岡弘隆 大和一洋 大岩尚宏 安部東洋 吉田俊輔 / 2011 / 电子工业出版社"
+   "card_subtitle": "吉岡弘隆 大和一洋 大岩尚宏 安部東洋 吉田俊輔 / 2011 / 电子工业出版社",
+   "intro": "《Debug Hacks中文版—深入调试的技术和工具》是Miracle Linux的创始人吉冈弘隆和几位工程师们多年从事内核开发的经验积累。从调试器的基本使用方法、汇编的基础知识开始，到内核错误信息捕捉、应用程序调试、内核调试，本书深入浅出地讲解了Linux下应用程序和内核的调试技巧。 虽然本书的出发点是Linux内核"
   }
  },
  {
@@ -2545,7 +2706,8 @@
    "author": [
     "Robert Sedgewick"
    ],
-   "card_subtitle": "Robert Sedgewick / 2004 / 中国电力出版社"
+   "card_subtitle": "Robert Sedgewick / 2004 / 中国电力出版社",
+   "intro": "Robert Sedgewick完全重写了他的著作，对它进行了充分的扩展和更新，涵盖了目前重要的算法和数据结构。Christopher Van Wyk和Sedgewick开发的新实现采用的是C++语言，这种实现不仅能够直接地表达算法，而且给编程者提供了实践的方法，以便在真正的应用中测试这些算法。 新的版本提供了很多新算"
   }
  },
  {
@@ -2560,7 +2722,8 @@
    "author": [
     "Mark Allen Weiss (维斯)"
    ],
-   "card_subtitle": "Mark Allen Weiss (维斯) / 2004 / 机械工业出版社"
+   "card_subtitle": "Mark Allen Weiss (维斯) / 2004 / 机械工业出版社",
+   "intro": "本书是《Data Structures and Algorithm Analysis in C》一书第2版的简体中译本。原书曾被评为20世纪顶尖的30部计算机著作之一，作者Mark Allen Weiss在数据结构和算法分析方面卓有建树，他的数据结构和算法分析的著作尤其畅销，并受到广泛好评．已被世界500余所大学用作教"
   }
  },
  {
@@ -2575,7 +2738,8 @@
    "author": [
     "Jesse Schell"
    ],
-   "card_subtitle": "Jesse Schell / 2008 / CRC Press"
+   "card_subtitle": "Jesse Schell / 2008 / CRC Press",
+   "intro": ""
   }
  },
  {
@@ -2592,7 +2756,8 @@
     "[荷] Joris Dormans",
     "Ernest Adams"
    ],
-   "card_subtitle": "[美] Ernest Adams [荷] Joris Dormans Ernest Adams / 2014 / 人民邮电出版社"
+   "card_subtitle": "[美] Ernest Adams [荷] Joris Dormans Ernest Adams / 2014 / 人民邮电出版社",
+   "intro": "游戏机制是游戏核心部分的规则、流程以及数据。在游戏设计中，游戏机制居于核心地位。它们使游戏世界生动多彩，产生出供玩家解决的种种灵活挑战，并决定着玩家的行动在游戏中产生的效果。游戏设计师的工作，就是打造出能够产生挑战丰富、乐趣十足、平衡良好的可玩性的游戏机制。 《游戏机制——高级游戏设计技术》介绍游戏机制的本质，教授读者"
   }
  },
  {
@@ -2607,7 +2772,8 @@
    "author": [
     "Jesse Schell"
    ],
-   "card_subtitle": "Jesse Schell / 2016 / 电子工业出版社"
+   "card_subtitle": "Jesse Schell / 2016 / 电子工业出版社",
+   "intro": "不需要是技术专家，只要阅读《游戏设计艺术（第2版）》，学习佳作，深刻认识游戏设计的真谛，人人都可以成为成功的游戏设计者！《游戏设计艺术（第2版）》作者Jesse Schell是有二十多年成功经验的游戏设计师，曾任国际游戏开发者协会主席，并在迪士尼在线游戏服务多年，获奖颇多。他以宝贵经验提出一百多套问题集，帮助你从各种角"
   }
  },
  {
@@ -2622,7 +2788,8 @@
    "author": [
     "Ben Simonds"
    ],
-   "card_subtitle": "Ben Simonds / 2014 / 科学出版社"
+   "card_subtitle": "Ben Simonds / 2014 / 科学出版社",
+   "intro": "BenSimonds将自身多年的行业经验，以其精心策划的三个Blender项目案例为纽带，全景式讲解3D建模、雕刻、材质、渲染技术，实战性极强。 《Blender大师建模、雕刻、材质、渲染》言语生动细腻，内容专业权威，更有大量的经验与技巧分享。通过认真学习《Blender大师建模、雕刻、材质、渲染》，即可轻松掌握Ble"
   }
  },
  {
@@ -2637,7 +2804,8 @@
    "author": [
     "Roland Hess"
    ],
-   "card_subtitle": "Roland Hess / 2007 / No Starch Press"
+   "card_subtitle": "Roland Hess / 2007 / No Starch Press",
+   "intro": "Blender is a free and open source 3D creation suite that is a real alternative to commercially available 3D design software. A cross-platform software package w"
   }
  },
  {
@@ -2652,7 +2820,8 @@
    "author": [
     "Roland Hess"
    ],
-   "card_subtitle": "Roland Hess / 2010 / Focal Press"
+   "card_subtitle": "Roland Hess / 2010 / Focal Press",
+   "intro": "Blender Foundations is the definitive resource for getting started with 3D art in Blender, one of the most popular 3D/Animation tools on the market . With the e"
   }
  },
  {
@@ -2667,7 +2836,8 @@
    "author": [
     "Mullen, Tony"
    ],
-   "card_subtitle": "Mullen, Tony / 2012"
+   "card_subtitle": "Mullen, Tony / 2012",
+   "intro": "New edition shows you how to get the very most out of the latest version of Blender Blender, the open-source 3D software, is more popular than ever and continue"
   }
  },
  {
@@ -2682,7 +2852,8 @@
    "author": [
     "Allan Brito"
    ],
-   "card_subtitle": "Allan Brito / 2008 / Packt Publishing"
+   "card_subtitle": "Allan Brito / 2008 / Packt Publishing",
+   "intro": ""
   }
  },
  {
@@ -2697,7 +2868,8 @@
    "author": [
     "罗聪翼"
    ],
-   "card_subtitle": "罗聪翼 / 2011 / 机械工业出版社"
+   "card_subtitle": "罗聪翼 / 2011 / 机械工业出版社",
+   "intro": "Blender是全球首款开源3D制作软件，也是最成功和最受欢迎的3D动画制作软件之一。本书是全球首本中文Blender著作，由国内资深Blender专家、Blender世界杯艺术挑战赛冠军亲自执笔，Blender之父亲自作序推荐，国内权威的Blender中文社区BlenderCN官方推荐教程。 《Blender权威指南"
   }
  },
  {
@@ -2712,7 +2884,8 @@
    "author": [
     "霍格兰德"
    ],
-   "card_subtitle": "霍格兰德 / 2007 / 清华大学出版社"
+   "card_subtitle": "霍格兰德 / 2007 / 清华大学出版社",
+   "intro": "《ROOTKITS-Windows内核的安全防护》是目前第一本关于rootkit的详尽指南，包括rootkit的概念、它们是怎样工作的、如何构建和检测它们。世界顶级软件安全专家、rootkit.com创始人Greg Hoglund和James Butler向大家详细介绍攻击者是如何进入系统并长期驻留而不会被检测到的，以"
   }
  },
  {
@@ -2727,7 +2900,8 @@
    "author": [
     "张帆等"
    ],
-   "card_subtitle": "张帆等 / 2008 / 电子工业出版社"
+   "card_subtitle": "张帆等 / 2008 / 电子工业出版社",
+   "intro": "本书由浅入深、循序渐进地介绍了Windows驱动程序的开发方法与调试技巧。本书共分23章，内容涵盖了Windows操作系统的基本原理、NT驱动程序与WDM驱动程序的构造、驱动程序中的同步异步处理方法、驱动程序中即插即用功能、驱动程序的各种调试技巧等。同时，还针对流行的PCI驱动程序、USB驱动程序、虚拟串口驱动程序、摄"
   }
  },
  {
@@ -2742,7 +2916,8 @@
    "author": [
     "熊力"
    ],
-   "card_subtitle": "熊力 / 2007 / 电子工业出版社"
+   "card_subtitle": "熊力 / 2007 / 电子工业出版社",
+   "intro": "本书是一本介绍Windows系统上的用户态程序排错方法和技巧的书。本书分为4个章节，先介绍最重要的、通用的思考方法，以便制定排错步骤；再介绍对排错有帮助的知识点和工具；并介绍了.NET Framework（CLR）的相关知识和调试技巧；最后一章针对常见的几大类问题进行了总结。 本书案例丰富，对现实中的实际问题进行了研究"
   }
  },
  {
@@ -2758,7 +2933,8 @@
     "Neil Matthew",
     "Richard Stones"
    ],
-   "card_subtitle": "Neil Matthew Richard Stones / 2010 / 人民邮电出版社"
+   "card_subtitle": "Neil Matthew Richard Stones / 2010 / 人民邮电出版社",
+   "intro": "时至今日，Linux系统已经从一个个人作品发展为可以用于各种关键任务的成熟、高效和稳定的操作系统，因为具备跨平台、开源、支持众多应用软件和网络协议等优点，它得到了各大主流软硬件厂商的支持，也成为广大程序设计人员理想的开发平台。 本书是Linux程序设计领域的经典名著，以简单易懂、内容全面和示例丰富而受到广泛好评。中文版"
   }
  },
  {
@@ -2773,7 +2949,8 @@
    "author": [
     "P.J. Plauger"
    ],
-   "card_subtitle": "P.J. Plauger / 1991 / Prentice Hall"
+   "card_subtitle": "P.J. Plauger / 1991 / Prentice Hall",
+   "intro": "Prentice Hall's most important C programming title in years. A companion volume to Kernighan & Ritchie's C PROGRAMMING LANGUAGE. A collection of reusable functi"
   }
  },
  {
@@ -2789,7 +2966,8 @@
     "Richard Blum",
     "RichardBlum"
    ],
-   "card_subtitle": "Richard Blum RichardBlum / 2006 / 机械工业出版社"
+   "card_subtitle": "Richard Blum RichardBlum / 2006 / 机械工业出版社",
+   "intro": "《汇编语言程序设计》讲述每种高级语言程序在连接为可执行程序之前，都必须被编译为汇编语言程序，因此对于高级语言程序设计者来说，了解编译器如何生成汇编语言代码十分有用。"
   }
  },
  {
@@ -2804,7 +2982,8 @@
    "author": [
     "张银奎"
    ],
-   "card_subtitle": "张银奎 / 2013 / 电子工业出版社"
+   "card_subtitle": "张银奎 / 2013 / 电子工业出版社",
+   "intro": "《格蠹汇编——软件调试案例集锦》以案例形式讨论了使用调试技术解决复杂软件问题的工具和方法。全书共36章，分为四篇。前两篇每章讲述一个有代表性的真实案例，包括从堆里抢救丢失的博客，修复因误杀而瘫痪的系统，徒手战木马，拯救“发疯”的windows7，经典阅读器的经典死锁，拯救挂死的powerpoint，转储分析之双误谜团，"
   }
  },
  {
@@ -2819,7 +2998,8 @@
    "author": [
     "杨季文"
    ],
-   "card_subtitle": "杨季文 / 1998 / 清华大学出版社"
+   "card_subtitle": "杨季文 / 1998 / 清华大学出版社",
+   "intro": "内容提要 本书分为三部分。第一部分是基础部分，以8086/8088为背景，以DOS和PC兼容机为软硬件平台， 以MASM和TASM为汇编器，介绍汇编语言的有关概念，讲解汇编语言程序设计技术。第二部分是提 高部分，以80386为背景，以新一代微处理器Pentium为目标，细致和通俗地介绍了保护方式下的有关 概念，系统和详"
   }
  },
  {
@@ -2834,7 +3014,8 @@
    "author": [
     "王爽"
    ],
-   "card_subtitle": "王爽 / 2008 / 清华大学出版社"
+   "card_subtitle": "王爽 / 2008 / 清华大学出版社",
+   "intro": "《汇编语言(第2版)》是各种CPU提供的机器指令的助记符的集合，人们可以用汇编语言直接控制硬件系统进行工作。汇编语言是很多相关课程(如数据结构、操作系统、微机原理等)的重要基础。为了更好地引导、帮助读者学习汇编语言，作者以循序渐进的思想精心创作了《汇编语言(第2版)》。《汇编语言(第2版)》具有如下特点：采用了全新的结"
   }
  },
  {
@@ -2849,7 +3030,8 @@
    "author": [
     "Kip Irvine"
    ],
-   "card_subtitle": "Kip Irvine / 2007 / 电子工业出版社"
+   "card_subtitle": "Kip Irvine / 2007 / 电子工业出版社",
+   "intro": "《国外计算机科学教材系列•Intel汇编语言程序设计(第5版)》全面细致地讲述了汇编语言程序设计的各个方面。从微处理器体系结构、工作机制到指令集；从最基本的编译器链器的使用到高级过程、结构和宏的使用；从用纯汇编编写程序到用C／C++等最新编译器与汇编的混合接口编程；从16位实模式下BIOS、DOS实模式文本及图形程序设"
   }
  },
  {
@@ -2865,7 +3047,8 @@
     "W.Richard Stevens",
     "Stephen A.Rago"
    ],
-   "card_subtitle": "W.Richard Stevens Stephen A.Rago / 2006年 / 人民邮电出版社"
+   "card_subtitle": "W.Richard Stevens Stephen A.Rago / 2006年 / 人民邮电出版社",
+   "intro": "本书是被誉为UNIX编程“圣经”的Advanced Programming in the UNIX Environment一书的更新版。在本书第1版出版后的十几年中，UNIX行业已经有了巨大的变化，特别是影响UNIX编程接口的有关标准变化很大。本书在保持了前一版风格的基础上，根据最新的标准对内容进行了修订和增补，反映了"
   }
  },
  {
@@ -2881,7 +3064,8 @@
     "Peter Prinz",
     "Tony Crawford"
    ],
-   "card_subtitle": "Peter Prinz Tony Crawford / 2007年 / 机械工业出版社"
+   "card_subtitle": "Peter Prinz Tony Crawford / 2007年 / 机械工业出版社",
+   "intro": "C程序员在编写程序时手头一定要有这本书。在这本书中，C 语言专家 Peter Prinz和Tony Crawford为你提供大量的编程参考信息。全书叙述清晰，语句简洁，分析深刻。本书主题包括： C 语言的语法、GNU编译器选项、标准链接库函数、GDB和make、预处理指令、C99特色和扩充。 本书内容丰富，总共包含21"
   }
  },
  {
@@ -2896,7 +3080,8 @@
    "author": [
     "吴翰清"
    ],
-   "card_subtitle": "吴翰清 / 2012 / 电子工业出版社"
+   "card_subtitle": "吴翰清 / 2012 / 电子工业出版社",
+   "intro": "《白帽子讲Web安全》内容简介：在互联网时代，数据安全与个人隐私受到了前所未有的挑战，各种新奇的攻击技术层出不穷。如何才能更好地保护我们的数据？《白帽子讲Web安全》将带你走进Web安全的世界，让你了解Web安全的方方面面。黑客不再变得神秘，攻击技术原来我也可以会，小网站主自己也能找到正确的安全道路。大公司是怎么做安全"
   }
  },
  {
@@ -2911,7 +3096,8 @@
    "author": [
     "陈儒"
    ],
-   "card_subtitle": "陈儒 / 2008 / 电子工业出版社"
+   "card_subtitle": "陈儒 / 2008 / 电子工业出版社",
+   "intro": "作为主流的动态语言，Python不仅简单易学、移植性好，而且拥有强大丰富的库的支持。此外，Python强大的可扩展性，让开发人员既可以非常容易地利用C/C++编写Python的扩展模块，还能将Python嵌入到C/C++程序中，为自己的系统添加动态扩展和动态编程的能力。. 为了更好地利用Python语言，无论是使用Py"
   }
  },
  {
@@ -2926,7 +3112,8 @@
    "author": [
     "[美] Justin Seitz"
    ],
-   "card_subtitle": "[美] Justin Seitz / 2011 / 电子工业出版社"
+   "card_subtitle": "[美] Justin Seitz / 2011 / 电子工业出版社",
+   "intro": "《Python灰帽子》是由知名安全机构Immunity Inc的资深黑帽Justin Seitz主笔撰写的一本关于编程语言Python如何被广泛应用于黑客与逆向工程领域的书籍。老牌黑客，同时也是Immunity Inc的创始人兼首席技术执行官（CTO）Dave Aitel为这本书担任了技术编辑一职。书中绝大部分篇幅着眼"
   }
  },
  {
@@ -2941,7 +3128,8 @@
    "author": [
     "David R. Hanson"
    ],
-   "card_subtitle": "David R. Hanson / 1996 / Addison-Wesley Professional"
+   "card_subtitle": "David R. Hanson / 1996 / Addison-Wesley Professional",
+   "intro": "Every programmer and software project manager must master the art of creating reusable software modules; they are the building blocks of large, reliable applica"
   }
  },
  {
@@ -2956,7 +3144,8 @@
    "author": [
     "[美]Chris Sanders"
    ],
-   "card_subtitle": "[美]Chris Sanders / 2013 / 人民邮电出版社"
+   "card_subtitle": "[美]Chris Sanders / 2013 / 人民邮电出版社",
+   "intro": "《Wireshark数据包分析实战(第2版)》从网络嗅探与数据包分析的基础知识开始，渐进地介绍Wireshark的基本使用方法及其数据包分析功能特性，同时还介绍了针对不同协议层与无线网络的具体实践技术与经验技巧。在此过程中，作者结合一些简单易懂的实际网络案例，图文并茂地演示使用Wireshark进行数据包分析的技术方法"
   }
  },
  {
@@ -2971,7 +3160,8 @@
    "author": [
     "Neveln, Bob"
    ],
-   "card_subtitle": "Neveln, Bob / 2000 / Prentice Hall Ptr"
+   "card_subtitle": "Neveln, Bob / 2000 / Prentice Hall Ptr",
+   "intro": "Master x86 assembly language from a Linux perspective! Essential information for creating Linux device drivers! How Linux works \"under the hood!\""
   }
  },
  {
@@ -2986,7 +3176,8 @@
    "author": [
     "福利"
    ],
-   "card_subtitle": "福利 / 2004年03月 / 机械工业出版社"
+   "card_subtitle": "福利 / 2004年03月 / 机械工业出版社",
+   "intro": "《计算机图形学原理及实践:C语言描述(原书第2版)》：这是计算机图形学领域的一部经典之作，作者Fley、va Dam等是国际图形学界的著名学者、学术带头人，而且《计算机图形学原理及实践:C语言描述(原书第2版)》英文版自出版以来，一直是各国大学计算机图形学课程的主要教科书。来自清华大学、北京大学、中国科学院计算技术研究"
   }
  },
  {
@@ -3002,7 +3193,8 @@
     "W. Richard Stevens",
     "Stephen A. Rago"
    ],
-   "card_subtitle": "W. Richard Stevens Stephen A. Rago / 2005 / Addison-Wesley Professional"
+   "card_subtitle": "W. Richard Stevens Stephen A. Rago / 2005 / Addison-Wesley Professional",
+   "intro": "\"Stephen Rago's update is a long overdue benefit to the community of professionals using the versatile family of UNIX and UNIX-like operating environments. It r"
   }
  },
  {
@@ -3019,7 +3211,8 @@
     "Bill Fenner",
     "Andrew M. Rudoff"
    ],
-   "card_subtitle": "W.Richard Stevens Bill Fenner Andrew M. Rudoff / 2010 / 人民邮电出版社"
+   "card_subtitle": "W.Richard Stevens Bill Fenner Andrew M. Rudoff / 2010 / 人民邮电出版社",
+   "intro": "这是一部传世之作！顶级网络编程专家Bill Fenner和Andrew M. Rudoff应邀执笔，对W. Richard Stevens的经典作品进行修订。书中吸纳了近几年网络技术的发展，增添了IPv6、SCTP协议和密钥管理套接字等内容，深入讨论了最新的关键标准、实现和技术。 书中的所有示例都是在UNIX系统上测试"
   }
  },
  {
@@ -3034,7 +3227,8 @@
    "author": [
     "W.Richard Stevens"
    ],
-   "card_subtitle": "W.Richard Stevens / 2009 / 人民邮电出版社"
+   "card_subtitle": "W.Richard Stevens / 2009 / 人民邮电出版社",
+   "intro": "《UNIX网络编程 卷2:进程间通信(英文版·第2版)》是一部UNIX网络编程的经典之作。进程间通信(IPC)几乎是所有Unix程序性能的关键，理解IPC也是理解如何开发不同主机间网络应用程序的必要条件。《UNIX网络编程 卷2:进程间通信(英文版·第2版)》从对Posix IPC和System V IPC的内部结构开"
   }
  },
  {
@@ -3049,7 +3243,8 @@
    "author": [
     "W.Richard Stevens"
    ],
-   "card_subtitle": "W.Richard Stevens / 2010 / 人民邮电出版社"
+   "card_subtitle": "W.Richard Stevens / 2010 / 人民邮电出版社",
+   "intro": "《TCP/IP详解.卷1:协议(英文版)》是TCP/IP领域的经典之作！书中主要讲述TCP/IP协议，不仅仅讲述RFC的标准协议，而且结合大量实例讲述了TCP/IP协议族的定义原因，以及在各种不同的操作系统中的应用及工作方式，使读者可以轻松掌握TCP/IP的知识。《TCP/IP详解.卷1:协议(英文版)》内容详尽且具权"
   }
  },
  {
@@ -3065,7 +3260,8 @@
     "Gary R.Wright,",
     "W.Richard Stevens"
    ],
-   "card_subtitle": "Gary R.Wright, W.Richard Stevens / 2010 / 人民邮电出版社"
+   "card_subtitle": "Gary R.Wright, W.Richard Stevens / 2010 / 人民邮电出版社",
+   "intro": "《TCP/IP 详解·卷2:实现(英文版)》是已故网络专家、著名技术作W.RichardStevens的传世之作，内容详尽且具权威性，被誉为TCP/IP领域的不朽名著。《TCP/IP 详解 卷2：实现(英文版)》是《TCP/IP详解》三卷本的第2卷，重点关注TCP/IP协议的实现问题。书中介绍了一个实际的TCP/IP实"
   }
  },
  {
@@ -3080,7 +3276,8 @@
    "author": [
     "W.Richard Stevens"
    ],
-   "card_subtitle": "W.Richard Stevens / 2010 / 人民邮电出版社"
+   "card_subtitle": "W.Richard Stevens / 2010 / 人民邮电出版社",
+   "intro": "《TCP/IP 详解 卷3:T/TCP、HTTP、NNTP和UNIX域协议(英文版)》是TCP/IP领域的经典之作！书中重点讲述高级协议，覆盖了当今TCP/IP编程人员和网络管理员必须熟练掌握的T/TCP（TCP事务协议）、HTTP（超文本传送协议）、NNTP（网络新闻传送协议）和Unix域协议。与前面两卷一样，《TC"
   }
  },
  {
@@ -3095,7 +3292,8 @@
    "author": [
     "张银奎"
    ],
-   "card_subtitle": "张银奎 / 2008 / 电子工业出版社"
+   "card_subtitle": "张银奎 / 2008 / 电子工业出版社",
+   "intro": "围绕如何实现高效调试这一主题，本书深入系统地介绍了以调试器为核心的各种软件调试技术。本书共30章，分为6篇。第1篇介绍了软件调试的概况和简要历史。第2篇以英特尔架构（IA）的CPU为例，介绍了计算机系统的硬件核心所提供的调试支持，包括异常、断点指令、单步执行标志、分支监视、JTAG和MCE等。第3篇以Windows操作"
   }
  },
  {
@@ -3110,7 +3308,8 @@
    "author": [
     "（美）David R.Hanson"
    ],
-   "card_subtitle": "（美）David R.Hanson / 2004 / 机械工业出版社"
+   "card_subtitle": "（美）David R.Hanson / 2004 / 机械工业出版社",
+   "intro": "本书概念清晰、内容新颖、实例详尽，是一本有关设计、实现和有效使用C语言库函数，掌握创建可重用C语言软件模块技术的参考指南。本书倡导基于接口的C语言设计理念及其实现技术，深入详细地描述了24个C语言接口及其实现。 本书通过叙述如何用一种与语言无关的方法将接口的设计与实现独立开来，从而形成一种基于接口的设计途径来创建可重用"
   }
  },
  {
@@ -3125,7 +3324,8 @@
    "author": [
     "[美] Steve A. Maguire"
    ],
-   "card_subtitle": "[美] Steve A. Maguire / 2009 / 人民邮电出版社"
+   "card_subtitle": "[美] Steve A. Maguire / 2009 / 人民邮电出版社",
+   "intro": "编写高质量的、没有bug的程序，是每位程序员所追求的目标。但随着软件规模越来越大，功能日趋复杂，这一目标变得越来越困难。 本书揭示了微软公司应对质量挑战、开发出世界级代码的技术内幕，作者在自己不断探索、实践和思考的基础上，系统总结了多年来指导微软各团队的经验，将其凝聚为许多切实可行的编程实践指导，可谓字字珠玑。正因如此"
   }
  },
  {
@@ -3140,7 +3340,8 @@
    "author": [
     "（美）马其尼克"
    ],
-   "card_subtitle": "（美）马其尼克 / 2005 / 机械工业出版社"
+   "card_subtitle": "（美）马其尼克 / 2005 / 机械工业出版社",
+   "intro": "本书涵盖了现代微处理器编译器的设计和实现方面的所有高级主题。 本书首先介绍编译器的结构、符号表管理、中间代码结构、运行时支持等问题，探讨过程内的控制流分析、数据流分析、依赖关系分析和别名分析的各种方法，并介绍一系列的全局优化。接下来，讲述过程间的控制流分析、数据流分析和别名分析，以及程间优化和如何应用过程间信息来改善全"
   }
  },
  {
@@ -3157,7 +3358,8 @@
     "[美] Gerald Jay Sussman",
     "[美] Julie Sussman"
    ],
-   "card_subtitle": "[美] Harold Abelson [美] Gerald Jay Sussman [美] Julie Sussman / 2004 / 机械工业出版社"
+   "card_subtitle": "[美] Harold Abelson [美] Gerald Jay Sussman [美] Julie Sussman / 2004 / 机械工业出版社",
+   "intro": "《计算机程序的构造和解释》成型于美国麻省理工学院（MIT）多年使用的一本教材，1984年出版，1996年修订为第二版。在过去的二十多年里，该书对于计算机科学的教育计划产生了深刻的影响。 在第二版中，大部分重要程序设计系统都重新修改并做过测试，包括各种解释器和编译器。作者根据其后十余年的教学实践，还对其他许多细节做了相应"
   }
  },
  {
@@ -3172,7 +3374,8 @@
    "author": [
     "Terence Parr"
    ],
-   "card_subtitle": "Terence Parr / 2010 / Pragmatic Bookshelf"
+   "card_subtitle": "Terence Parr / 2010 / Pragmatic Bookshelf",
+   "intro": "Knowing how to create domain-specific languages (DSLs) can give you a huge productivity boost. Instead of writing code in a general-purpose programming language"
   }
  },
  {
@@ -3187,7 +3390,8 @@
    "author": [
     "Debasish Ghosh"
    ],
-   "card_subtitle": "Debasish Ghosh / 2010 / Manning Publications"
+   "card_subtitle": "Debasish Ghosh / 2010 / Manning Publications",
+   "intro": "DSLs in Action introduces the concepts and definitions a developer needs to build high-quality domain specific languages. It provides a solid foundation to the "
   }
  },
  {
@@ -3204,7 +3408,8 @@
     "Stanley Selkow",
     "Gary Pollice"
    ],
-   "card_subtitle": "George T. Heineman Stanley Selkow Gary Pollice / 2008 / O'Reilly"
+   "card_subtitle": "George T. Heineman Stanley Selkow Gary Pollice / 2008 / O'Reilly",
+   "intro": "Creating robust software requires the use of efficient algorithms. Algorithms in a Nutshell describes a large number of existing algorithms for solving a variet"
   }
  },
  {
@@ -3220,7 +3425,8 @@
     "Peter Prinz",
     "Tony Crawford"
    ],
-   "card_subtitle": "Peter Prinz Tony Crawford / 2005 / O'Reilly Media"
+   "card_subtitle": "Peter Prinz Tony Crawford / 2005 / O'Reilly Media",
+   "intro": "Learning a language - any language - involves a process wherein you learn to rely less and less on instruction and more increasingly on the aspects of the langu"
   }
  },
  {
@@ -3235,7 +3441,8 @@
    "author": [
     "(美)David Kennedy Jim O'Gorman Devon Kearns Mati Aharoni"
    ],
-   "card_subtitle": "(美)David Kennedy Jim O'Gorman Devon Kearns Mati Aharoni / 2012 / 电子工业出版社"
+   "card_subtitle": "(美)David Kennedy Jim O'Gorman Devon Kearns Mati Aharoni / 2012 / 电子工业出版社",
+   "intro": "《metasploit渗透测试指南》介绍metasploit——近年来最强大、最流行和最有发展前途的开源渗透测试平台软件，以及基于metasploit进行网络渗透测试与安全漏洞研究分析的技术、流程和方法。 《metasploit渗透测试指南》共有17章，覆盖了渗透测试的情报搜集、威胁建模、漏洞分析、渗透攻击和后渗透攻击"
   }
  },
  {
@@ -3250,7 +3457,8 @@
    "author": [
     "[美] Jonathan Bartlett"
    ],
-   "card_subtitle": "[美] Jonathan Bartlett / 2014 / 人民邮电出版社"
+   "card_subtitle": "[美] Jonathan Bartlett / 2014 / 人民邮电出版社",
+   "intro": "是否真正理解汇编语言，常常是普通程序员和优秀程序员的分水岭。《深入理解程序设计：使用Linux汇编语言》介绍了Linux平台下的汇编语言编程，教你从计算机的角度看问题，从而了解汇编语言及计算机的工作方式，为成就自己的优秀程序员之梦夯实基础。 很多人都认为汇编语言晦涩难懂，但New Medio技术总监Jonathan B"
   }
  },
  {
@@ -3265,7 +3473,8 @@
    "author": [
     "[日] 结城浩"
    ],
-   "card_subtitle": "[日] 结城浩 / 2014 / 人民邮电出版社"
+   "card_subtitle": "[日] 结城浩 / 2014 / 人民邮电出版社",
+   "intro": "本书以图配文的形式，详细讲解了6种最重要的密码技术：对称密码、公钥密码、单向散列函数、消息认证码、数字签名和伪随机数生成器。 第一部分讲述了密码技术的历史沿革、对称密码、分组密码模式（包括ECB、CBC、CFB、OFB、CTR）、公钥、混合密码系统。第二部分重点介绍了认证方面的内容，涉及单向散列函数、消息认证码、数字签"
   }
  },
  {
@@ -3280,7 +3489,8 @@
    "author": [
     "希梅尔"
    ],
-   "card_subtitle": "希梅尔 / 2003 / 人民邮电出版社"
+   "card_subtitle": "希梅尔 / 2003 / 人民邮电出版社",
+   "intro": "本书首先回顾了与全书其他内容切实相关的UNIX系统内幕。回顾的目的是增进读者对UNIX操作系统概念的了解，并且定义随后使用的术语。本书接下来的内容分为3个部分。第一部分“高速缓存存储系统”介绍了高速缓存体系结构、术语和概念，详细考察了4种常见的高速缓存实现——3种虚拟高速缓存的变体和物理高速缓存。第二部分“多处理机系统"
   }
  },
  {
@@ -3295,7 +3505,8 @@
    "author": [
     "Christian Benvenuti"
    ],
-   "card_subtitle": "Christian Benvenuti / 2006 / 东南大学出版社"
+   "card_subtitle": "Christian Benvenuti / 2006 / 东南大学出版社",
+   "intro": "本书系统地阐述了网络的基本概念，并指导你如何用C语言实现。同时描述了Linux网络的全貌，解释了Linux代码是如何工作的，主要网络特性的目的，网络通信的主要问题，以及在不同解决方案间是如何抉择的。同时，本书还包含了大量的流程图和其他图表以帮助读者理解。"
   }
  },
  {
@@ -3313,7 +3524,8 @@
     "Matthew Flatt",
     "Shriram Krishnamurthi"
    ],
-   "card_subtitle": "Matthias Felleisen Robert Bruce Findler Matthew Flatt Shriram Krishnamurthi / 2001 / The MIT Press"
+   "card_subtitle": "Matthias Felleisen Robert Bruce Findler Matthew Flatt Shriram Krishnamurthi / 2001 / The MIT Press",
+   "intro": "This introduction to programming places computer science in the core of a liberal arts education. Unlike other introductory books, it focuses on the program des"
   }
  },
  {
@@ -3330,7 +3542,8 @@
     "[加] Micheline Kamber",
     "[加] Jian Pei"
    ],
-   "card_subtitle": "[美] Jiawei Han [加] Micheline Kamber [加] Jian Pei / 2012 / 机械工业出版社"
+   "card_subtitle": "[美] Jiawei Han [加] Micheline Kamber [加] Jian Pei / 2012 / 机械工业出版社",
+   "intro": "数据挖掘领域最具里程碑意义的经典著作 完整全面阐述该领域的重要知识和技术创新 这是一本数据挖掘和知识发现的优秀教材，结构合理、条理清晰。本书既保留了相当篇幅讲述数据挖掘的基本概念和方法，又增加了若干章节介绍数据挖掘领域最新的技术和发展，因此既适合初学者学习又适合专业人员和实践者参考。本书视角广阔、资料翔实、内容全面，能"
   }
  },
  {
@@ -3347,7 +3560,8 @@
     "Michael Steinbach",
     "Vipin Kumar"
    ],
-   "card_subtitle": "Pang-Ning Tan Michael Steinbach Vipin Kumar / 2010 / 人民邮电出版社"
+   "card_subtitle": "Pang-Ning Tan Michael Steinbach Vipin Kumar / 2010 / 人民邮电出版社",
+   "intro": "本书全面介绍了数据挖掘，涵盖了五个主题：数据、分类、关联分析、聚类和异常检测。除异常检测外，每个主题都有两章。前一章涵盖基本概念、代表性算法和评估技术，而后一章讨论高级概念和算法。这样读者在透彻地理解数据挖掘的基础的同时，还能够了解更多重要的高级主题。 本书是明尼苏达大学和密歇根州立大学数据挖掘课程的教材，由于独具特色"
   }
  },
  {
@@ -3363,7 +3577,8 @@
     "[美] Thomas M. Cover",
     "[美] Joy A. Thomas"
    ],
-   "card_subtitle": "[美] Thomas M. Cover [美] Joy A. Thomas / 2008 / 机械工业出版社"
+   "card_subtitle": "[美] Thomas M. Cover [美] Joy A. Thomas / 2008 / 机械工业出版社",
+   "intro": "《信息论基础》(原书第2版)是信息论领域中一本简明易懂的教材。主要内容包括：熵、信源、信道容量、率失真、数据压缩与编码理论和复杂度理论等方面的介绍。《信息论基础》(原书第2版)还对网络信息论和假设检验等进行了介绍，并且以赛马模型为出发点，将对证券市场的研究纳入了信息论的框架，从新的视角给投资组合的研究带来了全新的投资理"
   }
  },
  {
@@ -3378,7 +3593,8 @@
    "author": [
     "拉芙"
    ],
-   "card_subtitle": "拉芙 / 2006 / 机械工业出版社"
+   "card_subtitle": "拉芙 / 2006 / 机械工业出版社",
+   "intro": "《Linux内核设计与实现》基于Linux2.6内核系列详细介绍Linux内核系统，覆盖了从核心内核系统的应用到内核设计与实现等各方面的内容。主要内容包括：进程管理、系统调用、中断和中断处理程序、内核同步、时间管理、内存管理、地址空间、调试技术等。本书理论联系实践，既介绍理论也讨论具体应用，能够带领读者快速走进Linu"
   }
  },
  {
@@ -3393,7 +3609,8 @@
    "author": [
     "（美）博韦，西斯特"
    ],
-   "card_subtitle": "（美）博韦，西斯特 / 2007 / 中国电力出版社"
+   "card_subtitle": "（美）博韦，西斯特 / 2007 / 中国电力出版社",
+   "intro": "为了彻底理解是什么使得Linux能正常运行以及其为何能在各种不同的系统中运行良好，你需要深入研究内核最本质的部分。内核处理CPU与外界间的所有交互，并且决定哪些程序将以什么顺序共享处理器时间。它如此有效地管理有限的内存，以至成百上千的进程能高效地共享系统。它熟练地统筹数据传输，这样CPU 不用为等待速度相对较慢的硬盘而"
   }
  },
  {
@@ -3410,7 +3627,8 @@
     "Gerald Jay Sussman",
     "Julie Sussman"
    ],
-   "card_subtitle": "Harold Abelson Gerald Jay Sussman Julie Sussman / 1996 / The MIT Press"
+   "card_subtitle": "Harold Abelson Gerald Jay Sussman Julie Sussman / 1996 / The MIT Press",
+   "intro": "Structure and Interpretation of Computer Programs has had a dramatic impact on computer science curricula over the past decade. This long-awaited revision conta"
   }
  },
  {
@@ -3429,7 +3647,8 @@
     "孙松柏",
     "等"
    ],
-   "card_subtitle": "诸葛建伟 陈力波 田繁 孙松柏 等 / 2013 / 机械工业出版社"
+   "card_subtitle": "诸葛建伟 陈力波 田繁 孙松柏 等 / 2013 / 机械工业出版社",
+   "intro": "首本中文原创Metasploit渗透测试著作，国内信息安全领域布道者和资深Metasploit渗透测试专家领衔撰写，极具权威性。以实践为导向，既详细讲解了Metasploit渗透测试的技术、流程、方法和技巧，又深刻阐释了渗透测试平台背后蕴含的思想。 本书是Metasploit渗透测试领域难得的经典佳作，由国内信息安全领"
   }
  },
  {
@@ -3444,7 +3663,8 @@
    "author": [
     "Sivarama P. Dandamudi"
    ],
-   "card_subtitle": "Sivarama P. Dandamudi / 2005 / Springer"
+   "card_subtitle": "Sivarama P. Dandamudi / 2005 / Springer",
+   "intro": "Introduces Linux concepts to programmers who are familiar with other operating systems such as Windows XP Provides comprehensive coverage of the Pentium assembl"
   }
  },
  {
@@ -3459,7 +3679,8 @@
    "author": [
     "WarrenW.Gay译者：詹俊鹄/国别："
    ],
-   "card_subtitle": "WarrenW.Gay译者：詹俊鹄/国别： / 2002 / 西安电子科技大学出版社"
+   "card_subtitle": "WarrenW.Gay译者：詹俊鹄/国别： / 2002 / 西安电子科技大学出版社",
+   "intro": "目前已经有很多介绍计算机网络的书籍，但是它们之中的大多数似乎更适合于高级编程者，而对于众多只想了解使用方法的初学者而言，就显得太深奥了。 读者通过学习本书，可以掌握有关套接口编程的知识。同时，本书使用一种称为“by example”的方法来提高读者的学习效率。书中每一章的内容都是建立在前一章的基础之上的。第一部分“基本"
   }
  },
  {
@@ -3474,7 +3695,8 @@
    "author": [
     "Axel-Tobias Schreiner"
    ],
-   "card_subtitle": "Axel-Tobias Schreiner / 1994 / Hanser Fachbuch"
+   "card_subtitle": "Axel-Tobias Schreiner / 1994 / Hanser Fachbuch",
+   "intro": "Object-oriented programming is the current cure-all — although it has been around for much more then ten years. At the core, there is little more to it then fin"
   }
  },
  {
@@ -3490,7 +3712,8 @@
     "[美] Randal E. Bryant",
     "[美] David R. O'Hallaron"
    ],
-   "card_subtitle": "[美] Randal E. Bryant [美] David R. O'Hallaron / 2017 / 机械工业出版社"
+   "card_subtitle": "[美] Randal E. Bryant [美] David R. O'Hallaron / 2017 / 机械工业出版社",
+   "intro": "本书是一本将计算机软件和硬件理论结合讲述的经典教材，内容涵盖计算机导论、体系结构和处理器设计等多门课程。本书*大的特点是为程序员描述计算机系统的实现细节，通过描述程序是如何映射到系统上，以及程序是如何执行的，使读者更好地理解程序的行为，找到程序效率低下的原因。 和第二版相比，本版内容上最大的变化是，从以IA32和x86"
   }
  },
  {
@@ -3508,7 +3731,8 @@
     "Ravi Sethi",
     "Jeffrey D. Ullman"
    ],
-   "card_subtitle": "Alfred V. Aho Monica S. Lam Ravi Sethi Jeffrey D. Ullman / 2011 / 机械工业出版社"
+   "card_subtitle": "Alfred V. Aho Monica S. Lam Ravi Sethi Jeffrey D. Ullman / 2011 / 机械工业出版社",
+   "intro": "本书是编译领域无可替代的经典著作，被广大计算机专业人士誉为“龙书”。本书上一版自1986年出版以来，被世界各地的著名高等院校和研究机构（包括美国哥伦比亚大学、斯坦福大学、哈佛大学、普林斯顿大学、贝尔实验室）作为本科生和研究生的编译原理课程的教材。该书对我国高等计算机教育领域也产生了重大影响。 第2版对每一章都进行了全面"
   }
  },
  {
@@ -3524,7 +3748,8 @@
     "Michael Kerrisk",
     "孙剑"
    ],
-   "card_subtitle": "Michael Kerrisk 孙剑 / 2014 / 人民邮电出版社"
+   "card_subtitle": "Michael Kerrisk 孙剑 / 2014 / 人民邮电出版社",
+   "intro": "《linux/unix系统编程手册(上、下册)》是介绍linux与unix编程接口的权威著作。linux编程资深专家michael kerrisk在书中详细描述了linux/unix系统编程所涉及的系统调用和库函数，并辅之以全面而清晰的代码示例。《linux/unix系统编程手册(上、下册)》涵盖了逾500个系统调用及"
   }
  },
  {
@@ -3539,7 +3764,8 @@
    "author": [
     "Dennis Yurichev（丹尼斯）"
    ],
-   "card_subtitle": "Dennis Yurichev（丹尼斯） / 2017 / 人民邮电出版社"
+   "card_subtitle": "Dennis Yurichev（丹尼斯） / 2017 / 人民邮电出版社",
+   "intro": "逆向工程是一种分析目标系统的过程，旨在于识别系统的各组件以及组件间关系，以便于通过其它形式、或在较高的抽象层次上，重建系统的表征。 本书专注于软件的逆向工程，是写给初学者的一本经典指南。全书共分为12个部分，共102章，涉及X86/X64、ARM/ARM-64、MIPS、Java/JVM等重要话题，详细解析了Oracl"
   }
  },
  {
@@ -3555,7 +3781,8 @@
     "David A. Patterson",
     "John L. Hennessy"
    ],
-   "card_subtitle": "David A. Patterson John L. Hennessy / 2017 / Morgan Kaufmann"
+   "card_subtitle": "David A. Patterson John L. Hennessy / 2017 / Morgan Kaufmann",
+   "intro": "The new RISC-V Edition of Computer Organization and Design features the RISC-V open source instruction set architecture, the first open source architecture desi"
   }
  },
  {
@@ -3570,7 +3797,8 @@
    "author": [
     "(日) Hisa Ando"
    ],
-   "card_subtitle": "(日) Hisa Ando / 2012 / 电子工业出版社"
+   "card_subtitle": "(日) Hisa Ando / 2012 / 电子工业出版社",
+   "intro": "《支撑处理器的技术:永无止境地追求速度的世界》用通俗易懂的语言和大量的插图，介绍了处理器的历史、基本结构、实现原理等，还对时下流行的虚拟化技术、多任务、多核心、GPGPU等进行了全面的讲解，并介绍了有效利用处理器的各种功能来提高应用程序性能的方法。《支撑处理器的技术:永无止境地追求速度的世界》最后还介绍了处理器在移动设"
   }
  },
  {
@@ -3585,7 +3813,8 @@
    "author": [
     "雷思磊"
    ],
-   "card_subtitle": "雷思磊 / 2014 / 电子工业出版社"
+   "card_subtitle": "雷思磊 / 2014 / 电子工业出版社",
+   "intro": "《自己动手写CPU(含CD光盘1张)》使用Verilog HDL 设计实现了一款兼容MIPS32指令集架构的处理器——OpenMIPS。OpenMIPS 处理器具有两个版本，分别是教学版和实践版。教学版的主要设计思想是尽量简单，处理器的运行情况比较理想化，与教科书相似，便于使用其进行教学、学术研究和讨论，也有助于学生理"
   }
  },
  {
@@ -3600,7 +3829,8 @@
    "author": [
     "[美]瑞安 奥尼尔"
    ],
-   "card_subtitle": "[美]瑞安 奥尼尔 / 2017 / 人民邮电出版社"
+   "card_subtitle": "[美]瑞安 奥尼尔 / 2017 / 人民邮电出版社",
+   "intro": "二进制分析属于信息安全业界逆向工程中的一种技术，通过利用可执行的机器代码（二进制）来分析应用程序的控制结构和运行方式，有助于信息安全从业人员更好地分析各种漏洞、病毒以及恶意软件，从而找到相应的解决方案。 本书是一本剖析Linux ELF工作机制的图书，共分为9章，其内容涵盖了Linux环境和相关工具、ELF二进制格式、"
   }
  },
  {
@@ -3615,7 +3845,8 @@
    "author": [
     "Frank Kane"
    ],
-   "card_subtitle": "Frank Kane / 2018 / Independently published"
+   "card_subtitle": "Frank Kane / 2018 / Independently published",
+   "intro": "Learn how to build recommender systems from one of Amazon's pioneers in the field. Frank Kane spent over nine years at Amazon, where he managed and led the deve"
   }
  },
  {
@@ -3630,7 +3861,8 @@
    "author": [
     "Rounak Banik"
    ],
-   "card_subtitle": "Rounak Banik / 2019 / Packt Publishing"
+   "card_subtitle": "Rounak Banik / 2019 / Packt Publishing",
+   "intro": "With Hands-On Recommendation Systems with Python, learn the tools and techniques required in building various kinds of powerful recommendation systems (collabor"
   }
  },
  {
@@ -3646,7 +3878,8 @@
     "Deepak K. Agarwal",
     "Bee-Chung Chen"
    ],
-   "card_subtitle": "Deepak K. Agarwal Bee-Chung Chen / 2016 / Cambridge University Press"
+   "card_subtitle": "Deepak K. Agarwal Bee-Chung Chen / 2016 / Cambridge University Press",
+   "intro": ""
   }
  },
  {
@@ -3661,7 +3894,8 @@
    "author": [
     "Charu C. Aggarwal"
    ],
-   "card_subtitle": "Charu C. Aggarwal / 2016 / Springer"
+   "card_subtitle": "Charu C. Aggarwal / 2016 / Springer",
+   "intro": "This book comprehensively covers the topic of recommender systems, which provide personalized recommendations of products or services to users based on their pr"
   }
  },
  {
@@ -3677,7 +3911,8 @@
     "Jakub Langr",
     "Vladimir Bok"
    ],
-   "card_subtitle": "Jakub Langr Vladimir Bok / 2019 / Manning Publications"
+   "card_subtitle": "Jakub Langr Vladimir Bok / 2019 / Manning Publications",
+   "intro": "Summary GANs in Action teaches you how to build and train your own Generative Adversarial Networks, one of the most important innovations in deep learning. In t"
   }
  },
  {
@@ -3692,7 +3927,8 @@
    "author": [
     "Aurelien Geron"
    ],
-   "card_subtitle": "Aurelien Geron / 2019 / O′Reilly"
+   "card_subtitle": "Aurelien Geron / 2019 / O′Reilly",
+   "intro": "2 edition"
   }
  },
  {
@@ -3707,7 +3943,8 @@
    "author": [
     "FlappyPig战队"
    ],
-   "card_subtitle": "FlappyPig战队 / 2020 / 机械工业出版社"
+   "card_subtitle": "FlappyPig战队 / 2020 / 机械工业出版社",
+   "intro": "本书由国内老牌CTF战队FlappyPig撰写，战队成员曾多次荣获XCTF国际联赛冠军、TCTF/0CTF冠军、WCTF世界黑客大师挑战赛季军，多次入围Defcon全球总决赛，具有丰富的实战经验。 本书围绕CTF竞赛需要的安全技术、解题方法和竞赛技巧3个维度展开，旨在通过作者扎实的技术功底和丰富的竞赛经验，引领对CTF"
   }
  },
  {
@@ -3722,7 +3959,8 @@
    "author": [
     "杨超"
    ],
-   "card_subtitle": "杨超 / 2020 / 电子工业出版社"
+   "card_subtitle": "杨超 / 2020 / 电子工业出版社",
+   "intro": "本书专注于Linux二进制安全。全书包含12章， 从二进制底层开始， 结合源码详细分析了常见的二进制安全漏洞、 缓解机制以及漏洞利用方法， 并辅以分析工具和环境搭建的讲解． 本书在素材的选择上较为连续、 完整， 每个知识点均配以经典例题， 并花费了太量篇幅深入讲解，以最大程度地还原分析思路和解题过程． 读者完全可以依据"
   }
  },
  {
@@ -3737,7 +3975,8 @@
    "author": [
     "Patrick Engebretson"
    ],
-   "card_subtitle": "Patrick Engebretson / 2014 / 机械工业出版社"
+   "card_subtitle": "Patrick Engebretson / 2014 / 机械工业出版社",
+   "intro": "美国国家安全局主管Keith B.Alexander将军鼎力推荐；以独特性的ZEH方法，结合前沿、实用的开源工具，采用科学、有序的方法，高级渗透测试专家为你呈现渗透测试和黑客活动的领域全景。"
   }
  },
  {
@@ -3752,7 +3991,8 @@
    "author": [
     "Miguel Morales"
    ],
-   "card_subtitle": "Miguel Morales / 2019 / Manning Publications"
+   "card_subtitle": "Miguel Morales / 2019 / Manning Publications",
+   "intro": "We all learn through trial and error. We avoid the things that cause us to experience pain and failure. We embrace and build on the things that give us reward a"
   }
  },
  {
@@ -3768,7 +4008,8 @@
     "Richard S. Sutton",
     "Andrew G. Barto"
    ],
-   "card_subtitle": "Richard S. Sutton Andrew G. Barto / 2018 / A Bradford Book"
+   "card_subtitle": "Richard S. Sutton Andrew G. Barto / 2018 / A Bradford Book",
+   "intro": "The significantly expanded and updated new edition of a widely used text on reinforcement learning, one of the most active research areas in artificial intellig"
   }
  },
  {
@@ -3783,7 +4024,8 @@
    "author": [
     "[美]马修·斯卡皮诺（Matthew Scarpino） 著"
    ],
-   "card_subtitle": "[美]马修·斯卡皮诺（Matthew Scarpino） 著 / 2015 / 机械工业出版社"
+   "card_subtitle": "[美]马修·斯卡皮诺（Matthew Scarpino） 著 / 2015 / 机械工业出版社",
+   "intro": "?了解单层板、双层板和多层板。 ?使用原理图编辑器设计实用电路。 ?将电路原理图转换为印刷电路板布线图。 ?将版图设计转换为制版所需的Gerber输出文件。 ?应用新的元件库和组件扩展EAGLE的功能。 ?使用LTspice仿真已设计电路输入后的响应。 ?使用编辑器命令自动处理重复操作。 ?运用用户语言程序精简电路设计"
   }
  },
  {
@@ -3798,7 +4040,8 @@
    "author": [
     "[美] Anany Levitin"
    ],
-   "card_subtitle": "[美] Anany Levitin / 2015 / 清华大学出版社"
+   "card_subtitle": "[美] Anany Levitin / 2015 / 清华大学出版社",
+   "intro": "作者基于丰富的教学经验，开发了一套全新的算法分类方法。该分类法站在通用问题求解策略的高度，对现有大多数算法准确分类，从而引领读者沿着一条清晰、一致、连贯的思路来探索算法设计与分析这一迷人领域。 本书作为第3版，相对前版调整了多个章节的内容和顺序，同时增加了一些算法，并扩展了算法的应用，使得具体算法和通用算法设计技术的对"
   }
  },
  {
@@ -3813,7 +4056,8 @@
    "author": [
     "[加] Robert Laganière"
    ],
-   "card_subtitle": "[加] Robert Laganière / 2018 / 人民邮电出版社"
+   "card_subtitle": "[加] Robert Laganière / 2018 / 人民邮电出版社",
+   "intro": "本书结合C++和OpenCV全面讲解计算机视觉编程，不仅涵盖计算机视觉和图像处理的基础知识，而且通过完整示例讲解OpenCV的重要类和函数。主要内容包括OpenCV库的安装和部署、图像增强、像素操作、图形分析等各种技术，并且详细介绍了如何处理来自文件或摄像机的视频，以及如何检测和跟踪移动对象。 第3版针对OpenCV最"
   }
  },
  {
@@ -3828,7 +4072,8 @@
    "author": [
     "Brett Slatkin"
    ],
-   "card_subtitle": "Brett Slatkin / 2019 / Addison-Wesley Professional"
+   "card_subtitle": "Brett Slatkin / 2019 / Addison-Wesley Professional",
+   "intro": "Updated and Expanded for Python 3 It’s easy to start developing programs with Python, which is why the language is so popular. However, Python’s unique strength"
   }
  },
  {
@@ -3844,7 +4089,8 @@
     "Radovan Bast",
     "Roberto Di Remigio"
    ],
-   "card_subtitle": "Radovan Bast Roberto Di Remigio / 2018 / Packt Publishing"
+   "card_subtitle": "Radovan Bast Roberto Di Remigio / 2018 / Packt Publishing",
+   "intro": ""
   }
  },
  {
@@ -3857,7 +4103,8 @@
    "title": "GNU Octave by Example",
    "url": "https://book.douban.com/subject/35230302/",
    "author": [],
-   "card_subtitle": "Apress"
+   "card_subtitle": "Apress",
+   "intro": "Get a quick start to learn, understand, and apply GNU Octave using a math- and programming-friendly approach. This book focuses on an end-to-end track to teach "
   }
  },
  {
@@ -3872,7 +4119,8 @@
    "author": [
     "Jesper Schmidt Hansen"
    ],
-   "card_subtitle": "Jesper Schmidt Hansen / 2011 / Packt Publishing"
+   "card_subtitle": "Jesper Schmidt Hansen / 2011 / Packt Publishing",
+   "intro": ""
   }
  },
  {
@@ -3890,7 +4138,8 @@
     "高小明",
     "杨瑜"
    ],
-   "card_subtitle": "冯雷 姚延栋 高小明 杨瑜 / 2019 / 机械工业出版社"
+   "card_subtitle": "冯雷 姚延栋 高小明 杨瑜 / 2019 / 机械工业出版社",
+   "intro": "数字原生 2010年11月，在Greenplum创始人的支持下，我们在北京建立了Greenplum中国研发体系。2013年4月，随着Pivotal公司的建立，我们在Greenplum中国研发的基础上合并了部分VMWare中国研发集团的P层云资产，建立了Pivotal中国办公室。截至本书完稿的时候，我们的中国核心研发团队"
   }
  },
  {
@@ -3903,7 +4152,8 @@
    "title": "Kaldi 语音识别实战",
    "url": "https://book.douban.com/subject/35020471/",
    "author": [],
-   "card_subtitle": "2020 / 电子工业出版社"
+   "card_subtitle": "2020 / 电子工业出版社",
+   "intro": "刚刚过去的十年是语音技术发展的黄金十年。2010 年前后，从谷歌公司发布第一个语音搜索应用、苹果公司发布第一个语音助手 Siri 开始，语音技术的发展转瞬进入了快车道。 语音技术的基础算法不断推陈出新，语音任务 Benchmark 持续被刷新；语音产品的应用也从一开始很小众的语音输入，逐渐渗透到人们生活的方方面面。 语"
   }
  },
  {
@@ -3920,7 +4170,8 @@
     "Lior Rokach",
     "Bracha Shapira"
    ],
-   "card_subtitle": "Francesco Ricci Lior Rokach Bracha Shapira / 2015 / Springer"
+   "card_subtitle": "Francesco Ricci Lior Rokach Bracha Shapira / 2015 / Springer",
+   "intro": "This second edition of a well-received text, with 20 new chapters, presents a coherent and unified repository of recommender systems’ major concepts, theories, "
   }
  },
  {
@@ -3938,7 +4189,8 @@
     "Alexander Felfernig",
     "Gerhard Friedrich"
    ],
-   "card_subtitle": "Dietmar Jannach Markus Zanker Alexander Felfernig Gerhard Friedrich / 2010 / Cambridge University Press"
+   "card_subtitle": "Dietmar Jannach Markus Zanker Alexander Felfernig Gerhard Friedrich / 2010 / Cambridge University Press",
+   "intro": "Review 'Behind the modest title of 'An Introduction' lies the type of work the field needs to consolidate its learning and move forward to address new challenge"
   }
  },
  {
@@ -3953,7 +4205,8 @@
    "author": [
     "John Russell"
    ],
-   "card_subtitle": "John Russell / 2014 / O'Reilly Media"
+   "card_subtitle": "John Russell / 2014 / O'Reilly Media",
+   "intro": ""
   }
  },
  {
@@ -3968,7 +4221,8 @@
    "author": [
     "Apache Kylin核心团队 著"
    ],
-   "card_subtitle": "Apache Kylin核心团队 著 / 2017 / 机械工业出版社"
+   "card_subtitle": "Apache Kylin核心团队 著 / 2017 / 机械工业出版社",
+   "intro": "Apache Kylin是Hadoop大数据平台上的一个开源OLAP引擎，将大数据的查询速度和并发性能提升至原来的百倍以上，为超大规模数据集上的交互式大数据分析打开了大门。本书由Apache Kylin核心开发团队编写，系统地介绍了Apache Kylin安装、入门、可视化、模型调优、运维、二次开发等各个方面，是关于A"
   }
  },
  {
@@ -3984,7 +4238,8 @@
     "[美]Michael Nash（迈克尔·纳什）",
     "[加]Wade Waldron（韦德·沃尔德龙）"
    ],
-   "card_subtitle": "[美]Michael Nash（迈克尔·纳什） [加]Wade Waldron（韦德·沃尔德龙） / 2017 / 电子工业出版社"
+   "card_subtitle": "[美]Michael Nash（迈克尔·纳什） [加]Wade Waldron（韦德·沃尔德龙） / 2017 / 电子工业出版社",
+   "intro": "对于想要学习Akka的Java 和 Scala 开发者们，有很多技术资源可供参考，但是如要想知道如何去应用这些技术就需要不同的思维方式了。为了帮助你正确地使用Akka，《Akka应用模式：分布式应用程序设计实践指南》这本实用的实践指南提供了若干高级的设计模式，还包括了如何以及何时应用那些模式去解决在大型分布式系统中遇到"
   }
  },
  {
@@ -4002,7 +4257,8 @@
     "Daniel Jurafsky",
     "James H. Martin"
    ],
-   "card_subtitle": "Daniel Jurafsky James H. Martin / 2008 / Prentice Hall"
+   "card_subtitle": "Daniel Jurafsky James H. Martin / 2008 / Prentice Hall",
+   "intro": "This is the 2nd edition of \"Speech and Language Processing, 2000\" (http://www.douban.com/subject/1810715/). An explosion of Web-based language techniques, mergi"
   }
  },
  {
@@ -4018,7 +4274,8 @@
     "Daniel Jurafsky",
     "James H. Martin"
    ],
-   "card_subtitle": "Daniel Jurafsky James H. Martin / 2010 / 人民邮电出版社"
+   "card_subtitle": "Daniel Jurafsky James H. Martin / 2010 / 人民邮电出版社",
+   "intro": "本书是第一本从各个层面全面介绍语言技术的书，自第1版出版以来，一直好评如潮，被国外许多著名大学选为自然语言处理和计算语言学课程的主要教材。本书将深入的语言分析与健壮的统计方法结合起来，新版更是涉及了大量的现代技术，将自然语言处理、计算语言学以及语音识别等内容融合在一本书中，把各种技术相互联系起来，让读者了解怎样才能最佳"
   }
  },
  {
@@ -4033,7 +4290,8 @@
    "author": [
     "冯志伟"
    ],
-   "card_subtitle": "冯志伟 / 2012 / 上海外语教育出版社"
+   "card_subtitle": "冯志伟 / 2012 / 上海外语教育出版社",
+   "intro": "《自然语言处理简明教程》，本书系统地阐述了自然语言处理的基本方法，描述了每一种方法的技术原理及操作过程。本书可供计算机科学工作者、人工智能领域工作者、语言学及应用语言学师生阅读与参考。"
   }
  },
  {
@@ -4048,7 +4306,8 @@
    "author": [
     "冯志伟"
    ],
-   "card_subtitle": "冯志伟 / 2010 / 中国科学技术大学出版社"
+   "card_subtitle": "冯志伟 / 2010 / 中国科学技术大学出版社",
+   "intro": "本书对自然语言处理中的各种形式模型进行了系统的梳理，分别讨论了基于短语结构语法的形式模型、基于合一运算的形式模型、基于依存和配价的形式模型、基于格语法的形式模型、基于词汇主义的形式模型、语义自动处理的形式模型、语用自动处理的形式模型、隐马尔可夫模型、统计机器翻译的形式模型。 本书说理透彻、语言流畅、实例丰富、深入浅出，"
   }
  },
  {
@@ -4063,7 +4322,8 @@
    "author": [
     "宗成庆"
    ],
-   "card_subtitle": "宗成庆 / 2013 / 清华大学出版社"
+   "card_subtitle": "宗成庆 / 2013 / 清华大学出版社",
+   "intro": "《中文信息处理丛书：统计自然语言处理（第2版）》全面介绍了统计自然语言处理的基本概念、理论方法和最新研究进展，内容包括形式语言与自动机及其在自然语言处理中的应用、语言模型、隐马尔可夫模型、语料库技术、汉语自动分词与词性标注、句法分析、词义消歧、篇章分析、统计机器翻译、语音翻译、文本分类、信息检索与问答系统、自动文摘和信"
   }
  },
  {
@@ -4078,7 +4338,8 @@
    "author": [
     "Yoav Goldberg"
    ],
-   "card_subtitle": "Yoav Goldberg / 2017 / Morgan & Claypool Publishers"
+   "card_subtitle": "Yoav Goldberg / 2017 / Morgan & Claypool Publishers",
+   "intro": ""
   }
  },
  {
@@ -4093,7 +4354,8 @@
    "author": [
     "Yoav Goldberg"
    ],
-   "card_subtitle": "Yoav Goldberg / 2018 / 机械工业出版社"
+   "card_subtitle": "Yoav Goldberg / 2018 / 机械工业出版社",
+   "intro": "本书重点介绍了神经网络模型在自然语言处理中的应用。首先介绍有监督的机器学习和前馈神经网络的基本知识，如何将机器学习方法应用在自然语言处理中，以及词向量表示（而不是符号表示）的应用。然后介绍更多专门的神经网络结构，包括一维卷积神经网络、循环神经网络、条件生成模型和基于注意力的模型。后，讨论树形网络、结构化预测以及多任务学"
   }
  },
  {
@@ -4109,7 +4371,8 @@
     "Christopher D. Manning",
     "Hinrich Schütze"
    ],
-   "card_subtitle": "Christopher D. Manning Hinrich Schütze / 1999 / The MIT Press"
+   "card_subtitle": "Christopher D. Manning Hinrich Schütze / 1999 / The MIT Press",
+   "intro": "Statistical approaches to processing natural language text have become dominant in recent years. This foundational text is the first comprehensive introduction "
   }
  },
  {
@@ -4125,7 +4388,8 @@
     "Delip Rao",
     "Goku Mohandas"
    ],
-   "card_subtitle": "Delip Rao Goku Mohandas / 2019 / O'Reilly Media, Inc."
+   "card_subtitle": "Delip Rao Goku Mohandas / 2019 / O'Reilly Media, Inc.",
+   "intro": "Natural Language Processing (NLP) provides boundless opportunities for solving problems in artificial intelligence, making products such as Amazon Alexa and Goo"
   }
  },
  {
@@ -4140,7 +4404,8 @@
    "author": [
     "尤静波"
    ],
-   "card_subtitle": "尤静波 / 2015 / 上海音乐出版社"
+   "card_subtitle": "尤静波 / 2015 / 上海音乐出版社",
+   "intro": ""
   }
  },
  {
@@ -4156,7 +4421,8 @@
     "彭智勇",
     "彭煜玮"
    ],
-   "card_subtitle": "彭智勇 彭煜玮 / 2012 / 机械工业出版社"
+   "card_subtitle": "彭智勇 彭煜玮 / 2012 / 机械工业出版社",
+   "intro": "PostgreSQL是目前广泛应用的开源数据库管理系统。本书从PostgreSQL数据库的源代码入手，深入分析了该数据库管理系统的底层实现细节，揭示了数据库运行的基本原理。本书的主要内容包括：PostgreSQL数据库的体系结构、 存储管理、索引机制、查询编译、查询执行、并发控制机制以及安全等。每个主题都引用了大量的数"
   }
  },
  {
@@ -4171,7 +4437,8 @@
    "author": [
     "[美] William J. Cook"
    ],
-   "card_subtitle": "[美] William J. Cook / 2013 / 人民邮电出版社"
+   "card_subtitle": "[美] William J. Cook / 2013 / 人民邮电出版社",
+   "intro": "假设一名旅行商打算拜访一张城市列表中的所有城市，每座城市只去一次，最后回到出发地。要怎么走才能让路线最短呢？这就是旅行商问题，乍一听很简单，在应用数学界却是一道研究极其热烈的难题，时至今日仍无人能解。本书中，William J. Cook将带领读者踏上一场数学之旅，跟随旅行商的脚步，从19世纪初爱尔兰数学家W. R. "
   }
  },
  {
@@ -4186,7 +4453,8 @@
    "author": [
     "[美]Justin Seitz"
    ],
-   "card_subtitle": "[美]Justin Seitz / 2015 / 电子工业出版社"
+   "card_subtitle": "[美]Justin Seitz / 2015 / 电子工业出版社",
+   "intro": "本书是畅销书《Python 灰帽子—黑客与逆向工程师的 Python 编程之道》的姊妹篇，那本书一面市便占据计算机安全类书籍的头把交椅。本书由 Immunity 公司的高级安全研究员 Justin Seitz 精心撰写。作者根据自己在安全界，特别是渗透测试领域的几十年经验，向读者介绍了 Python 如何被用在黑客和渗"
   }
  },
  {
@@ -4201,7 +4469,8 @@
    "author": [
     "Toby Segaran"
    ],
-   "card_subtitle": "Toby Segaran / 2007 / O'Reilly Media"
+   "card_subtitle": "Toby Segaran / 2007 / O'Reilly Media",
+   "intro": "Want to tap the power behind search rankings, product recommendations, social bookmarking, and online matchmaking? This fascinating book demonstrates how you ca"
   }
  },
  {
@@ -4216,7 +4485,8 @@
    "author": [
     "[美] Toby Segaran"
    ],
-   "card_subtitle": "[美] Toby Segaran / 2015 / 电子工业出版社"
+   "card_subtitle": "[美] Toby Segaran / 2015 / 电子工业出版社",
+   "intro": "本书以机器学习与计算统计为主题背景，专门讲述如何挖掘和分析 Web 上的数据和资源，如何分析用户体验、市场营销、个人品味等诸多信息，并得出有用的结论，通过复杂的算法来从 Web 网站获取、收集并分析用户的数据和反馈信息，以便创造新的用户价值和商业价值。 全书内容翔实，包括协作过滤技术（实现关联产品推荐功能）、集群数据分"
   }
  },
  {
@@ -4231,7 +4501,8 @@
    "author": [
     "[日] 堀之内克彦"
    ],
-   "card_subtitle": "[日] 堀之内克彦 / 2017 / 北京联合出版公司"
+   "card_subtitle": "[日] 堀之内克彦 / 2017 / 北京联合出版公司",
+   "intro": "零基础管理者的角色转变圣经 做主管，只有自己努力是不够的！ ................... ※编辑推荐※ ★创新时代，小团队已经成为必然趋势 阿里巴巴力促组织变得更小更灵活，亚马逊创始人贝佐斯也首创两个披萨原则：“如果两个披萨都喂不饱一支团队，那就说明这个团队过于庞大了。” ★日本企业改革、人事咨询专家20年咨"
   }
  },
  {
@@ -4246,7 +4517,8 @@
    "author": [
     "张若愚"
    ],
-   "card_subtitle": "张若愚 / 2016 / 清华大学出版社"
+   "card_subtitle": "张若愚 / 2016 / 清华大学出版社",
+   "intro": "本书介绍如何用 Python 开发科学计算的应用程序，除了介绍数值计算之外，还着重介绍了如何制作交互式二维、三维图像，如何设计精巧的程序界面，如何与 C 语言编写的高速计算程序结合，如何编写声音、图像处理算法等内容。本书采用 IPython notebook 编写，所有的程序均能在本书提供的运行环境中正常运行，书中所印"
   }
  },
  {
@@ -4261,7 +4533,8 @@
    "author": [
     "Jake VanderPlas"
    ],
-   "card_subtitle": "Jake VanderPlas / 2016 / O'Reilly Media"
+   "card_subtitle": "Jake VanderPlas / 2016 / O'Reilly Media",
+   "intro": "For many researchers, Python is a first-class tool mainly because of its libraries for storing, manipulating, and gaining insight from data. Several resources e"
   }
  },
  {
@@ -4277,7 +4550,8 @@
     "Fabian Hueske",
     "Vasiliki Kalavri"
    ],
-   "card_subtitle": "Fabian Hueske Vasiliki Kalavri / 2018 / O'Reilly Media"
+   "card_subtitle": "Fabian Hueske Vasiliki Kalavri / 2018 / O'Reilly Media",
+   "intro": "Get started with Apache Flink, the open source framework that enables you to process streaming data—such as user interactions, sensor data, and machine logs—as "
   }
  },
  {
@@ -4292,7 +4566,8 @@
    "author": [
     "John Ousterhout"
    ],
-   "card_subtitle": "John Ousterhout / 2018 / Yaknyam Press"
+   "card_subtitle": "John Ousterhout / 2018 / Yaknyam Press",
+   "intro": "This book addresses the topic of software design: how to decompose complex software systems into modules (such as classes and methods) that can be implemented r"
   }
  },
  {
@@ -4307,7 +4582,8 @@
    "author": [
     "[美] 麦凯恩（McCain，R.A"
    ],
-   "card_subtitle": "[美] 麦凯恩（McCain，R.A / 2006 / 机械工业出版社"
+   "card_subtitle": "[美] 麦凯恩（McCain，R.A / 2006 / 机械工业出版社",
+   "intro": "博弈论（新），ISBN：9787111186441，作者：（美）麦凯恩（McCain R.A.） 著；原毅军；等 译；原毅军译"
   }
  },
  {
@@ -4322,7 +4598,8 @@
    "author": [
     "艾伦"
    ],
-   "card_subtitle": "艾伦 / 2004 / 清华大学出版社"
+   "card_subtitle": "艾伦 / 2004 / 清华大学出版社",
+   "intro": ""
   }
  },
  {
@@ -4337,7 +4614,8 @@
    "author": [
     "（美）Bruce Schneier"
    ],
-   "card_subtitle": "（美）Bruce Schneier / 2014 / 机械工业出版社"
+   "card_subtitle": "（美）Bruce Schneier / 2014 / 机械工业出版社",
+   "intro": "......我所读过的关于密码学最好的书......该书是美国国家安全局最不愿意见到出版的书...... —— 《Wired》 ......不朽的......令人着迷的......计算机程序员必读的密码学上决定性的著作...... —— 《Dr.Dobb's Journal》 ......该领域勿庸置疑的一本权威之作。"
   }
  },
  {
@@ -4353,7 +4631,8 @@
     "司守奎",
     "孙玺菁"
    ],
-   "card_subtitle": "司守奎 孙玺菁 / 2011 / 国防工业出版社"
+   "card_subtitle": "司守奎 孙玺菁 / 2011 / 国防工业出版社",
+   "intro": "《数学建模算法与应用》主要内容简介：作者司守奎、孙玺菁根据多年数学建模竞赛辅导工作的经验编写《数学建模算法与应用》，涵盖了很多同类型书籍较少涉及的新算法和热点技术，主要内容包括时间序列、支持向量机、偏最小二乘面归分析、现代优化算法、数字图像处理、综合评价与决策方法、预测方法以及数学建模经典算法等内容。《数学建模算法与应"
   }
  },
  {
@@ -4368,7 +4647,8 @@
    "author": [
     "Jiawei Han"
    ],
-   "card_subtitle": "Jiawei Han / 2006 / 机械工业出版社"
+   "card_subtitle": "Jiawei Han / 2006 / 机械工业出版社",
+   "intro": "●全面实用地论述了从实际业务数据中抽取出的读者需要知道的概念和技术。 ●更新并结合了来自读者的反馈、数据挖掘领域的技术变化以及统计和机器学习方面的更多资料。 ●包含了许多算法和实现示例，全部以易于理解的伪代码编写，适用子实际的大规模数据挖掘项目。"
   }
  },
  {
@@ -4386,7 +4666,8 @@
     "Peter J. Weinberger",
     "柯必德"
    ],
-   "card_subtitle": "Alfred V. Aho Brian W. Kernighan Peter J. Weinberger 柯必德 / 1988 / Pearson"
+   "card_subtitle": "Alfred V. Aho Brian W. Kernighan Peter J. Weinberger 柯必德 / 1988 / Pearson",
+   "intro": "Originally developed by Alfred Aho, Brian Kernighan, and Peter Weinberger in 1977, AWK is a pattern-matching language for writing short programs to perform comm"
   }
  },
  {
@@ -4401,7 +4682,8 @@
    "author": [
     "Zed A. Shaw"
    ],
-   "card_subtitle": "Zed A. Shaw / 2015 / Addison-Wesley Professional"
+   "card_subtitle": "Zed A. Shaw / 2015 / Addison-Wesley Professional",
+   "intro": "Need to learn C? Now you can! Forget old-fashioned C programming books that assume you're a computer hardware expert and teach frustrating, old-fashioned coding"
   }
  },
  {
@@ -4416,7 +4698,8 @@
    "author": [
     "[美] Cristina Videira Lopes"
    ],
-   "card_subtitle": "[美] Cristina Videira Lopes / 2017 / 人民邮电出版社"
+   "card_subtitle": "[美] Cristina Videira Lopes / 2017 / 人民邮电出版社",
+   "intro": "本书对一个常见的编程问题定义了不同的约束，分别使用33种方法实现了同一个词频统计任务，从而形成了风格迥异的编程风格。作者以惯用的计算机语言与简单的任务为画笔，描绘了一次生动难忘的编程之旅，帮助读者加深了对语言的理解，也提供了崭新的编程思路。"
   }
  },
  {
@@ -4431,7 +4714,8 @@
    "author": [
     "百里燊"
    ],
-   "card_subtitle": "百里燊 / 2018 / 电子工业出版社"
+   "card_subtitle": "百里燊 / 2018 / 电子工业出版社",
+   "intro": "etcd是一个可靠的分布式KV存储产品，由CoreOS公司开发，其底层使用Raft算法保证一致性，主要用于共享配置和服务发现。 《etcd技术内幕》主要从源码角度深入剖析etcd，首先介绍etcd的背景知识，如何搭建源码环境及相关的命令。接着从基本的Raft协议开始介绍，帮助读者了解Raft协议的背景、如何处理各种异常"
   }
  },
  {
@@ -4446,7 +4730,8 @@
    "author": [
     "【瑞士】Roger Wattenhofer（罗格.瓦唐霍费尔）"
    ],
-   "card_subtitle": "【瑞士】Roger Wattenhofer（罗格.瓦唐霍费尔） / 2017 / 电子工业出版社"
+   "card_subtitle": "【瑞士】Roger Wattenhofer（罗格.瓦唐霍费尔） / 2017 / 电子工业出版社",
+   "intro": "《区块链核心算法解析》介绍了构建容错的分布式系统所需的基础技术，以及一系列允许容错的协议和算法，并且讨论一些实现了这些技术的实际系统。 《区块链核心算法解析》中的主要概念将独立成章。每一章都以一个小故事开始，从而引出该章节的内容。算法、协议和定义都将以形式化的方式描述，以便于读者理解如何实现。部分结论会在定理中予以证明"
   }
  },
  {
@@ -4461,7 +4746,8 @@
    "author": [
     "崔庆才"
    ],
-   "card_subtitle": "崔庆才 / 2018 / 人民邮电出版社"
+   "card_subtitle": "崔庆才 / 2018 / 人民邮电出版社",
+   "intro": "本书介绍了如何利用Python 3开发网络爬虫，书中首先介绍了环境配置和基础知识，然后讨论了urllib、requests、正则表达式、Beautiful Soup、XPath、pyquery、数据存储、Ajax数据爬取等内容，接着通过多个案例介绍了不同场景下如何实现数据爬取，后介绍了pyspider框架、Scrapy"
   }
  },
  {
@@ -4478,7 +4764,8 @@
    "author": [
     "史奈德"
    ],
-   "card_subtitle": "史奈德 / 2005 / 电子工业出版社"
+   "card_subtitle": "史奈德 / 2005 / 电子工业出版社",
+   "intro": ""
   }
  },
  {
@@ -4496,7 +4783,8 @@
     "李导炅",
     "郑智训"
    ],
-   "card_subtitle": "赵涏元 崔祐硕 李导炅 郑智训 / 2017 / 人民邮电出版社"
+   "card_subtitle": "赵涏元 崔祐硕 李导炅 郑智训 / 2017 / 人民邮电出版社",
+   "intro": "介绍众多Python开源工具使用方法，立足入侵事故一线应对业务需求。 涵盖大量静态/动态分析示例，轻松掌握并快速应用。 以内存分析为代表讲解分析技巧，实现各领域实操。"
   }
  },
  {
@@ -4511,7 +4799,8 @@
    "author": [
     "冶文彪"
    ],
-   "card_subtitle": "冶文彪 / 2017 / 北京联合出版公司"
+   "card_subtitle": "冶文彪 / 2017 / 北京联合出版公司",
+   "intro": "全图824位人物，每个人都有名有姓，佯装、埋伏在舟船车轿、酒肆楼阁中。看似太平盛世，其实杀机四伏。翻开本书，在小贩的叫卖声中，金、辽、西夏、高丽等国的间谍、刺客已经潜伏入画，824个人物逐一复活，只待客船穿过虹桥，就一起拉开北宋帝国覆灭的序幕。 《清明上河图》描绘人物824位，牲畜60多匹，木船20多只……5米多长的画"
   }
  },
  {
@@ -4526,7 +4815,8 @@
    "author": [
     "[澳]布拉德·沃克"
    ],
-   "card_subtitle": "[澳]布拉德·沃克 / 2015 / 北京联合出版公司"
+   "card_subtitle": "[澳]布拉德·沃克 / 2015 / 北京联合出版公司",
+   "intro": "你的私人拉筋保健指南 第一本拉筋与肌肉解剖学相结合的专业图解书 【编辑推荐】 本书是第一本拉筋与肌肉解剖学相结合的专业图解书，以基础解剖学及人体生理学为基础，教你合理运动目标肌群，科学延展腰背肌肉，全效松筋活络！本书全彩四色印刷，内含135幅超精美人体解剖手绘图，每组动作都有清楚的姿势图解和运动技巧，简单实用，是您日常"
   }
  },
  {
@@ -4541,7 +4831,8 @@
    "author": [
     "(唐)王冰 注"
    ],
-   "card_subtitle": "(唐)王冰 注 / 2003 / 中医古籍出版社"
+   "card_subtitle": "(唐)王冰 注 / 2003 / 中医古籍出版社",
+   "intro": "《黄帝内经》是我国现存医书中最早的典籍之一，成书于战国至秦汉时期，是我国劳动人民长期与疾病做斗争的经验总结。它的问世，开创了中医学独特的理论体系，标志着祖国医学由单纯积累经验的阶段发展到了系统的理论总结阶段。"
   }
  },
  {
@@ -4557,7 +4848,8 @@
     "W. Richard Stevens",
     "Stephen A. Rago"
    ],
-   "card_subtitle": "W. Richard Stevens Stephen A. Rago / 2005 / Addison-Wesley Professional"
+   "card_subtitle": "W. Richard Stevens Stephen A. Rago / 2005 / Addison-Wesley Professional",
+   "intro": "\"Stephen Rago's update is a long overdue benefit to the community of professionals using the versatile family of UNIX and UNIX-like operating environments. It r"
   }
  },
  {
@@ -4572,7 +4864,8 @@
    "author": [
     "Michael Kerrisk"
    ],
-   "card_subtitle": "Michael Kerrisk / 2010 / No Starch Press"
+   "card_subtitle": "Michael Kerrisk / 2010 / No Starch Press",
+   "intro": "The Linux Programming Interface describes the Linux API (application programming interface)-the system calls, library functions, and other low-level interfaces "
   }
  },
  {
@@ -4589,7 +4882,8 @@
    "author": [
     "Mark M. Meerschaert"
    ],
-   "card_subtitle": "Mark M. Meerschaert / 2005 / 机械工业出版社"
+   "card_subtitle": "Mark M. Meerschaert / 2005 / 机械工业出版社",
+   "intro": "《数学建模方法与分析》(原书第2版)提出了一种通用的数学建模方法（即“五步方法”），帮助读者迅速掌握数学建模的真谛。作者以引人入胜的方式描述了数学模型的3个主要领域：最优化、动态系统和随机过程。《数学建模方法与分析》(原书第2版)以实用的方法解决各式各样的现实问题，包括空间飞船的对接、传染病的增长率和野生生物的管理等。"
   }
  },
  {
@@ -4604,7 +4898,8 @@
    "author": [
     "[美] Frank R.Giordano,Maurice D.Weir,William P.Fox"
    ],
-   "card_subtitle": "[美] Frank R.Giordano,Maurice D.Weir,William P.Fox / 2004 / 机械工业出版社"
+   "card_subtitle": "[美] Frank R.Giordano,Maurice D.Weir,William P.Fox / 2004 / 机械工业出版社",
+   "intro": "数学建模是用数学方法解决各种实际问题的桥梁。本书分离散建模（第1～9章）和连续建模（第10～13章）两部分介绍了整个建模过程的原理，通过本书的学习，学生将**会在创造性模型和经验模型的构建、模型分析以及模型研究方面进行实践，增强解决问题的能力。 ·论证了离散动力系统，离散优化等技术对现代应用数学的发展的促进作用。 ·在"
   }
  },
  {
@@ -4619,7 +4914,8 @@
    "author": [
     "朱·弗登博格(Drew Fudenberg)"
    ],
-   "card_subtitle": "朱·弗登博格(Drew Fudenberg) / 2010 / 中国人民大学出版社"
+   "card_subtitle": "朱·弗登博格(Drew Fudenberg) / 2010 / 中国人民大学出版社",
+   "intro": "《博弈论》是博弈领域的两位领军人物的集大成之作，囊括了迄今为止除演化博弈之外的所有博弈论的理论和方法、代表了博弈论发展的最高水平。它不仅涵盖了博弈论的方方面面。而且几乎对每一个论题都给出了严密的数学推导和证明。《博弈论》具有以下几个特点：第一，覆盖面广，几乎涵盖了博弈论的各个领域。第二，有丰富的实例、精心构思的习题以及"
   }
  },
  {
@@ -4634,7 +4930,8 @@
    "author": [
     "Vaughn Vernon"
    ],
-   "card_subtitle": "Vaughn Vernon / 2013 / Addison-Wesley Professional"
+   "card_subtitle": "Vaughn Vernon / 2013 / Addison-Wesley Professional",
+   "intro": "\"For software developers of all experience levels looking to improve their results, and design and implement domain-driven enterprise applications consistently "
   }
  },
  {
@@ -4649,7 +4946,8 @@
    "author": [
     "Vaughn Vernon"
    ],
-   "card_subtitle": "Vaughn Vernon / 2014 / 电子工业出版社"
+   "card_subtitle": "Vaughn Vernon / 2014 / 电子工业出版社",
+   "intro": "领域驱动设计（DDD）是教我们如何做好软件的，同时也是教我们如何更好地使用面向对象技术的。它为我们提供了设计软件的全新视角，同时也给开发者留下了一大难题：如何将领域驱动设计付诸实践？Vaughn Vernon 的这本《实现领域驱动设计》为我们给出了全面的解答。 《实现领域驱动设计》分别从战略和战术层面详尽地讨论了如何实"
   }
  },
  {
@@ -4664,7 +4962,8 @@
    "author": [
     "Charles Petzold"
    ],
-   "card_subtitle": "Charles Petzold / 2000 / 机械工业出版社"
+   "card_subtitle": "Charles Petzold / 2000 / 机械工业出版社",
+   "intro": "渴望交流是大多数人的天性。在本书中，“编码”通常指一种在人和机器之间进行信息转换的系统。换句话说、编码即是交流。有时我们将编码看得很神秘，其实大多数编码并非都是这样。大多数的编码都需要被很好地理解，因为它们是人类交流的基础。――《编码的奥秘》 手电筒、英国人入侵、黑色的 猫和跷跷板与计算机有什么必然联系？本书向我们展示"
   }
  },
  {
@@ -4681,7 +4980,8 @@
     "Donald E. Knuth",
     "Oren Patashnik"
    ],
-   "card_subtitle": "[美] Ronald L. Graham Donald E. Knuth Oren Patashnik / 2002 / 机械工业出版社"
+   "card_subtitle": "[美] Ronald L. Graham Donald E. Knuth Oren Patashnik / 2002 / 机械工业出版社",
+   "intro": "This book introduces the mathematics that supports advanced computer Programming and the analysis of algorithms. The primary aim of its well-known authors is to"
   }
  },
  {
@@ -4696,7 +4996,8 @@
    "author": [
     "[美] Charles Petzold"
    ],
-   "card_subtitle": "[美] Charles Petzold / 2010 / 电子工业出版社"
+   "card_subtitle": "[美] Charles Petzold / 2010 / 电子工业出版社",
+   "intro": "本书讲述的是计算机工作原理。作者用丰富的想象和清晰的笔墨将看似繁杂的理论阐述得通俗易懂，你丝毫不会感到枯燥和生硬。更重要的是，你会因此而获得对计算机工作原理较深刻的理解。这种理解不是抽象层面上的，而是具有一定深度的。"
   }
  },
  {
@@ -4711,7 +5012,8 @@
    "author": [
     "Donald E. Knuth"
    ],
-   "card_subtitle": "Donald E. Knuth / 1998 / Addison-Wesley Professional"
+   "card_subtitle": "Donald E. Knuth / 1998 / Addison-Wesley Professional",
+   "intro": "This multivolume work is widely recognized as the definitive description of classical computer science. The first three volumes have for decades been an invalua"
   }
  },
  {
@@ -4727,7 +5029,8 @@
     "Keith Cooper",
     "Linda Torczon"
    ],
-   "card_subtitle": "Keith Cooper Linda Torczon / 2011 / Morgan Kaufmann"
+   "card_subtitle": "Keith Cooper Linda Torczon / 2011 / Morgan Kaufmann",
+   "intro": "This entirely revised second edition of Engineering a Compiler is full of technical updates and new material covering the latest developments in compiler techno"
   }
  },
  {
@@ -4744,7 +5047,8 @@
     "Antony Hosking",
     "Eliot Moss"
    ],
-   "card_subtitle": "Richard Jones Antony Hosking Eliot Moss / 2011 / Chapman and Hall/CRC"
+   "card_subtitle": "Richard Jones Antony Hosking Eliot Moss / 2011 / Chapman and Hall/CRC",
+   "intro": "Published in 1996, Richard Jones's Garbage Collection was a milestone in the area of automatic memory management. The field has grown considerably since then, s"
   }
  },
  {
@@ -4759,7 +5063,8 @@
    "author": [
     "[美] 莉尔·朗兹"
    ],
-   "card_subtitle": "[美] 莉尔·朗兹 / 2016 / 上海社会科学院出版社"
+   "card_subtitle": "[美] 莉尔·朗兹 / 2016 / 上海社会科学院出版社",
+   "intro": "本书是美国著名人际沟通专家莉尔·朗兹久负盛名的畅销作品之一。在本书中，朗兹女士将自己在人际交往领域数十年的研究成果与实践经验化为了一个个生动有趣的案例：“如何与陌生人建立友谊”、“如何长久赢得对方的好感”、“如何让自动回复的邮件更有人情味”、“如何结束通话能让对方更高兴”、“如何在旅行时维持亲密友谊”、“如何提升与爱人"
   }
  },
  {
@@ -4774,7 +5079,8 @@
    "author": [
     "Chris Eagle"
    ],
-   "card_subtitle": "Chris Eagle / 2012 / 人民邮电出版社"
+   "card_subtitle": "Chris Eagle / 2012 / 人民邮电出版社",
+   "intro": "《IDA Pro权威指南(第2版)》共分为六部分，首先介绍了反汇编与逆向工程的基本信息和IDAPro的背景知识，接着讨论了IDAPro的基本用法和高级用法，然后讲解了其高扩展性及其在安全领域的实际应用，最后介绍了IDA的内置调试器（包括Bochs调试器），一方面让用户对IDAPro有全面深入的了解，另一方面让读者掌握I"
   }
  },
  {
@@ -4789,7 +5095,8 @@
    "author": [
     "Terence Parr"
    ],
-   "card_subtitle": "Terence Parr / 2007 / Pragmatic Bookshelf"
+   "card_subtitle": "Terence Parr / 2007 / Pragmatic Bookshelf",
+   "intro": "ANTLR v3 is the most powerful, easy-to-use parser generator built to date, and represents the culmination of more than 15 years of research by Terence Parr. Thi"
   }
  },
  {
@@ -4804,7 +5111,8 @@
    "author": [
     "Terence Parr"
    ],
-   "card_subtitle": "Terence Parr / 2013 / Pragmatic Bookshelf"
+   "card_subtitle": "Terence Parr / 2013 / Pragmatic Bookshelf",
+   "intro": "Programmers run into parsing problems all the time. Whether it's a data format like JSON, a network protocol like SMTP, a server configuration file for Apache, "
   }
  },
  {
@@ -4819,7 +5127,8 @@
    "author": [
     "[英]马特·里德利（Matt Ridley）"
    ],
-   "card_subtitle": "[英]马特·里德利（Matt Ridley） / 2015 / 机械工业出版社"
+   "card_subtitle": "[英]马特·里德利（Matt Ridley） / 2015 / 机械工业出版社",
+   "intro": "2001年2月，学界宣布，基因组包含的不是如原先所预想的10万个基因，而是只有3万个。这个令人震惊的修改导致一些科学家得出结论，认为人类基因其实不足以解释人们的所有不同方式的行为：我们必定是由后天而不是由先天所造就的。生物学再一次要被放在先天-后天的争论这张普洛克路斯忒斯之床上撕扯。 广受赞誉的科普作家马特•里德利主张"
   }
  },
  {
@@ -4834,7 +5143,8 @@
    "author": [
     "David Kadavy"
    ],
-   "card_subtitle": "David Kadavy / 2011 / Wiley"
+   "card_subtitle": "David Kadavy / 2011 / Wiley",
+   "intro": "Discover the techniques behind beautiful design?by deconstructing designs to understand them The term ?hacker? has been redefined to consist of anyone who has a"
   }
  },
  {
@@ -4851,7 +5161,8 @@
     "Alistair Moffat",
     "Timothy C. Bell"
    ],
-   "card_subtitle": "ian H. Witten Alistair Moffat Timothy C. Bell / 2009 / 电子工业出版社"
+   "card_subtitle": "ian H. Witten Alistair Moffat Timothy C. Bell / 2009 / 电子工业出版社",
+   "intro": "《深入搜索引擎:海量信息的压缩、索引和查询》是斯坦福大学信息检索和挖掘课程的首选教材之一，并已成为全球主要大学信息检索的主要教材。《深入搜索引擎:海量信息的压缩、索引和查询》理论和实践并重，深入浅出地给出了海量信息数据处理的整套解决方案，包括压缩、索引和查询的方方面面。其最大的特色在于不仅仅满足信息检索理论学习的需要，"
   }
  },
  {
@@ -4868,7 +5179,8 @@
     "Donald Metzler",
     "Trevor Strohman"
    ],
-   "card_subtitle": "W.Bruce Croft Donald Metzler Trevor Strohman / 2010 / 机械工业出版社"
+   "card_subtitle": "W.Bruce Croft Donald Metzler Trevor Strohman / 2010 / 机械工业出版社",
+   "intro": "本书介绍了信息检索（IR）中的关键问题，以及这些问题如何影响搜索引擎的设计与实现，并且用数学模型强化了重要的概念。对于网络搜素引擎这一重要的话题，书中主要涵盖了在网络上广泛使用的搜索技术。 本书适用于高等院校计算机科学或计算机工程专业的本科生、研究生，对于专业人士而言，本书也不失为一本理想的入门教材。"
   }
  },
  {
@@ -4883,7 +5195,8 @@
    "author": [
     "徐贲"
    ],
-   "card_subtitle": "徐贲 / 2014 / 中信出版社"
+   "card_subtitle": "徐贲 / 2014 / 中信出版社",
+   "intro": "说理是文明的产物，人是慢慢才变得开化和文明的。学习说理既是教育又是自我启蒙的过程。人们需要说理，因为说理比不说理更能找到真实和公正的东西，而真实和公正的东西在本质上来说是优于虚假和不公正的,是比较容易证明而且比较容易说服人的。更为重要的是，人有足够的天生能力接受真实和公 正的东西，这种能力就是“理性”。 “理性”不仅指"
   }
  },
  {
@@ -4899,7 +5212,8 @@
     "Irving M.Copi",
     "Carl Cohen"
    ],
-   "card_subtitle": "Irving M.Copi Carl Cohen / 2014 / 中国人民大学出版社"
+   "card_subtitle": "Irving M.Copi Carl Cohen / 2014 / 中国人民大学出版社",
+   "intro": "《国外经典哲学教材译丛:逻辑学导论(第13版)》是导论性逻辑教科书中最完满的一部：既有演绎逻辑亦有归纳逻辑，既有古典逻辑亦有现代逻辑。《国外经典哲学教材译丛:逻辑学导论(第13版)》是当今逻辑教科书的标准范本，是清晰性与准确性的典范，它能够使学生理解、把握并应用古典三段论逻辑和更为强有力的现代符号逻辑技术。 书中所选用"
   }
  },
  {
@@ -4914,7 +5228,8 @@
    "author": [
     "[美]T.爱德华•戴默"
    ],
-   "card_subtitle": "[美]T.爱德华•戴默 / 2014 / 浙江大学出版社"
+   "card_subtitle": "[美]T.爱德华•戴默 / 2014 / 浙江大学出版社",
+   "intro": "应对蛮不讲理者的60种逻辑学策略 为什么要讲理？为什么希望别人也讲理？有这么几个实际的理由。 第一，也是最重要的一点，是好的论证使我们更好地做出自己的决定。那些在生活的方方面面都有理有据的人，无论是实现目标还是完成计划，成功的机会更大。 第二，遇到艰难的道德选择，好的论证起的作用尤为重要，它不仅帮助我们决定采取什么样的"
   }
  },
  {
@@ -4929,7 +5244,8 @@
    "author": [
     "曾航"
    ],
-   "card_subtitle": "曾航 / 2011 / 凤凰出版社"
+   "card_subtitle": "曾航 / 2011 / 凤凰出版社",
+   "intro": "《一只iPhone的全球之旅》讲述了iPhone幕后的故事。苹果的iPhone手机在美国设计，在日本制造关键零部件，由韩国制造最核心的芯片和显示屏，由台湾厂商供应另外一些零部件，最后在深圳的富士康工厂里组装，然后空运到美国，再被苹果商店门口排队的华人买走，走私回中国，然后卖到中国各地，然后又被深圳的手机作坊回收翻新再出"
   }
  },
  {
@@ -4944,7 +5260,8 @@
    "author": [
     "[日] 狩野未希"
    ],
-   "card_subtitle": "[日] 狩野未希 / 2017 / 江西人民出版社"
+   "card_subtitle": "[日] 狩野未希 / 2017 / 江西人民出版社",
+   "intro": "你的独立思考力 决定你的竞争力 ................... ※编辑推荐※ 日本热销十万册，TED人气讲师教你建立自己独特的意见 本书作者将美国哈佛大学提倡的“思考要诀”具体方法化，并结合东方国家与欧美国家在教育模式和思维方式上的差异，从20年实际教学经验出发，手把手教你培养自己的“独立思考力”，让你随时随地"
   }
  },
  {
@@ -4959,7 +5276,8 @@
    "author": [
     "M. Ben-Ari"
    ],
-   "card_subtitle": "M. Ben-Ari / 2006 / Addison Wesley"
+   "card_subtitle": "M. Ben-Ari / 2006 / Addison Wesley",
+   "intro": "The book focuses on algorithmic principles rather than language syntax with an emphasis on the use of the Spin model checker for modeling concurrent systems and"
   }
  },
  {
@@ -4975,7 +5293,8 @@
     "[美] 杰克·韦尔奇",
     "[美] 苏茜·韦尔奇"
    ],
-   "card_subtitle": "[美] 杰克·韦尔奇 [美] 苏茜·韦尔奇 / 2016 / 中信出版社"
+   "card_subtitle": "[美] 杰克·韦尔奇 [美] 苏茜·韦尔奇 / 2016 / 中信出版社",
+   "intro": "杰克·韦尔奇《商业的本质》视频：http://v.youku.com/v_show/id_XMTU3Mzc5NjM2MA==.html ----------------------------- 1. “全球第一CEO”杰克•韦尔奇，继管理圣经《赢》之后潜心10年，封笔之作，致敬工业时代，回归商业本质。 2.杰克•韦尔"
   }
  },
  {
@@ -4990,7 +5309,8 @@
    "author": [
     "[日] 斋藤孝"
    ],
-   "card_subtitle": "[日] 斋藤孝 / 2017 / 北京联合出版公司"
+   "card_subtitle": "[日] 斋藤孝 / 2017 / 北京联合出版公司",
+   "intro": "5天学会建立“自己的想法” 让别人发现你的与众不同 ……………… ※编辑推荐※ ☆ 日本沟通大师斋藤孝的5天短期集训，从写书评到快速做出决断，手把手教你如何快速整理脑中思绪，立刻说出与众不同的意见。 ☆ 17个高效能人士都在用的思考技巧，无论是在会议上还是在提案书中， 都会让上司觉得你“有想法”，有更好的工作机会时第一"
   }
  },
  {
@@ -5005,7 +5325,8 @@
    "author": [
     "[美]谢里·戴斯特勒"
    ],
-   "card_subtitle": "[美]谢里·戴斯特勒 / 2015 / 重庆大学出版社"
+   "card_subtitle": "[美]谢里·戴斯特勒 / 2015 / 重庆大学出版社",
+   "intro": "“当你80岁回忆往昔的时候，只有你一个人静静对内心述说着你的人生故事，其中最为充实、最有意义的那段讲述，就是你曾经作出的一个个选择。” ——亚马逊公司创始人兼首席执行官贝索斯在普林斯顿大学毕业典礼上的演讲 【编辑推荐】 你是否也被如下问题困扰： 如何支配时间和手头的钱？ 要追求并保有与谁的关系？ 到哪所高校读书？ 读研"
   }
  },
  {
@@ -5020,7 +5341,8 @@
    "author": [
     "[美] 卡尔·纽波特"
    ],
-   "card_subtitle": "[美] 卡尔·纽波特 / 2017 / 江西人民出版社"
+   "card_subtitle": "[美] 卡尔·纽波特 / 2017 / 江西人民出版社",
+   "intro": "如何在网络时代善用脑力，创造真实价值，成为一个不可替代的人 ..................... ※编辑推荐※ ☆ 《纽约时报》《华尔街日报》力荐畅销书，引发数百万讨论的年度话题之作。收到电邮有必要在1小时之内回复吗？在工作中一直保持联结状态重要吗？开放式办公环境合理吗？……本书将帮你重新审视一直以来习以为常的工"
   }
  },
  {
@@ -5035,7 +5357,8 @@
    "author": [
     "Simon L. Peyton Jones"
    ],
-   "card_subtitle": "Simon L. Peyton Jones / 1987 / Prentice Hall"
+   "card_subtitle": "Simon L. Peyton Jones / 1987 / Prentice Hall",
+   "intro": "This book is about implementations, not languages, it will make no attempt to extol the virtues of functional languages or the functional programming style. Ins"
   }
  },
  {
@@ -5050,7 +5373,8 @@
    "author": [
     "Vijay V. Vazirani"
    ],
-   "card_subtitle": "Vijay V. Vazirani / 2001 / Springer"
+   "card_subtitle": "Vijay V. Vazirani / 2001 / Springer",
+   "intro": "'This book covers the dominant theoretical approaches to the approximate solution of hard combinatorial optimization and enumeration problems. It contains elega"
   }
  },
  {
@@ -5065,7 +5389,8 @@
    "author": [
     "[英] 马修·萨伊德"
    ],
-   "card_subtitle": "[英] 马修·萨伊德 / 2017 / 江西人民出版社"
+   "card_subtitle": "[英] 马修·萨伊德 / 2017 / 江西人民出版社",
+   "intro": "教你与失败化敌为友的创新指南 与其糊涂地成功，不如聪明地失败 ...................... ※编辑推荐※ ☆ 一本得到英国卫生大臣推荐，引发英国上下反思其医疗制度与文化的振聋发聩之作。 ☆ 制度的缺陷、人性的弱点和对数据的偏见等因素，让失败成为现实中不可避免的一部分。如何正视失败并从中学习，是决定一项事"
   }
  },
  {
@@ -5080,7 +5405,8 @@
    "author": [
     "朱柏庐"
    ],
-   "card_subtitle": "朱柏庐 / 2005 / 青岛出版社"
+   "card_subtitle": "朱柏庐 / 2005 / 青岛出版社",
+   "intro": "《朱子治家格言》，又名《朱子家训》、《朱柏庐治家格言》。朱柏庐，明末清初著名学者，江苏昆山人。名用纯，字致一，柏庐是其自号。他生于明万历四十五年（1617年），其父朱集璜是明末学者。当时寇盗四起，其父曾率领民兵保卫乡土家园，不幸殉难。朱柏庐自幼刻苦读书，曾考取秀才，有志于仕途。明朝灭亡后，朱柏庐不再求取功名，居乡教授学"
   }
  },
  {
@@ -5095,7 +5421,8 @@
    "author": [
     "麦克伦尼"
    ],
-   "card_subtitle": "麦克伦尼 / 2008 / 中国人民大学出版社"
+   "card_subtitle": "麦克伦尼 / 2008 / 中国人民大学出版社",
+   "intro": " “成为优秀咨询顾问有五本必读图书，第一本就是《简单的逻辑学》”  香港中文大学推荐的40本英文经典著作之一  广受哈佛大学教授和学生的欢迎 我们知道有些人平时表现得非常聪明伶俐，但是逻辑性却不是很突出。他们有逻辑思考的能力，但是这种能力显然还没有成为本能。造成这种情况的原因，可能是因为他们进行逻辑思考的能力从来"
   }
  },
  {
@@ -5110,7 +5437,8 @@
    "author": [
     "[美] 迈克·贝克特尔"
    ],
-   "card_subtitle": "[美] 迈克·贝克特尔 / 2017 / 北京日报出版社"
+   "card_subtitle": "[美] 迈克·贝克特尔 / 2017 / 北京日报出版社",
+   "intro": "为什么越是亲密的人，我们越发挑剔？ 为什么越是重要的关系，我们越容易忽略？ 为什么越是重要的对话，我们越是努力回避？ …… 《高难度对话》是迈克•贝克特尔继《跟任何人都聊得来》之后推出的又一畅销力作。 《跟任何人都聊得来》让内向人士与陌生人也有话说，《高难度对话》则更近一步，旨在帮助我们在重要的人际关系中建立一套有效的"
   }
  },
  {
@@ -5125,7 +5453,8 @@
    "author": [
     "David J.C. MacKay"
    ],
-   "card_subtitle": "David J.C. MacKay / 2003 / Cambridge University Press"
+   "card_subtitle": "David J.C. MacKay / 2003 / Cambridge University Press",
+   "intro": "Information theory and inference, taught together in this exciting textbook, lie at the heart of many important areas of modern technology - communication, sign"
   }
  },
  {
@@ -5140,7 +5469,8 @@
    "author": [
     "Peter Norvig"
    ],
-   "card_subtitle": "Peter Norvig / 1991 / Morgan Kaufmann"
+   "card_subtitle": "Peter Norvig / 1991 / Morgan Kaufmann",
+   "intro": "Paradigms of AI Programming is the first text to teach advanced Common Lisp techniques in the context of building major AI systems. By reconstructing authentic,"
   }
  },
  {
@@ -5156,7 +5486,8 @@
     "David P. Williamson",
     "David B. Shmoys"
    ],
-   "card_subtitle": "David P. Williamson David B. Shmoys / 2011 / Cambridge University Press"
+   "card_subtitle": "David P. Williamson David B. Shmoys / 2011 / Cambridge University Press",
+   "intro": "Discrete optimization problems are everywhere, from traditional operations research planning (scheduling, facility location and network design); to computer sci"
   }
  },
  {
@@ -5171,7 +5502,8 @@
    "author": [
     "斯基恩纳"
    ],
-   "card_subtitle": "斯基恩纳 / 2009 / 清华大学出版社"
+   "card_subtitle": "斯基恩纳 / 2009 / 清华大学出版社",
+   "intro": "《算法设计手册(第2版)》是算法设计畅销书的最新版本，是设计实用且高效算法的最全面指导书。《算法设计手册(第2版)》揭密了算法的设计与分析，以简单易懂的写作风格，介绍了各种算法技术，着重强调了算法分析，全书包括两大部分，“技术”部分介绍了设计和分析计算机算法的各种方法，“资源”部分给出了大量的参考资源，以及算法实现的各"
   }
  },
  {
@@ -5186,7 +5518,8 @@
    "author": [
     "迈克尔·K.辛普森 (Michael K.Simpson)"
    ],
-   "card_subtitle": "迈克尔·K.辛普森 (Michael K.Simpson) / 2015 / 中国青年出版社"
+   "card_subtitle": "迈克尔·K.辛普森 (Michael K.Simpson) / 2015 / 中国青年出版社",
+   "intro": "编辑推荐 当一位成功的领导并非易事。作为领导，你是否成功，得看你的团队成员是否成功，事实上，他们的成功也就是你的成功。团队成员依靠你取得成功，反过来，你也需要依靠他们。所以，不管你是CEO、政府官员、部门经理或项目主管，还是其他类型的领导，你都需要知道如何指导你的团队。 一路走来，我们谁都会遇到帮助过我们的指导者，他们"
   }
  },
  {
@@ -5203,7 +5536,8 @@
    "author": [
     "Kyle Loudon"
    ],
-   "card_subtitle": "Kyle Loudon / 2012 / 机械工业出版社"
+   "card_subtitle": "Kyle Loudon / 2012 / 机械工业出版社",
+   "intro": "本书是数据结构和算法领域的经典之作，十余年来，畅销不衰！全书共分为三部分：第一部分首先介绍了数据结构和算法的概念，以及使用它们的原因和意义，然后讲解了数据结构和算法中最常用的技术——指针和递归，最后还介绍了算法的分析方法，旨在为读者学习这本书打下坚实的基础；第二部分对链表、栈、队列、集合、哈希表、堆、图等常用数据结构进"
   }
  },
  {
@@ -5218,7 +5552,8 @@
    "author": [
     "James L. Adams"
    ],
-   "card_subtitle": "James L. Adams / 2001 / Basic Books"
+   "card_subtitle": "James L. Adams / 2001 / Basic Books",
+   "intro": "James Adams's unique approach to generating ideas and solving problems has captivated, inspired, and guided thousands of people from all walks of life. Now, twe"
   }
  },
  {
@@ -5234,7 +5569,8 @@
     "Dick Grune",
     "Ceriel J.H. Jacobs"
    ],
-   "card_subtitle": "Dick Grune Ceriel J.H. Jacobs / 2010 / Springer"
+   "card_subtitle": "Dick Grune Ceriel J.H. Jacobs / 2010 / Springer",
+   "intro": "This second edition of Grune and Jacobs' brilliant work presents new developments and discoveries that have been made in the field. Parsing, also referred to as"
   }
  },
  {
@@ -5249,7 +5585,8 @@
    "author": [
     "Touretzky"
    ],
-   "card_subtitle": "Touretzky / 1990 / Benjamin-Cummings Publishing Company, Subs of Addison Wesley Longman, Inc"
+   "card_subtitle": "Touretzky / 1990 / Benjamin-Cummings Publishing Company, Subs of Addison Wesley Longman, Inc",
+   "intro": "This book is about learning to program in Lisp. Although widely known as the principal language of artificial intelligence research—one of the most advanced are"
   }
  },
  {
@@ -5264,7 +5601,8 @@
    "author": [
     "[美] 曼昆"
    ],
-   "card_subtitle": "[美] 曼昆 / 2003 / 机械工业出版社"
+   "card_subtitle": "[美] 曼昆 / 2003 / 机械工业出版社",
+   "intro": "此《经济学原理》的第3版把较多篇幅用于应用与政策，较少篇幅用于正规的经济理论。书中主要从供给与需求、企业行为与消费者选择理论、长期经济增长与短期经济波动以及宏观经济政策等角度深入浅出地剖析了经济学家们的世界观。"
   }
  },
  {
@@ -5280,7 +5618,8 @@
     "Jon Kleinberg",
     "Éva Tardos"
    ],
-   "card_subtitle": "Jon Kleinberg Éva Tardos / 2007 / 清华大学出版社"
+   "card_subtitle": "Jon Kleinberg Éva Tardos / 2007 / 清华大学出版社",
+   "intro": "算法设计，ISBN：9787302143352，作者：（美）克林伯格（Kleinberg，J.），（）塔多斯（Tardos，E.） 著，张立昂，屈婉玲 译"
   }
  },
  {
@@ -5295,7 +5634,8 @@
    "author": [
     "张秀宏"
    ],
-   "card_subtitle": "张秀宏 / 2016 / 机械工业出版社"
+   "card_subtitle": "张秀宏 / 2016 / 机械工业出版社",
+   "intro": "Java虚拟机非常复杂，要想真正理解它的工作原理，最好的方式就是自己动手编写一个！ 本书是继《深入理解Java虚拟机》之后的又一经典著作，它一方面遵循《Java虚拟机规范》，一方面又独辟蹊径，不仅能让Java虚拟机的学习变得更加简单和有趣，而且能让你对Java虚拟机的原理认识更深入和更深刻！ 本书摒弃了传统的以解读枯燥"
   }
  },
  {
@@ -5310,7 +5650,8 @@
    "author": [
     "[日]千叶 滋"
    ],
-   "card_subtitle": "[日]千叶 滋 / 2014 / 人民邮电出版社"
+   "card_subtitle": "[日]千叶 滋 / 2014 / 人民邮电出版社",
+   "intro": "《两周自制脚本语言》是一本优秀的编译原理入门读物。全书穿插了大量轻松风趣的对话，读者可以随书中的人物一起从最简单的语言解释器开始，逐步添加新功能，最终完成一个支持函数、数组、对象等高级功能的语言编译器。本书与众不同的实现方式不仅大幅简化了语言处理器的复杂度，还有助于拓展读者的视野。 《两周自制脚本语言》适合对编译原理及"
   }
  },
  {
@@ -5326,7 +5667,8 @@
     "Michael Sikorski",
     "Andrew Honig"
    ],
-   "card_subtitle": "Michael Sikorski Andrew Honig / 2014 / 电子工业出版社"
+   "card_subtitle": "Michael Sikorski Andrew Honig / 2014 / 电子工业出版社",
+   "intro": "本书是一本内容全面的恶意代码分析技术指南，其内容兼顾理论，重在实践，从不同方面为读者讲解恶意代码分析的实用技术方法。 本书分为21章，覆盖恶意代码行为、恶意代码静态分析方法、恶意代码动态分析方法、恶意代码对抗与反对抗方法等，并包含了shellcode 分析，C++恶意代码分析，以及64 位恶意代码分析方法的介绍。本书多"
   }
  },
  {
@@ -5341,7 +5683,8 @@
    "author": [
     "李平武"
    ],
-   "card_subtitle": "李平武 / 2003 / 外语教学与研究出版社"
+   "card_subtitle": "李平武 / 2003 / 外语教学与研究出版社",
+   "intro": "本书是一部用“词素构词”理论探讨英语词缀的理论与应用的专著。 全书分为三部分。第一部分用“词素构词”理论探讨英语词缀的定义、发展历史与分类，并将英语构词法引入新的理论框架；又从形音、义、性等角度探求英语词缀在构词中的功能与规律，从而架构了较为完整的英语词缀理论体系。第二部分精心选介了近百个常用的英语词缀与数以千计的相关"
   }
  },
  {
@@ -5356,7 +5699,8 @@
    "author": [
     "王达"
    ],
-   "card_subtitle": "王达 / 2013 / 机械工业出版社"
+   "card_subtitle": "王达 / 2013 / 机械工业出版社",
+   "intro": "《深入理解计算机网络》是计算机网络领域的扛鼎之作，由有20余年从业经验的优秀网络技术工程师兼全国网管技能水平开始认证专家王达老师撰写，51CTO技术社区鼎力推荐，权威性毋庸置疑。内容方面，本书结合最新计算机网络技术，全面、系统、深入地阐述了计算机网络的体系结构、工作原理，以及各种通信协议实现原理，能满足读者系统和深入地"
   }
  },
  {
@@ -5371,7 +5715,8 @@
    "author": [
     "梁栋"
    ],
-   "card_subtitle": "梁栋 / 2010 / 机械工业出版社"
+   "card_subtitle": "梁栋 / 2010 / 机械工业出版社",
+   "intro": "Java安全领域的百科全书，密码学领域的权威经典 Java应用架构师的必备参考手册 ------------------------- 本书是Java安全领域的百科全书，密码学领域的权威经典，4大社区一致鼎力推荐。 全书包含3个部分，基础篇对Java企业级应用的安全知识、密码学核心知识、与Java加密相关的API和通过"
   }
  },
  {
@@ -5387,7 +5732,8 @@
     "Daniel P. Friedman",
     "Matthias Felleisen"
    ],
-   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1995 / The MIT Press"
+   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1995 / The MIT Press",
+   "intro": "This delightful book leads you through the basic elements of programming in Scheme (a Lisp dialect) via a series of dialogues with well-chosen questions and exe"
   }
  },
  {
@@ -5404,7 +5750,8 @@
     "Mitchell Wand",
     "Christopher T. Haynes"
    ],
-   "card_subtitle": "Daniel P. Friedman Mitchell Wand Christopher T. Haynes / 1992 / The MIT Press"
+   "card_subtitle": "Daniel P. Friedman Mitchell Wand Christopher T. Haynes / 1992 / The MIT Press",
+   "intro": ""
   }
  },
  {
@@ -5422,7 +5769,8 @@
     "Duane Bibby",
     "Robin Milner"
    ],
-   "card_subtitle": "Matthias Felleisen Daniel P. Friedman Duane Bibby Robin Milner / 1998 / The MIT Press"
+   "card_subtitle": "Matthias Felleisen Daniel P. Friedman Duane Bibby Robin Milner / 1998 / The MIT Press",
+   "intro": "The book, written in the style of The Little Schemer, introduces instructors, students, and practicioners to type-directed functional programming. It covers bas"
   }
  },
  {
@@ -5439,7 +5787,8 @@
     "William E. Byrd",
     "Oleg Kiselyov"
    ],
-   "card_subtitle": "Daniel P. Friedman William E. Byrd Oleg Kiselyov / 2005 / The MIT Press"
+   "card_subtitle": "Daniel P. Friedman William E. Byrd Oleg Kiselyov / 2005 / The MIT Press",
+   "intro": "The goal of The Reasoned Schemer is to help the functional programmer think logically and the logic programmer think functionally. The authors of The Reasoned S"
   }
  },
  {
@@ -5454,7 +5803,8 @@
    "author": [
     "R. Kent Dybvig"
    ],
-   "card_subtitle": "R. Kent Dybvig / 2009 / The MIT Press"
+   "card_subtitle": "R. Kent Dybvig / 2009 / The MIT Press",
+   "intro": "Scheme is a general-purpose programming language, descended from Algol and Lisp, widely used in computing education and research and a broad range of industrial"
   }
  },
  {
@@ -5470,7 +5820,8 @@
     "Daniel P. Friedman",
     "Matthias Felleisen"
    ],
-   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1989 / Prentice Hall"
+   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1989 / Prentice Hall",
+   "intro": ""
   }
  },
  {
@@ -5486,7 +5837,8 @@
     "[美]斯科特·尤雷克",
     "[美]史蒂夫·弗里德曼"
    ],
-   "card_subtitle": "[美]斯科特·尤雷克 [美]史蒂夫·弗里德曼 / 2015 / 南京大学出版社"
+   "card_subtitle": "[美]斯科特·尤雷克 [美]史蒂夫·弗里德曼 / 2015 / 南京大学出版社",
+   "intro": "★《天生就会跑》中的“超马之神”教你如何吃，如何跑 ★素食杜绝过度与污染，令身体强健轻盈 ★跑步时万念俱寂，宇宙间只有当下的自我 ★素食跑，让身体和心灵零负荷出发，抵达身心的和谐安宁 ★当只有“我、时间、脚下的路”存在，真我，就呼之欲出 -----------------------------------------"
   }
  },
  {
@@ -5501,7 +5853,8 @@
    "author": [
     "王清"
    ],
-   "card_subtitle": "王清 / 2008 / 电子工业出版社"
+   "card_subtitle": "王清 / 2008 / 电子工业出版社",
+   "intro": "本书分为4篇17章，系统全面地介绍了Windows平台缓冲区溢出漏洞的分析、检测与防护。第一篇为常用工具和基础知识的介绍；第二篇从攻击者的视角出发，揭秘了攻击者利用漏洞的常用伎俩，了解这些知识对进行计算机应急响应和提高软件产品安全性至关重要；第三篇在第二篇的基础上，从安全专家的角度介绍了漏洞分析和计算机应急响应方面的知"
   }
  },
  {
@@ -5517,7 +5870,8 @@
     "R.M.尼斯",
     "G.C.威廉斯"
    ],
-   "card_subtitle": "R.M.尼斯 G.C.威廉斯 / 2009 / 海南出版社"
+   "card_subtitle": "R.M.尼斯 G.C.威廉斯 / 2009 / 海南出版社",
+   "intro": "为什么衰老？衰老是青年时期活力的代价。为什么累？感受疲劳的能力是为了避免我们过度劳累。为什么疼痛？疼痛和畏惧，是向我们发出危险的预警信号，使我们得知面临危险，立即回避。为什么贫血？细菌感染后因铁被管制而含量偏低的贫血是人体为了抵御感染而启动的自卫机制。为什么呕吐和腹泻？食物中毒时的呕吐和腹泻现象，是人体为了把毒物尽快排"
   }
  },
  {
@@ -5532,7 +5886,8 @@
    "author": [
     "[加] 基思·斯坦诺维奇"
    ],
-   "card_subtitle": "[加] 基思·斯坦诺维奇 / 2015 / 机械工业出版社"
+   "card_subtitle": "[加] 基思·斯坦诺维奇 / 2015 / 机械工业出版社",
+   "intro": "高智商，就意味着能做出正确的、好的决策？ 错！ 研究表示，公认的聪明人在决策的正确率方面与普通人无异，有时候也会：数学家在毫无利好消息的情况，大量买入持续下跌的股票，最终输掉所有积蓄；受过高等教育的专业人士去墨西哥找赤脚医生看病，而不选择经过科学检验的医疗方法；大学历史教授加入邪教组织；在高中当老师的邻居拉朋友做传销…"
   }
  },
  {
@@ -5547,7 +5902,8 @@
    "author": [
     "克里希那穆提"
    ],
-   "card_subtitle": "克里希那穆提 / 2010 / 九州出版社"
+   "card_subtitle": "克里希那穆提 / 2010 / 九州出版社",
+   "intro": "《教育就是解放心灵》内容简介：这些信件中所表达的洞见，对于关心教育问题的家长、教育者、学习教育的学生以及其他相关人士都是很有价值的。如果你愿意读的话，就带着学习的态度去读。就像你要了解一朵花儿，就得非常细心地观察它的花瓣、它的茎、它的颜色、它的芬芳和它的美。这些信应该以同样的方式去学习，而不是哪天早上随便读一读，然后就"
   }
  },
  {
@@ -5562,7 +5918,8 @@
    "author": [
     "南怀瑾"
    ],
-   "card_subtitle": "南怀瑾 / 2003 / 复旦大学出版社"
+   "card_subtitle": "南怀瑾 / 2003 / 复旦大学出版社",
+   "intro": "本书是以专题研究的方式，系统阐述禅宗与道家的宗旨、源流、修持和影响的著作。全书分为两编。上编为“禅宗与佛学”，对佛教产生的历史背景，大小乘佛教的基本教义，禅宗的传承，奠定后世禅宗思想基础的六祖慧能的事迹，禅宗的语录、公案、机锋和棒喝，参禅的方法，禅学与理学的关系，禅宗对唐诗、宋词、元曲、明清小说的影响，以及闻名遐迩的丛"
   }
  },
  {
@@ -5578,7 +5935,8 @@
     "Randy Allen",
     "Ken Kennedy"
    ],
-   "card_subtitle": "Randy Allen Ken Kennedy / 2001 / Morgan Kaufmann"
+   "card_subtitle": "Randy Allen Ken Kennedy / 2001 / Morgan Kaufmann",
+   "intro": "Modern computer architectures designed with high-performance microprocessors offer tremendous potential gains in performance over previous designs. Yet their ve"
   }
  },
  {
@@ -5593,7 +5951,8 @@
    "author": [
     "赵周"
    ],
-   "card_subtitle": "赵周 / 2014 / 中央广播电视大学出版社"
+   "card_subtitle": "赵周 / 2014 / 中央广播电视大学出版社",
+   "intro": "有一类书叫族谱，也叫家谱，建体系、释概念、析事迹。有一类书叫方谱，很像菜谱，分方面、集药方、兼理法。前者要拜读，顶礼膜拜、理解记忆。后者要拆读，拆为己用、诉诸行动。 《拆出你的沟通力》这套书就像方谱或菜谱，四种能力，X个方面，X个辑自不同经典图书的片段——你可以依据自己的问题和需要，从中挑出一两个对症的药方，尝试对症治"
   }
  },
  {
@@ -5610,7 +5969,8 @@
     "[美] H·罗宾",
     "[美] I·斯图尔特(修订)"
    ],
-   "card_subtitle": "[美] R·柯朗 [美] H·罗宾 [美] I·斯图尔特(修订) / 2012 / 复旦大学出版社"
+   "card_subtitle": "[美] R·柯朗 [美] H·罗宾 [美] I·斯图尔特(修订) / 2012 / 复旦大学出版社",
+   "intro": "本书是世界著名的数学科普读物，它搜集了许多经典的数学珍品，对整个数学领域中的基本概念与方法，做了精深而生动的阐述。无论是数学专业人士，或是愿意作数学思考者都可以阅读本书。特别对中学数学教师、大学生和高中生，本书是一本极好的参考书。"
   }
  },
  {
@@ -5625,7 +5985,8 @@
    "author": [
     "[意大利] 伊塔洛·卡尔维诺"
    ],
-   "card_subtitle": "[意大利] 伊塔洛·卡尔维诺 / 2006 / 译林出版社"
+   "card_subtitle": "[意大利] 伊塔洛·卡尔维诺 / 2006 / 译林出版社",
+   "intro": "《为什么读经典》的第一版由埃斯特尔·卡尔维诺编辑，在蒙达多里出版社的“伊塔洛·卡尔维诺的书”丛书中出版。除了给予这本书以书名的那篇文章，这个在作者死后出版的文集包括了三十五篇绝大多数是上世纪七十和八十年代的文章（只有四篇是上世纪五十年代的，两篇是上世纪六十年代的），谈论了那些在不同程度上并由于各种不同原因而对卡尔维诺有"
   }
  },
  {
@@ -5640,7 +6001,8 @@
    "author": [
     "Kent Beck"
    ],
-   "card_subtitle": "Kent Beck / 2007 / Addison-Wesley Professional"
+   "card_subtitle": "Kent Beck / 2007 / Addison-Wesley Professional",
+   "intro": "“Many teams have a master developer who makes a rapid stream of good decisions all day long. Their code is easy to understand, quick to modify, and feels safe a"
   }
  },
  {
@@ -5656,7 +6018,8 @@
     "Daniel P. Friedman",
     "Matthias Felleisen"
    ],
-   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1995 / The MIT Press"
+   "card_subtitle": "Daniel P. Friedman Matthias Felleisen / 1995 / The MIT Press",
+   "intro": "drawings by Duane Bibbyforeword and afterword by Guy L. Steele Jr.The notion that \"thinking about computing is one of the most exciting things the human mind ca"
   }
  },
  {
@@ -5671,7 +6034,8 @@
    "author": [
     "[美] G. 波利亚"
    ],
-   "card_subtitle": "[美] G. 波利亚 / 2002 / 上海科技教育出版社"
+   "card_subtitle": "[美] G. 波利亚 / 2002 / 上海科技教育出版社",
+   "intro": "《怎样解题：数学教学法的新面貌》是数学家波利亚论述中学数学教学法的普及名著，对数学教育产生了深刻的影响。波利亚认为中学数学教育的根本宗旨是教会年轻人思考，他把“解题”作为培养学生数学才能和教会他们思考的一种手段和途径。这本书是他专门研究解题的思维过程后的结晶。全书的核心是他分解解题的思维过程得到的一张“怎样解题”表。作"
   }
  },
  {
@@ -5686,7 +6050,8 @@
    "author": [
     "[美] G.波利亚"
    ],
-   "card_subtitle": "[美] G.波利亚 / 2001 / 科学出版社"
+   "card_subtitle": "[美] G.波利亚 / 2001 / 科学出版社",
+   "intro": ""
   }
  },
  {
@@ -5701,7 +6066,8 @@
    "author": [
     "[美] G.波利亚"
    ],
-   "card_subtitle": "[美] G.波利亚 / 2001 / 科学出版社"
+   "card_subtitle": "[美] G.波利亚 / 2001 / 科学出版社",
+   "intro": ""
   }
  },
  {
@@ -5716,7 +6082,8 @@
    "author": [
     "[美] 乔治·波利亚"
    ],
-   "card_subtitle": "[美] 乔治·波利亚 / 2006 / 科学出版社"
+   "card_subtitle": "[美] 乔治·波利亚 / 2006 / 科学出版社",
+   "intro": "本书主要讲解思考方法，思维路线，小到眼前怎样解题，大到如何做学问，怎样发现创造数学里的新命题。作者试图通过一些简单典型的例子，找到它们共同的特征，提炼出思考所遵循的路径，引导读者学习如何去思考问题，分析问题，同时也提供了相当丰富的习题让读者亲自实践。 本书适合大、中学校学生和数学教师，数学科学、思维科学研究人员阅读参考"
   }
  },
  {
@@ -5731,7 +6098,8 @@
    "author": [
     "[美] G.波利亚"
    ],
-   "card_subtitle": "[美] G.波利亚 / 2007 / 上海科技教育出版社"
+   "card_subtitle": "[美] G.波利亚 / 2007 / 上海科技教育出版社",
+   "intro": "本书出自数学家G.波利亚的手笔，虽然它讨论的是数学中发现和发明的方法和规律，但是对在其他任何领域中怎样进行正确思维都有明显的指导作用。本书围绕“探索法”这一主题，采用明晰动人的散文笔法，阐述了求得一个证明或解出一个未知数的数学方法怎样可以有助于解决任何“推理”性问题——从建造一座桥到猜出一个字谜。一代又一代的读者尝到了"
   }
  },
  {
@@ -5748,7 +6116,8 @@
    "author": [
     "(英)盖温.肯尼迪"
    ],
-   "card_subtitle": "(英)盖温.肯尼迪 / 2004 / 中国宇航出版社"
+   "card_subtitle": "(英)盖温.肯尼迪 / 2004 / 中国宇航出版社",
+   "intro": "中国入世谈判首席代表龙永图推荐。 欧美最经典谈判宝典，众多百万富翁的枕边书，世界著名谈判专家盖温·肯尼迪经典畅销书最新版。 商务谈判的成功与否，并不取决于管理人员的专业技术而取决于管理者的谈判技巧。 寸步不让，除非交换。不接受对方的第一次出价。 对谈判者最有利的两个字是“如果”。 本书的每一章都有自测题，经过生动地分析"
   }
  },
  {
@@ -5763,7 +6132,8 @@
    "author": [
     "G. Polya"
    ],
-   "card_subtitle": "G. Polya / 2004 / Princeton University Press"
+   "card_subtitle": "G. Polya / 2004 / Princeton University Press",
+   "intro": "A perennial bestseller by eminent mathematician G. Polya, \"How to Solve It\" will show anyone in any field how to think straight. In lucid and appealing prose, P"
   }
  },
  {
@@ -5778,7 +6148,8 @@
    "author": [
     "Andrew S. Tanenbaum"
    ],
-   "card_subtitle": "Andrew S. Tanenbaum / 2009 / 机械工业出版社"
+   "card_subtitle": "Andrew S. Tanenbaum / 2009 / 机械工业出版社",
+   "intro": "本书是操作系统领域的经典之作，与第2版相比，增加了关于Linux、Windows Vista和Symbian操作系统的详细介绍。书中集中讨论了操作系统的基本原理，包括进程、线程、存储管理、文件系统、输入/输出、死锁等，同时还包含了有关计算机安全、多媒体操作系统、掌上计算机操作系统、微内核、多核处理机上的虚拟机以及操作系"
   }
  },
  {
@@ -5793,7 +6164,8 @@
    "author": [
     "Andrew S. Tanenbaum"
    ],
-   "card_subtitle": "Andrew S. Tanenbaum / 2007 / Pearson"
+   "card_subtitle": "Andrew S. Tanenbaum / 2007 / Pearson",
+   "intro": "For software development professionals and computer science students, Modern Operating Systems gives a solid conceptual overview of operating system design, inc"
   }
  },
  {
@@ -5809,7 +6181,8 @@
     "Andrew S. Tanenbaum",
     "David J. Wetherall"
    ],
-   "card_subtitle": "Andrew S. Tanenbaum David J. Wetherall / 2012 / 清华大学出版社"
+   "card_subtitle": "Andrew S. Tanenbaum David J. Wetherall / 2012 / 清华大学出版社",
+   "intro": "本书是国内外使用最广泛、最权威的计算机网络经典教材。全书按照网络协议模型自下而上（物理层、数据链路层、介质访问控制层、网络层、传输层和应用层）有系统地介绍了计算机网络的基本原理，并结合Internet给出了大量的协议实例。在讲述网络各层次内容的同时，还与时俱进地引入了最新的网络技术，包括无线网络、3G蜂窝网络、RFID"
   }
  },
  {
@@ -5825,7 +6198,8 @@
     "Andrew S. Tanenbaum",
     "Maarten Van Steen"
    ],
-   "card_subtitle": "Andrew S. Tanenbaum Maarten Van Steen / 2006 / Pearson"
+   "card_subtitle": "Andrew S. Tanenbaum Maarten Van Steen / 2006 / Pearson",
+   "intro": "For courses on Distributed Systems, Distributed Operating Systems, and Advanced Operating Systems focusing on distributed systems, found in departments of Compu"
   }
  },
  {
@@ -5840,7 +6214,8 @@
    "author": [
     "安布勒"
    ],
-   "card_subtitle": "安布勒 / 2007 / 机械工业出版社"
+   "card_subtitle": "安布勒 / 2007 / 机械工业出版社",
+   "intro": "数据库重构，ISBN：9787111202097，作者：（加）安布勒（Ambler,S.W.），（美）塞得拉吉（Sadalage,P.J.） 著，王海鹏 译"
   }
  },
  {
@@ -5855,7 +6230,8 @@
    "author": [
     "詹姆斯·米勤"
    ],
-   "card_subtitle": "詹姆斯·米勤 / 2006 / 中国财政经济出版社"
+   "card_subtitle": "詹姆斯·米勤 / 2006 / 中国财政经济出版社",
+   "intro": "我们常常被博弈论著作中大量的数学模型吓倒。其实，博弈论不是学者们用来唬人的把戏，而是一种一般性的分析方法。读过本书之后，相信你再也不会认为博弈论是一门远离自已生活的玄学，而会把它当成分析和描述自已身边事情的有效方法。 本书用每个人都市能理解的语言详细、准确且全而地讲解了博弈论的分析方法及其在现实中的各种应用。对于200"
   }
  },
  {
@@ -5870,7 +6246,8 @@
    "author": [
     "段钢"
    ],
-   "card_subtitle": "段钢 / 2008 / 电子工业出版社"
+   "card_subtitle": "段钢 / 2008 / 电子工业出版社",
+   "intro": "《加密与解密(第3版)》以加密与解密为切入点，讲述了软件安全领域许多基础知识和技能，如调试技能、逆向分析、加密保护、外壳开发、虚拟机设计等。读者在掌握《加密与解密(第3版)》的内容，很容易在漏洞分析、安全编程、病毒分析、软件保护等领域扩展，这些知识点都是相互的，彼此联系。国内高校对软件安全这块教育重视程度还不够，许多方"
   }
  },
  {
@@ -5885,7 +6262,8 @@
    "author": [
     "[美] Kenneth H. Rosen"
    ],
-   "card_subtitle": "[美] Kenneth H. Rosen / 2007 / 机械工业出版社"
+   "card_subtitle": "[美] Kenneth H. Rosen / 2007 / 机械工业出版社",
+   "intro": "《离散数学及其应用》(原书第5版)全面而系统地介绍了离散数学的理论和方法，内容涉及数学推广、组合分析、离散结构和算法设计。全书取材广泛，除包括定义、定理的严密陈述外，还配备大量的实例和图表的说明，各种联系和题目。以及丰富的历史资料和网站资源。第5版在前四版的基础上作了大量的改进，使其成为更有效的教学工具。。"
   }
  },
  {
@@ -5900,7 +6278,8 @@
    "author": [
     "Henry S. Warren Jr."
    ],
-   "card_subtitle": "Henry S. Warren Jr. / 2002 / Addison-Wesley"
+   "card_subtitle": "Henry S. Warren Jr. / 2002 / Addison-Wesley",
+   "intro": "A collection useful programming advice the author has collected over the years; small algorithms that make the programmer's task easier. * At long last, proven "
   }
  },
  {
@@ -5915,7 +6294,8 @@
    "author": [
     "万木杨"
    ],
-   "card_subtitle": "万木杨 / 2011 / 清华大学出版社"
+   "card_subtitle": "万木杨 / 2011 / 清华大学出版社",
+   "intro": "《大话处理器:处理器基础知识读本》主要内容简介：处理器是IT、通信、电子产业的基石，没有处理器，信息产业大厦就如同建立在沙滩之上。《大话处理器:处理器基础知识读本》是一本图文并茂、生动幽默的处理器科普读本，全书行文风趣幽默，用类比来解释晦涩的技术，用图画来代替枯燥的文字。本着科技以人为本的理念，《大话处理器:处理器基础"
   }
  },
  {
@@ -5931,7 +6311,8 @@
     "[美] Rachel Schutt",
     "[美] Cathy O'Neil"
    ],
-   "card_subtitle": "[美] Rachel Schutt [美] Cathy O'Neil / 2015 / 人民邮电出版社"
+   "card_subtitle": "[美] Rachel Schutt [美] Cathy O'Neil / 2015 / 人民邮电出版社",
+   "intro": "本书旨在让读者能够举一反三地解决重要问题，内容包括：数据科学及工作流程、统计模型与机器学习算法、信息提取与统计变量创建、数据可视化与社交网络、预测模型与因果分析、数据预处理与工程方法。另外，本书还将带领读者展望数据科学未来的发展。"
   }
  },
  {
@@ -5946,7 +6327,8 @@
    "author": [
     "[印] C.Xavier，（美）S.S.I"
    ],
-   "card_subtitle": "[印] C.Xavier，（美）S.S.I / 2004 / 中信出版社,机械工业出版社"
+   "card_subtitle": "[印] C.Xavier，（美）S.S.I / 2004 / 中信出版社,机械工业出版社",
+   "intro": "本书系统地讲述最新的设计技术，并对所描述的每一个算法提供分析和详细的实现细节。它的主要内容包括并行计算的基础，树和图的并行算法，排序、搜索和合并的并行算法以及数值算法等。"
   }
  },
  {
@@ -5961,7 +6343,8 @@
    "author": [
     "泰尔"
    ],
-   "card_subtitle": "泰尔 / 2004年09月 / 机械工业出版社"
+   "card_subtitle": "泰尔 / 2004年09月 / 机械工业出版社",
+   "intro": "分布式算法20多年来一直是倍受关注的主流方向。本书第二版不仅给出了算法的最新进展，还深入探讨了与之相关的理论知识。这本教材适合本科高年级和研究生使用，同时，本书所覆盖的广度和深度也十分适合从事实际工作的工程师和研究人员参考。书中重点讨论了点对点消息传递模型上的算法，也包括计算机通信网络的实现算法。其他重点讨论的内容包括"
   }
  },
  {
@@ -5976,7 +6359,8 @@
    "author": [
     "王晓华"
    ],
-   "card_subtitle": "王晓华 / 2015 / 人民邮电出版社"
+   "card_subtitle": "王晓华 / 2015 / 人民邮电出版社",
+   "intro": "算法之大，大到可以囊括宇宙万物的运行规律；算法之小，小到寥寥数行代码即可展现一个神奇的功能。算法的应用和乐趣在生活中无处不在： 历法和二十四节气计算使用的是霍纳法则和求解一元高次方程的牛顿迭代法； 音频播放器跳动的实时频谱背后是离散傅立叶变换算法； DOS时代著名的PCX图像文件格式使用的是简单有效的RLE压缩算法； "
   }
  },
  {
@@ -5992,7 +6376,8 @@
     "Donald A. Norman",
     "[美国] 唐纳德·A·诺曼"
    ],
-   "card_subtitle": "Donald A. Norman [美国] 唐纳德·A·诺曼 / 2002 / Basic Books"
+   "card_subtitle": "Donald A. Norman [美国] 唐纳德·A·诺曼 / 2002 / Basic Books",
+   "intro": "Donald Norman's best-selling plea for user-friendly design, with more than 175,000 copies sold to date, is now a Basic paperback. First, businesses discovered q"
   }
  },
  {
@@ -6008,7 +6393,8 @@
     "Matthias Felleisen",
     "Daniel P. Friedman"
    ],
-   "card_subtitle": "Matthias Felleisen Daniel P. Friedman / 1997 / The MIT Press"
+   "card_subtitle": "Matthias Felleisen Daniel P. Friedman / 1997 / The MIT Press",
+   "intro": "Java is a new object-oriented programming language that was developed by Sun Microsystems for programming the Internet and intelligent appliances. In a very sho"
   }
  },
  {
@@ -6023,7 +6409,8 @@
    "author": [
     "[美] 罗洛·梅"
    ],
-   "card_subtitle": "[美] 罗洛·梅 / 2010 / 广西师范大学出版社"
+   "card_subtitle": "[美] 罗洛·梅 / 2010 / 广西师范大学出版社",
+   "intro": "《焦虑的意义》是一代心理学大师罗洛•梅的代表作，系针对当代最普遍、最突出的心理问题——焦虑而写。作者检视了不同的焦虑理论，从哲学、生物学、心理学、文化学等多角度分析了焦虑发生的心理本质及其积极意义。作者挑战“精神健康就是没有焦虑”的流行观念，发现了适切的焦虑与人的活力、与创造性成就的内在关联。作者进而根据未婚妈妈等大量"
   }
  },
  {
@@ -6040,7 +6427,8 @@
     "[美] 约翰·威克兰德",
     "[美] 理查德·菲什"
    ],
-   "card_subtitle": "[美] 保罗·瓦茨拉维克 [美] 约翰·威克兰德 [美] 理查德·菲什 / 2007 / 教育科学出版社"
+   "card_subtitle": "[美] 保罗·瓦茨拉维克 [美] 约翰·威克兰德 [美] 理查德·菲什 / 2007 / 教育科学出版社",
+   "intro": "在我们的日常生活中，合平常理及遵从逻辑的思维方式．确实是一种解决之道，但有时中规中矩的做法反而导致 失败，而那些看似不合逻辑和非理性的行动，却出乎意料地使问题得以改善。这种矛盾悖论的现象．正是本书所要探讨的主题。 本书三位作者是美国斯坦福大学医学院精神病与行为科学系临床教授，帕洛阿尔托心理研究院精简治疗中心的创始人和研"
   }
  },
  {
@@ -6056,7 +6444,8 @@
     "（美）奈尔伯夫",
     "（美）迪克西特"
    ],
-   "card_subtitle": "（美）奈尔伯夫 （美）迪克西特 / 2009 / 机械工业出版社"
+   "card_subtitle": "（美）奈尔伯夫 （美）迪克西特 / 2009 / 机械工业出版社",
+   "intro": "作为博弈论经典名著，本书以讲故事取胜，用许多活生生的例子，向没有经济学基础的读者展示了博弈中的艺术，告诉我们在事业和人生的大博弈中如何取得真正的成功。 人生是一个永不停息的决策过程。从事什么样的工作，怎样打理一桩生意，该和谁结婚，怎样将孩子抚养成人，要不要竞争总裁的位置，甚至如何瘦身，都是这类决策的例子。你不是在一个真"
   }
  },
  {
@@ -6072,7 +6461,8 @@
     "[美] 欧文·M·柯匹",
     "[美] 卡尔·科恩"
    ],
-   "card_subtitle": "[美] 欧文·M·柯匹 [美] 卡尔·科恩 / 2007 / 中国人民大学出版社"
+   "card_subtitle": "[美] 欧文·M·柯匹 [美] 卡尔·科恩 / 2007 / 中国人民大学出版社",
+   "intro": "《逻辑学导论(第11版》所选用的有关政治、哲学、科学及多领域当代论争的鲜活的论证实例，展示了许多严肃的学者和思想家在解决实际问题的过程中对逻辑原理的应用，使逻辑学习既内容充盈又富有生活气息。书中也选用了许多谬误性论证作为例示与辨谬训练资料，以使学生明了对逻辑法则的忽视或误用如何使论证走入误区。书中也有少量论辩推理的例子"
   }
  },
  {
@@ -6087,7 +6477,8 @@
    "author": [
     "索甲仁波切"
    ],
-   "card_subtitle": "索甲仁波切 / 2011 / 浙江大学出版社"
+   "card_subtitle": "索甲仁波切 / 2011 / 浙江大学出版社",
+   "intro": "《西藏生死书》内容简介：希望每个人不畏惧死，也不畏惧活；希望每个人死得安详，死亡时能够得到最有智慧、最慈悲澄明的关怀；希望每个人透过心性和真相的彻悟，找到终极的快乐。 《西藏生死书》是一本契合时代需要的书。书中，作者索甲仁波切深入讨论了如何认识生命的真义，如何接受死亡，以及如何帮助临终者和亡者。《西藏生死书》提供给读者"
   }
  },
  {
@@ -6102,7 +6493,8 @@
    "author": [
     "张居正"
    ],
-   "card_subtitle": "张居正 / 2010 / 黄山书社"
+   "card_subtitle": "张居正 / 2010 / 黄山书社",
+   "intro": "《权谋术(处世绝学)》讲述权谋术是应用于人际关系中的一些策略和手段，如果运用得好，权谋术就是智慧，甚至可以成为一门艺术，令人赏心悦目，击节赞赏。无论在政治、外交、军事，乃至最为普通的人际交往中，权谋术其实无处不在。权谋术在我国只是一种应用技术，而很少有人从理论上系统地加以研究和总结。作为中国古代为数不多的权谋术著作，这"
   }
  },
  {
@@ -6117,7 +6509,8 @@
    "author": [
     "杜预"
    ],
-   "card_subtitle": "杜预 / 2010 / 黄山书社"
+   "card_subtitle": "杜预 / 2010 / 黄山书社",
+   "intro": "《守弱学(人生胜经)》讲述世上存在着强弱之分，有强者，但更多的是弱者。难道弱者便永远处于弱势，强者便可恒强吗？人的一生为何有时处于强势有时又处于弱势？强弱之势又是如何转化的？著名古籍整理专家马树全先生，便根据西晋名臣杜预有关强弱之“势”的散见论述，整理编著了这一非常具有实用价值的《守弱学(人生胜经)》。《守弱学(人生胜"
   }
  },
  {
@@ -6132,7 +6525,8 @@
    "author": [
     "冯道"
    ],
-   "card_subtitle": "冯道 / 2010 / 黄山书社"
+   "card_subtitle": "冯道 / 2010 / 黄山书社",
+   "intro": "《仕经(做官学)》讲述在中国古代社会，除了战乱和改朝换代这样大的社会动荡外，表面上风平浪静，但实际上波谲云诡、变动迭出的就要数官场了。做官的人一方面要努力实现自己的政治抱负，即所谓建功立业，拜将入相，另一方面更要尽量保全自身，以固荣宠，其中自有诸多的学问和策略。"
   }
  },
  {
@@ -6147,7 +6541,8 @@
    "author": [
     "杨慎"
    ],
-   "card_subtitle": "杨慎 / 2010 / 黄山书社"
+   "card_subtitle": "杨慎 / 2010 / 黄山书社",
+   "intro": "《韬晦书(最具功效的学问)》讲述的韬晦术是中国历代智谋人士的枕箱秘笈，是他们求生存、谋发迹的法宝。尽管人们对它心悦诚服，细加揣摩，并在政治争斗、官场角逐以及日常生活中不断运用，却没有人把它付诸笔端，写成一部专著，大有“君子远庖厨”的意味。《韬晦书(最具功效的学问)》是因为封建历史中讲究的是“代圣人立言”，韬晦术因此有了"
   }
  },
  {
@@ -6162,7 +6557,8 @@
    "author": [
     "[以色列] 尤瓦尔·赫拉利"
    ],
-   "card_subtitle": "[以色列] 尤瓦尔·赫拉利 / 2014 / 中信出版社"
+   "card_subtitle": "[以色列] 尤瓦尔·赫拉利 / 2014 / 中信出版社",
+   "intro": "十万年前，地球上至少有六种不同的人 但今日，世界舞台为什么只剩下了我们自己？ 从只能啃食虎狼吃剩的残骨的猿人，到跃居食物链顶端的智人， 从雪维洞穴壁上的原始人手印，到阿姆斯壮踩上月球的脚印， 从认知革命、农业革命，到科学革命、生物科技革命， 我们如何登上世界舞台成为万物之灵的？ 从公元前1776年的《汉摩拉比法典》，到"
   }
  },
  {
@@ -6177,7 +6573,8 @@
    "author": [
     "吴晓波"
    ],
-   "card_subtitle": "吴晓波 / 2015 / 浙江大学出版社"
+   "card_subtitle": "吴晓波 / 2015 / 浙江大学出版社",
+   "intro": "【内容简介】 “原来生命从头到尾都是一场浪费，你需要判断的仅仅在于，这次浪费是否是美好的。” 本书收录了吴晓波近年散文作品60余篇，不同于商业作品的理性客观，散文中有他为人父的舐犊情深，有与故人相交的依稀往事，有身为知识分子的冷眼世情，有浸淫商业世界几十载的犀利勾画。时 光有味，岁月留声，每一篇都是最诚挚的表达。 【编"
   }
  },
  {
@@ -6192,7 +6589,8 @@
    "author": [
     "陈嘉映"
    ],
-   "card_subtitle": "陈嘉映 / 2015 / 上海文艺出版社"
+   "card_subtitle": "陈嘉映 / 2015 / 上海文艺出版社",
+   "intro": "本书探讨伦理学中的几个论题。读过几本书的人知道，天下的道理差不多早都被前人讲过。其中有些，我有自己的体会、思考，尝试用当代中国普通读者比较易懂的方式把这些道理重新讲述；有些，前人好像讲得不太对不太好，我尝试讲得更好些。也许没做到——我一直对自己期望不高，更希望的倒是有几个读者能与作者一样，感到诚实的思考实是人生一大乐事"
   }
  },
  {
@@ -6207,7 +6605,8 @@
    "author": [
     "费孝通"
    ],
-   "card_subtitle": "费孝通 / 2006 / 上海人民出版社"
+   "card_subtitle": "费孝通 / 2006 / 上海人民出版社",
+   "intro": "著名社会学家费孝通教授，一生行行重行行，实地调查和考察总结中国农村经济发展的各种模式，写下了诸多不朽篇章。本书推出的是学界共认的中国乡土社会传统文化和社会结构理论研究的代表作《乡土中国》、《生育制度》、《乡土重建》和《皇权与绅权》四篇著作，可供社会学工作或教学、研究者参考。"
   }
  },
  {
@@ -6223,7 +6622,8 @@
     "（清）金圣叹 著",
     "陆林 辑校整理"
    ],
-   "card_subtitle": "（清）金圣叹 著 陆林 辑校整理 / 2008 / 凤凰出版社"
+   "card_subtitle": "（清）金圣叹 著 陆林 辑校整理 / 2008 / 凤凰出版社",
+   "intro": "金圣叹（1608—1661），名采，字若采；又名人瑞，号圣叹；别号唱经子，或称唱经先生，又号大易学人、涅槃学人；室名沉吟楼，堂号唱经堂。苏州府长洲县（今江苏苏州）人。生而颖异，负有才名，性喜批书，愤世嫉俗，因参与轰动一时的苏州“哭庙案”，惨遭朝廷斩首。他倾力批点的“六才子书” 《庄子》、《离骚》、《史记》、杜诗、《水浒"
   }
  },
  {
@@ -6238,7 +6638,8 @@
    "author": [
     "[日]斋藤孝"
    ],
-   "card_subtitle": "[日]斋藤孝 / 2016 / 江西人民出版社"
+   "card_subtitle": "[日]斋藤孝 / 2016 / 江西人民出版社",
+   "intro": "好方法比努力更重要 从个性出发 找到学习的制胜关键 ................... ※编辑推荐※ 日本教育学教授、学习问题专家斋藤孝认为，要想找到适合的学习方法，就要先从了解自己的个性下手。在本书中，他萃取了16个名人的读书学习技巧精华，分篇整理，提供了包罗万象的学习方法。容易找借口的人就要学学斯蒂芬‧金 的“"
   }
  },
  {
@@ -6253,7 +6654,8 @@
    "author": [
     "艾伦·蒙罗 等著"
    ],
-   "card_subtitle": "艾伦·蒙罗 等著 / 2016 / 北京联合出版公司"
+   "card_subtitle": "艾伦·蒙罗 等著 / 2016 / 北京联合出版公司",
+   "intro": "演讲是一项综合的社会技能，包括人际沟通、语言组织、引导说服、批判思维、资料整合、当众表达、听辨反馈等多项能力。哪怕你在练习演讲的过程中只掌握了其中一部分技巧，都会让你的生活和工作发生改变。 《演讲的基本》这本美国170多所大学采用的演讲教材，从基本开始，逐项引导读者学习上述的各项能力。同时强调了口语技巧、互联网思维和批"
   }
  },
  {
@@ -6268,7 +6670,8 @@
    "author": [
     "[美] 芭芭拉·安吉丽思"
    ],
-   "card_subtitle": "[美] 芭芭拉·安吉丽思 / 2016 / 北京日报出版社·阳光博客"
+   "card_subtitle": "[美] 芭芭拉·安吉丽思 / 2016 / 北京日报出版社·阳光博客",
+   "intro": "“这大概就是我所能写出来的最重要的一本书了，它与我息息相关，它源于我自己的那些重要的旅途。”——芭芭拉•安吉丽思 《内在革命》自诞生之初就拥有强大的力量和坚决的声音，呼吁人们聆听它。在《活在当下》《爱是一切的答案》等作品中，芭芭拉以心灵导师的身份畅谈生命的真谛，而在《内在革命》中，芭芭拉则完全敞开自我，分享与自己息息相"
   }
  },
  {
@@ -6283,7 +6686,8 @@
    "author": [
     "曲黎敏"
    ],
-   "card_subtitle": "曲黎敏 / 2016 / 江苏凤凰文艺出版社"
+   "card_subtitle": "曲黎敏 / 2016 / 江苏凤凰文艺出版社",
+   "intro": "曲黎敏对话中国最早的一部诗歌总集——《诗经》，解读《诗经》的起源及意义，领略读诗的八大益处，对爱情、婚姻、男女、结婚、归宁、剩女、怨妇、孤独、命运等诸多人生主题进行深刻的思考和诗意的表达，带领人们再次感受《诗经》里古朴热诚的精神力量，在《诗经》里寻找解决心灵之痛的良方。"
   }
  },
  {
@@ -6298,7 +6702,8 @@
    "author": [
     "[美] 路易斯·贾内梯"
    ],
-   "card_subtitle": "[美] 路易斯·贾内梯 / 2007 / 世界图书出版公司"
+   "card_subtitle": "[美] 路易斯·贾内梯 / 2007 / 世界图书出版公司",
+   "intro": "《认识电影》作为电影入门书中的经典之作，用深入浅出的笔触，告诉我们影视传播的手法，并逐项解析其复杂的语言系统与要素。问世几十年以来，此书始终是世界各地影视从业人员和主流专业院校的必备之选，更是电影爱好者不可或缺的手边书。 这本书从电影理论的典型视角出发，简明扼要地评论了电影艺术的方方面面。书中提及的影片包罗万象，组成了"
   }
  },
  {
@@ -6314,7 +6719,8 @@
     "[美] 理查德·格里格",
     "菲利普·津巴多"
    ],
-   "card_subtitle": "[美] 理查德·格里格 菲利普·津巴多 / 2003 / 人民邮电出版社"
+   "card_subtitle": "[美] 理查德·格里格 菲利普·津巴多 / 2003 / 人民邮电出版社",
+   "intro": "《心理学与生活》是美国斯坦福大学多年来使用的教材，也是在美国许多大学里推广使用的经典教材，被ETS推荐为GRE心理学专项考试的主要参考用书，还是被许多国家大学的“普通心理学”课程选用的教材。这本教科书写作流畅，通俗易懂，深入生活，把心理学理论与知识联系人们的日常生活与工作，使它同样也成为一般大众了解心理学与自己的极好读"
   }
  },
  {
@@ -6331,7 +6737,8 @@
     "朱迪丝·格蒂斯(Judith Getis)",
     "杰尔姆·D·费尔曼(Jerome D.Fellmann)"
    ],
-   "card_subtitle": "[美]阿瑟·格蒂斯(Arthur Getis) 朱迪丝·格蒂斯(Judith Getis) 杰尔姆·D·费尔曼(Jerome D.Fellmann) / 2013 / 世界图书出版公司"
+   "card_subtitle": "[美]阿瑟·格蒂斯(Arthur Getis) 朱迪丝·格蒂斯(Judith Getis) 杰尔姆·D·费尔曼(Jerome D.Fellmann) / 2013 / 世界图书出版公司",
+   "intro": "◎城市污染物为何久聚不散？ ◎环境中的微小毒素会被食物链逐级放大？ ◎地理条件造就了哪些独特饮食文化？ ※完善自我，掌握新的洞察力，地理学视角看世界 ※知灾防灾：了解地震、暴雨如何形成，才能做好应对的准备 ※新闻时事：发掘热点话题的地理特点，综合分析时政问题 ※历史变迁 ：以地理学知识审视环境与气候变化对历史影响 ※大"
   }
  },
  {
@@ -6346,7 +6753,8 @@
    "author": [
     "李博"
    ],
-   "card_subtitle": "李博 / 2016 / 江苏凤凰科学技术出版社"
+   "card_subtitle": "李博 / 2016 / 江苏凤凰科学技术出版社",
+   "intro": "NO.1为什么这段时间我老是没胃口，好不容易饿了，才吃了一点儿又吃不下了？ NO.2为什么我经常有一种如同一团火在胸中，或喝了一勺醋留在食管里的感觉？ NO.3为什么我总是感觉胀气，肚子里仿佛有“真气”在四处逃窜？ 如果你有以上症状的任何一条，说明你的肠胃出问题了！ 肠胃问题不是小问题！肠胃好，身体能充分吸收食物中的营"
   }
  },
  {
@@ -6361,7 +6769,8 @@
    "author": [
     "[美]斯蒂芬·P·罗宾斯（Stephen P.Robbins）"
    ],
-   "card_subtitle": "[美]斯蒂芬·P·罗宾斯（Stephen P.Robbins） / 2016 / 北京联合出版公司"
+   "card_subtitle": "[美]斯蒂芬·P·罗宾斯（Stephen P.Robbins） / 2016 / 北京联合出版公司",
+   "intro": "管理学、组织行为学巨擘 畅销书作者罗宾斯新作 ................... ※编辑推荐※ 我们的人生是由一个个决定所构成的，所以“做决定”可以称得上是生存的必备技能。作者用轻松易懂的语言分析日常生活中的常见案例，告诉我们如何避开雷区、做出决定。 本书总结了千余篇决策学的相关研究，针对不同读者的个性特点给出12"
   }
  },
  {
@@ -6376,7 +6785,8 @@
    "author": [
     "林清玄"
    ],
-   "card_subtitle": "林清玄 / 2016 / 长江文艺出版社"
+   "card_subtitle": "林清玄 / 2016 / 长江文艺出版社",
+   "intro": "心所要的，不是足够多，是足够欢喜。 本书围绕“欢喜心”，集结林清玄备受好评的经典作品53篇。在清雅文字和禅意插图的引领中，重探生活原味，启发心灵的敏锐。 欢喜心是敢于超越自我，虽在尘网中生活，但永远不忘想飞的心，不忘飞翔的姿势； 欢喜心是坦然承担此刻，生活不在别处，当下的每一刻都活得饱满、有力量，自己亦是风景； 欢喜心"
   }
  },
  {
@@ -6391,7 +6801,8 @@
    "author": [
     "毛姆"
    ],
-   "card_subtitle": "毛姆 / 2016 / 万卷出版公司"
+   "card_subtitle": "毛姆 / 2016 / 万卷出版公司",
+   "intro": "英国小说家毛姆是一位说故事的圣手。他的小说机智、幽默，不时流露出对某些社会现象的讥讽。 《月亮和六便士》：一意孤行的执迷者、凶狠蛮横的暴徒、不容于世人的男人、只为艺术燃烧的灵魂……这些角色融于一人，他就是查尔斯·斯特里克兰。翻开它，你会触摸一个狂热天才的传奇人生。或许，这样的故事，也曾走进过你的梦。 本书的情节以法国后"
   }
  },
  {
@@ -6406,7 +6817,8 @@
    "author": [
     "[日]矢岛美由希"
    ],
-   "card_subtitle": "[日]矢岛美由希 / 2016 / 江西人民出版社"
+   "card_subtitle": "[日]矢岛美由希 / 2016 / 江西人民出版社",
+   "intro": "让想法清晰到不可思议的思维整理术 ◎ 与人交流、撰写文案， 思维导图是最强沟通工具 ◎ 应对紧急情况， 思维导图是让人安心的手册 ◎ 学习充电， 思维导图是加深理解、记忆力倍增的法宝 ◎ 外出游玩， 思维导图是完美的旅游攻略 ◎ 制定行动计划，思维导图是比手账更值得信赖 的得力助手 .................."
   }
  },
  {
@@ -6421,7 +6833,8 @@
    "author": [
     "[日] 奥野宣之"
    ],
-   "card_subtitle": "[日] 奥野宣之 / 2016 / 江西人民出版社"
+   "card_subtitle": "[日] 奥野宣之 / 2016 / 江西人民出版社",
+   "intro": "做好一本笔记，牢记每本书的精华 ................... ※编辑推荐※ 你会做笔记吗？你的笔记有章法可循吗？你怎样记，决定你记得怎样。《如何有效阅读一本书》会教你如何用一本笔记将书中的精华用最高效的方式整理记录下来，只有记得好，才能记得牢！ 不止笔记，从选书到购书，到笔记的分类检索与文具的巧妙利用，读书的"
   }
  },
  {
@@ -6436,7 +6849,8 @@
    "author": [
     "[英]尼基·斯坦顿"
    ],
-   "card_subtitle": "[英]尼基·斯坦顿 / 2015 / 北京联合出版公司"
+   "card_subtitle": "[英]尼基·斯坦顿 / 2015 / 北京联合出版公司",
+   "intro": "畅销英国三十余年，修订五次的沟通全技巧 资深管理培训师多年实践经验总结 教你用最恰当的沟通方式达到预期效果 ................... ※编辑推荐※ ★ 在人际交往日益密切的今天，你是否曾认真考虑过：这是最好的沟通方式吗？这是我想达到的效果吗？这真是我想说的话吗？在这个快速变迁的时代，《沟通圣经》将带你应对"
   }
  },
  {
@@ -6451,7 +6865,8 @@
    "author": [
     "刘力红"
    ],
-   "card_subtitle": "刘力红 / 2003 / 广西师范大学出版社"
+   "card_subtitle": "刘力红 / 2003 / 广西师范大学出版社",
+   "intro": "伤寒，是我们讨论的这部书的核心，有关它的涵义我们应该很清楚。伤寒这个概念，在《素问・热论》里有很明确的定义：“今夫热病者，皆伤寒之类也。”这个定义说明了伤寒的一个非常显著的特征，那就是发热的特征。凡是属于发热性的疾病，或者说凡是具有发热特征的疾病都属于伤寒的范畴.《内经》对伤寒的这个定义，是从最基本的点上去定义的，但是"
   }
  },
  {
@@ -6466,7 +6881,8 @@
    "author": [
     "熊春锦"
    ],
-   "card_subtitle": "熊春锦 / 2008年12月 / 团结出版社"
+   "card_subtitle": "熊春锦 / 2008年12月 / 团结出版社",
+   "intro": "老子提出的“人法地”，就是要效法地球母亲的慈爱、无私、宽恕、奉献的精神品格；就是人类要效法地球母亲的三元场性，修身构建上德无私的品格，获得地球母亲的无形乳汁——这个乳汁就是大地之气的能量，升华自己的精神灵魂。 ——作者封面寄语"
   }
  },
  {
@@ -6481,7 +6897,8 @@
    "author": [
     "熊春锦"
    ],
-   "card_subtitle": "熊春锦 / 2009.5 / 团结出版社"
+   "card_subtitle": "熊春锦 / 2009.5 / 团结出版社",
+   "intro": "一部蕴蓄和修订了18年的人体生命科学力作《道医学》已由团结出版社出版。 诞生于黄老学说的道医学，在2500年前已经形成了非常完整的医学系统，它是中国传统医学领域的重要组成部分。《道医学》极大地沿伸和丰富了中医理论，将为中医的现代发展提供坚实的道学理论基础，起到扶正、固本、强基的强大作用。因为它直接扎根于中华道德根文化，"
   }
  },
  {
@@ -6496,7 +6913,8 @@
    "author": [
     "熊逸"
    ],
-   "card_subtitle": "熊逸 / 2014 / 江苏文艺出版社"
+   "card_subtitle": "熊逸 / 2014 / 江苏文艺出版社",
+   "intro": "1. 关注思想家在各种流行的社会观念和社会思潮中所扮演的角色。 2. 探讨古人对正义问题的纷纭复杂的或清晰、或模糊的认识。 3. 正义问题在抽象思辨中的逻辑终点及其在古代社会里的复杂呈现。 4. 延续了对自洽性正义规则的否定，揭示在古人的观念里其实已经具备这样的否定精神。 5. 探讨古人所面临的伦理上的两难困境。 亲情"
   }
  },
  {
@@ -6511,7 +6929,8 @@
    "author": [
     "熊逸"
    ],
-   "card_subtitle": "熊逸 / 2010 / 山西人民出版社"
+   "card_subtitle": "熊逸 / 2010 / 山西人民出版社",
+   "intro": "《中国思想地图:老子》是青年学者熊逸“站”着读《老子》，力图“理解”而不是“颂扬”、“懂”得而不是“悟”透《老子》的一部力作，也是作者清理传统文化、梳理中国思想电的一次尝试，从“老子”开始，这一系列还将陆续推出“庄子”、“苟子”，等等。 全书以大无畏的勇气、扎实的学术功底和严密的逻辑推理，对《老子》一书的一切可疑之处，"
   }
  },
  {
@@ -6526,7 +6945,8 @@
    "author": [
     "熊逸"
    ],
-   "card_subtitle": "熊逸 / 2012 / 湖南文艺出版社"
+   "card_subtitle": "熊逸 / 2012 / 湖南文艺出版社",
+   "intro": "贪欲、暴力、腐败……谁偷走了我们的正义？ 这是一部通过纷杂的案例和严密的逻辑，探讨何谓正义、如何实现正义及正义从何起源的通俗哲学作品。 全书围绕正义话题，从不同侧面阐述：要幸福还是要公正，何谓正义，自由意志的两难，原罪的两难，康德的失误，伟大的嫉妒心……用通俗生动甚至带有文学意味的语言，讨论我们稍微陌生但是生活中须臾不"
   }
  },
  {
@@ -6541,7 +6961,8 @@
    "author": [
     "熊逸"
    ],
-   "card_subtitle": "熊逸 / 2009.1 / 广西师范大学出版社"
+   "card_subtitle": "熊逸 / 2009.1 / 广西师范大学出版社",
+   "intro": "作者力求从春秋的二百多年中的第一年隐公元年入手，配合《左传》《公羊传》《穀梁传》以及后世学者对《春秋》的形形色色的解读中，阐释圣人的微言大义。然而，究竟什么是圣人的本意？究竟什么是真正的“春秋大义”？历代的解读都是与解读者的立场、历史背景、生存环境息息相关。可以说，这部以隐公元年为评述对象而阐发的“春秋大义”，是一部见"
   }
  },
  {
@@ -6556,7 +6977,8 @@
    "author": [
     "熊逸"
    ],
-   "card_subtitle": "熊逸 / 2007 / 陕西师范大学出版社"
+   "card_subtitle": "熊逸 / 2007 / 陕西师范大学出版社",
+   "intro": "《春秋大义:中国传统语境下的皇权与学术》的构架，以上千年的纵深探究历史，不但从中国文化中寻根溯源，还兼涉了西方人类学、宗教学、社会学、心理学，与过去强调“中华文化”的优点与特色不同，作者的着力点在发掘人类文化本源的共同之处，演变的结果和过程或许不同，但蒙昧初期的人类，却拥有几乎共同的规范。视野宽了，结论自然出现，如同在"
   }
  },
  {
@@ -6573,7 +6995,8 @@
     "Oren Patashnik",
     "Donald E.Knuth"
    ],
-   "card_subtitle": "Ronald L.Graham Oren Patashnik Donald E.Knuth / 2013 / 人民邮电出版社"
+   "card_subtitle": "Ronald L.Graham Oren Patashnik Donald E.Knuth / 2013 / 人民邮电出版社",
+   "intro": "本书介绍了计算机的数学基础，内容涉及求和、取整函数、数论、二项式系数、特殊数、母函数（发生函数）、离散概率、渐近等等，面向从事计算机科学、计算数学、计算技术诸方面工作的人员，以及高等院校相关专业的师生。"
   }
  },
  {
@@ -6589,7 +7012,8 @@
     "(英)弗里德利希・冯・哈耶克",
     "[英国] 哈耶克"
    ],
-   "card_subtitle": "(英)弗里德利希・冯・哈耶克 [英国] 哈耶克 / 1997 / 生活·读书·新知三联书店"
+   "card_subtitle": "(英)弗里德利希・冯・哈耶克 [英国] 哈耶克 / 1997 / 生活·读书·新知三联书店",
+   "intro": "本书是自由主义思潮的最重要的经典之一。作者从自由的概念出发，探讨了自由同社会伦理的多维度的关系，从而论证了自由在社会实践当中的价值所在。自由同法律的关系问题是作者给予深切关注的问题。由此，作者对于宪政制度有着很中肯的评价。在本书的第三部分，作者更就福利国家的自由问题进行了有益的探讨。本书曾经被席殊好书俱乐部评为98年度"
   }
  },
  {
@@ -6604,7 +7028,8 @@
    "author": [
     "[美] 侯世达"
    ],
-   "card_subtitle": "[美] 侯世达 / 1997 / 商务印书馆"
+   "card_subtitle": "[美] 侯世达 / 1997 / 商务印书馆",
+   "intro": "集异璧－GEB，是数学家哥德尔、版画家艾舍尔、音乐家巴赫三个名字的前缀。《哥德尔、艾舍尔、巴赫书：集异璧之大成》是在英语世界中有极高评价的科普著作，曾获得普利策非小说奖。它通过对哥德尔的数理逻辑，艾舍尔的版画和巴赫的音乐三者的综合阐述，引人入胜地介绍了数理逻辑 学、可计算理 论、人工智能学、语言学、遗传学、音乐、绘画的"
   }
  },
  {
@@ -6619,7 +7044,8 @@
    "author": [
     "[美] 范 K.撒普"
    ],
-   "card_subtitle": "[美] 范 K.撒普 / 2008 / 机械工业出版社"
+   "card_subtitle": "[美] 范 K.撒普 / 2008 / 机械工业出版社",
+   "intro": "《通向财务自由之路》是一本十分适合投资者的书，它具有极好的系统性，完整地介绍了投资，有助于读者成为一个成熟的投资者，主动驾驭自己的财富。很多人都希望获取战胜股市的秘诀，从此一劳永逸。但是本书在考察了交易实战之后，发现条条大路通罗马：长期趋势跟踪、基础分析、价值投资、波段交易、价差、套利、周期……无论是交易者还是投资者，"
   }
  },
  {
@@ -6635,7 +7061,8 @@
     "刘向",
     "宋韬 （译注）"
    ],
-   "card_subtitle": "刘向 宋韬 （译注） / 2003 / 山西古籍出版社"
+   "card_subtitle": "刘向 宋韬 （译注） / 2003 / 山西古籍出版社",
+   "intro": "《战国策》简称《国策》。相传原系战国时期各国史官或策士辑录，有《国策》、《国事》《事语》、《短长》、《长书》等不同名称。 这部书主要记载当时谋臣、策士游说各国或互相辩论时所提出的政治主张和斗争策略。它反映了战国时期各个国家、各个集团之间尖锐复杂的矛盾和斗争，文字生动流畅，是研究战国历史的重要材料。 《战国策》是彪炳千秋"
   }
  },
  {
@@ -6652,7 +7079,8 @@
     "刘力红 主编",
     "李可 主校"
    ],
-   "card_subtitle": "彭子益 刘力红 主编 李可 主校 / 2007 / 中国中医药出版社"
+   "card_subtitle": "彭子益 刘力红 主编 李可 主校 / 2007 / 中国中医药出版社",
+   "intro": "为什么著名老中医李可先生，经半个世纪苦苦搜求，寻找到并亲自主校《圆运动的古中医学》这本“中医秘籍”? 李可老中医认为：该书作者、清末民初的中医学家彭子益，是“中医复兴之父”，是继医圣张仲景之后第二位医中圣人。 中国的古中医学派，必将逐一攻克世界十大医学难题中之心、肺、肾三衰，肿瘤等奇难重危急症，为全人类的健康长寿作出重"
   }
  },
  {
@@ -6667,7 +7095,8 @@
    "author": [
     "[美] 戴维·迈尔斯"
    ],
-   "card_subtitle": "[美] 戴维·迈尔斯 / 2006 / 人民邮电出版社"
+   "card_subtitle": "[美] 戴维·迈尔斯 / 2006 / 人民邮电出版社",
+   "intro": "《社会心理学》这本书被美国700多所大学或学院的心理系所采用，是这一领域的主导教材，已经成为评价其他教材的标准。 这本书将基础研究与实践应用完美地结合在一起，以富有逻辑性的组织结构引领学生了解人们是如何思索、影响他人并与他人建立联系的。是人们了解自身、了解社会、了解自己与社会之间关系的最佳的指导性书籍。"
   }
  },
  {
@@ -6682,7 +7111,8 @@
    "author": [
     "黄元吉"
    ],
-   "card_subtitle": "黄元吉 / 1996 / 陕西人民出版社"
+   "card_subtitle": "黄元吉 / 1996 / 陕西人民出版社",
+   "intro": "《道德經》，又稱《道德真經》、《老子》、《五千言》、《老子五千文》，是中國古代先秦諸子分家前的一部著作，為其時諸子所共仰，傳說是春秋時期的老子李耳所撰寫，是道家哲學思想的重要來源，道德經分上下兩篇，原文上篇《德經》、下篇《道經》，不分章，後改為《道經》37章在前，第38章之後為《德經》，並分為81章，是中國歷史上首部完"
   }
  },
  {
@@ -6697,7 +7127,8 @@
    "author": [
     "[美]斯塔夫里阿诺斯"
    ],
-   "card_subtitle": "[美]斯塔夫里阿诺斯 / 2006 / 北京大学出版社"
+   "card_subtitle": "[美]斯塔夫里阿诺斯 / 2006 / 北京大学出版社",
+   "intro": "本书分八个部分，四十四个章节，主要讲述了世界历史的进化，世界文明的发展及其对现代社会的影响。作者着眼于全球，侧重于那些有影响的、促进历史发展的历史事件，其中包括原始社会、欧亚大陆的古代文明、欧亚大陆的原始文明、欧亚以外的世界、地区分割后的世界、西方世界的崛起、西方人统治的世界、西方的衰落与成功等八个主要的部分。重点突出"
   }
  },
  {
@@ -6712,7 +7143,8 @@
    "author": [
     "[美]斯塔夫里阿诺斯"
    ],
-   "card_subtitle": "[美]斯塔夫里阿诺斯 / 2006 / 北京大学出版社"
+   "card_subtitle": "[美]斯塔夫里阿诺斯 / 2006 / 北京大学出版社",
+   "intro": "本书分八个部分，四十四个章节，主要讲述了世界历史的进化，世界文明的发展及其对现代社会的影响。作者着眼于全球，侧重于那些有影响的、促进历史发展的历史事件，其中包括原始社会、欧亚大陆的古代文明、欧亚大陆的原始文明、欧亚以外的世界、地区分割后的世界、西方世界的崛起、西方人统治的世界、西方的衰落与成功等八个主要的部分。重点突出"
   }
  },
  {
@@ -6729,7 +7161,8 @@
    "author": [
     "[日] 梦野久作"
    ],
-   "card_subtitle": "[日] 梦野久作 / 2009 / 新星出版社"
+   "card_subtitle": "[日] 梦野久作 / 2009 / 新星出版社",
+   "intro": "1926年11月20日，住院在九州帝国大学精神病科的第七号病房楼的某一呆子青年，突然随着病房中的挂钟的“嘀嗒嘀嗒声”的节奏而恢复了意识。不过，他自己的姓名和经历一切都回想不起来。然而从邻近的病房中传来了一位少女的悲痛喊叫声“哥，哥哥——是我——我是哥哥的未婚妻，你想起来了吗？”据说有位住在九州帝国大学精神病院的患者——"
   }
  },
  {
@@ -6744,7 +7177,8 @@
    "author": [
     "斯蒂芬·吉利根"
    ],
-   "card_subtitle": "斯蒂芬·吉利根 / 2007 / 世界图书出版公司"
+   "card_subtitle": "斯蒂芬·吉利根 / 2007 / 世界图书出版公司",
+   "intro": "本书是艾瑞克森学派催眠的基本原理书——阐述根本准则和基本技术。它是实践理念的宝藏，给了治疗师要提问的具体问题，也给了要寻求的总提治疗理念。它主要是为治疗师而写，但其他健康专业人士也能从中受益，本书的目的是为读者提供一种治疗师如何通过与来访者合作来解决问题的感觉。书中具体包括了：艾瑞克森的催眠理论、艾瑞克森学派催眠治疗的"
   }
  },
  {
@@ -6759,7 +7193,8 @@
    "author": [
     "[美] 亨利 M. 罗伯特"
    ],
-   "card_subtitle": "[美] 亨利 M. 罗伯特 / 2008年1月 / 格致出版社"
+   "card_subtitle": "[美] 亨利 M. 罗伯特 / 2008年1月 / 格致出版社",
+   "intro": "美国人崇尚自由，但美国人对待开会却是严肃认真的，美国人是会少规矩多。说到开会的规矩，世界上恐怕没有人比得上美国人的规矩大了。他们有一本厚厚的开会规则——《罗伯特议事规则》（RobertsRulesofOrder）。这在世界上是独一无二的。这部由亨利·马丁·罗伯特撰写的《议事规则袖珍手册》（Pocket Manual "
   }
  },
  {
@@ -6775,7 +7210,8 @@
     "黄寿祺",
     "张善文"
    ],
-   "card_subtitle": "黄寿祺 张善文 / 2010 / 上海古籍出版社"
+   "card_subtitle": "黄寿祺 张善文 / 2010 / 上海古籍出版社",
+   "intro": "《周易》冠居经“群经”之首，是我国现存最早的哲学著作，文约义丰，包容广阔，历来传习不绝，也极能引起当代广大读者探究的兴味。本书作者是现代易学大家，与本社推出的其他《周易》研究或注释著作略有不同，本书以“详细”见长，对卦辞、爻辞、彖传、象传等逐句详加注释，翻译成现代汉语，并且作深入而明白的讲解，每卦还有系统的总论，全书前"
   }
  },
  {
@@ -6790,7 +7226,8 @@
    "author": [
     "王洪图编"
    ],
-   "card_subtitle": "王洪图编 / 2002 / 人民卫生出版社"
+   "card_subtitle": "王洪图编 / 2002 / 人民卫生出版社",
+   "intro": "全书分为上、中、下三篇，上篇概论，介绍有关《黄帝内经》的性质、成书、流传及其学术体系；中篇经文选读，从《内经》中精选出理论价值和临床意义突出的经文40余篇、段等内容。"
   }
  }
 ]

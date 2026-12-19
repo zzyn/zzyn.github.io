@@ -6,8 +6,8 @@ const steps = await getJourney();
 ---
 {steps.length > 0 && (
   <ol class="exp">
-    {steps.map(({ data: s }) => (
-      <li class="exp__row">
+    {steps.map(({ id, data: s }) => (
+      <li class="exp__row" id={`j-${id}`}>
         <span class="exp__what">
           <strong>{s.title}</strong>{s.role && <> — {s.role}</>}{(s.city.en || s.city.zh) && <> · <T text={s.city} /></>}
         </span>

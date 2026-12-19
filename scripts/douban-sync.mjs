@@ -44,6 +44,8 @@ const slim = (it) => ({
     url: it.subject.url,
     author: it.subject.author ?? [],
     card_subtitle: it.subject.card_subtitle ?? '',
+    // the opening of the publisher's blurb: enough to sort it into a topic and find it again
+    intro: String(it.subject.intro ?? '').replace(/\s+/g, ' ').trim().slice(0, 160),
   },
 });
 

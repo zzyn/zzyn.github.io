@@ -12,6 +12,23 @@ const bilingual = (label: string, multiline = false) =>
     { label, layout: [6, 6] },
   );
 
+// row on the asks page's materials map; "auto" lets the site guess from the text
+const topic = fields.select({
+  label: 'Topic',
+  description: 'Row on the asks page map. Auto guesses from the text.',
+  options: [
+    { label: 'Auto', value: '' },
+    { label: 'AI', value: 'ai' },
+    { label: 'Engineering', value: 'eng' },
+    { label: 'Business & growth', value: 'biz' },
+    { label: 'Dao & the arts', value: 'dao' },
+    { label: 'Mind & life', value: 'mind' },
+    { label: 'History & letters', value: 'hist' },
+    { label: 'Other', value: 'other' },
+  ],
+  defaultValue: '',
+});
+
 export default config({
   storage: { kind: 'local' },
   ui: {
@@ -110,6 +127,7 @@ export default config({
         tags: fields.array(fields.text({ label: 'Tag' }), { label: 'Tags', itemLabel: (p) => p.value }),
         year: fields.integer({ label: 'Year' }),
         order: fields.integer({ label: 'Order', description: 'Lower comes first.', defaultValue: 100 }),
+        topic,
       },
     }),
     writings: collection({
@@ -126,6 +144,7 @@ export default config({
         url: fields.url({ label: 'External link', description: 'If this piece lives elsewhere (Substack, Medium…), link it here and leave the body empty.' }),
         source: fields.text({ label: 'Source', description: 'e.g. substack, medium' }),
         draft: fields.checkbox({ label: 'Draft', defaultValue: false }),
+        topic,
         content: fields.markdoc({
           label: 'Body',
           extension: 'md',
@@ -146,6 +165,7 @@ export default config({
         start: fields.integer({ label: 'Start year' }),
         end: fields.integer({ label: 'End year', description: 'Leave empty if this is current.' }),
         description: fields.text({ label: 'Description', multiline: true }),
+        topic,
       },
     }),
     recs: collection({
@@ -169,6 +189,7 @@ export default config({
         by: fields.text({ label: 'Channel / UP主' }),
         note: fields.text({ label: 'Why I recommend it', multiline: true }),
         date: fields.date({ label: 'Added on', description: 'Newest first.' }),
+        topic,
       },
     }),
   },

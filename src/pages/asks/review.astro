@@ -17,7 +17,10 @@ import { site } from '../../site.config';
         <button type="button" data-filter="hidden">hidden</button>
         <button type="button" data-filter="all">all</button>
       </div>
-      <button type="button" class="review__logout" data-review-logout>lock</button>
+      <span class="review__tools">
+        <button type="button" class="review__reindex" data-review-reindex title="Embed new or changed materials into the search index now (also runs hourly)">reindex</button>
+        <button type="button" class="review__logout" data-review-logout>lock</button>
+      </span>
     </div>
     <p class="review__msg" data-review-msg></p>
     <ol class="review__list" data-review-list></ol>
@@ -26,7 +29,7 @@ import { site } from '../../site.config';
 
 <script>
   import { renderMarkdown, escapeHtml } from '../../lib/markdown';
-  type Ask = { id: string; question: string; answer: string; lang: string; status: string; created_at: string };
+  type Ask = { id: string; question: string; answer: string; lang: string; status: string; created_at: string; cites?: string };
   const KEY = 'asks-admin-token';
 
   function setup() {
@@ -49,7 +52,25 @@ import { site } from '../../site.config';
     function render() {
       const shown = asks.filter((a) => filter === 'all' || a.status === filter);
       const counts = (s: string) => asks.filter((a) => a.status === s).length;
-      root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+      // reindex: repeat until everything is embedded (each run handles a few hundred)
+    $<HTMLButtonElement>('[data-review-reindex]').addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.disabled = true;
+      try {
+        for (let round = 1; round <= 12; round++) {
+          msg.textContent = `Indexing… (round ${round})`;
+          const res = await api('/admin/reindex', { method: 'POST' });
+          const r = (await res.json()) as { total?: number; embedded?: number; remaining?: number; removed?: number; error?: string };
+          if (!res.ok) { msg.textContent = `Reindex failed: ${r.error ?? res.status}`; return; }
+          msg.textContent = `Indexed: ${r.total} materials · embedded ${r.embedded} · removed ${r.removed} · ${r.remaining} left`;
+          if (!r.remaining) break;
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
         const f = b.dataset.filter!;
         b.setAttribute('aria-pressed', String(f === filter));
         b.textContent = f === 'all' ? `all ${asks.length}` : `${f} ${counts(f)}`;
@@ -57,7 +78,7 @@ import { site } from '../../site.config';
       msg.textContent = shown.length ? '' : 'Nothing here.';
       list.innerHTML = shown.map((a) => `
         <li class="review__item is-${a.status}" data-id="${escapeHtml(a.id)}">
-          <p class="review__meta">${new Date(a.created_at).toLocaleString()} · ${a.lang} · <b>${a.status}</b></p>
+          <p class="review__meta">${new Date(a.created_at).toLocaleString()} · ${a.lang} · <b>${a.status}</b> · cites ${JSON.parse(a.cites || '[]').length}</p>
           <p class="review__q">${escapeHtml(a.question)}</p>
           <details><summary>answer</summary><div class="prose">${renderMarkdown(a.answer)}</div></details>
           <p class="review__actions">
@@ -94,6 +115,24 @@ import { site } from '../../site.config';
       bar.hidden = true;
       msg.textContent = '';
     });
+    // reindex: repeat until everything is embedded (each run handles a few hundred)
+    $<HTMLButtonElement>('[data-review-reindex]').addEventListener('click', async (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.disabled = true;
+      try {
+        for (let round = 1; round <= 12; round++) {
+          msg.textContent = `Indexing… (round ${round})`;
+          const res = await api('/admin/reindex', { method: 'POST' });
+          const r = (await res.json()) as { total?: number; embedded?: number; remaining?: number; removed?: number; error?: string };
+          if (!res.ok) { msg.textContent = `Reindex failed: ${r.error ?? res.status}`; return; }
+          msg.textContent = `Indexed: ${r.total} materials · embedded ${r.embedded} · removed ${r.removed} · ${r.remaining} left`;
+          if (!r.remaining) break;
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
       b.addEventListener('click', () => { filter = b.dataset.filter!; render(); }),
     );

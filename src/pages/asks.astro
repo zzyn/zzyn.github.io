@@ -4,6 +4,7 @@
 // Backed by the chat worker (POST /ask, GET /asks); see chat-worker/src/index.ts.
 import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
+import MaterialsMap from '../components/MaterialsMap.astro';
 import { site } from '../site.config';
 import { t } from '../i18n';
 
@@ -12,6 +13,8 @@ const config = {
   placeholder: t.askPlaceholder,
   saved: t.askSaved,
   none: t.asksNone,
+  count: { en: '{n} questions answered in public', zh: '已有 {n} 个公开问答' },
+  yours: { en: 'your question', zh: '你的问题' },
   loadError: t.asksLoadError,
   offline: t.chatOffline,
   error: t.chatError,
@@ -40,7 +43,9 @@ const config = {
 
     <p class="asks__ai"><T text={t.askAiNote} /></p>
 
-    <h2 class="asks__heading"><T text={t.asksOthers} /></h2>
+    <MaterialsMap />
+
+    <h2 class="asks__heading" id="all-asks" data-asks-all hidden><T en="All answers" zh="全部问答" /></h2>
     <ol class="asks__list" data-asks-list></ol>
     <p class="asks__empty" data-asks-empty hidden></p>
   </div>

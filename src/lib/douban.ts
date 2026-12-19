@@ -14,6 +14,7 @@ export type Book = {
   stars: number; // my rating, 0–5
   comment: string;
   date: string; // YYYY-MM-DD, when marked
+  intro: string;
   shelf: Shelf;
 };
 
@@ -22,7 +23,7 @@ type Raw = {
   comment?: string;
   create_time?: string;
   rating?: { star_count?: number; value?: number } | null;
-  subject?: { id?: string | number; title?: string; url?: string; cover_url?: string; card_subtitle?: string; author?: string[]; pic?: { normal?: string } };
+  subject?: { id?: string | number; title?: string; url?: string; cover_url?: string; card_subtitle?: string; author?: string[]; intro?: string; pic?: { normal?: string } };
 };
 
 /** "【美】Andrew G. Barto（安德鲁·巴图） 著" → "Andrew G. Barto"; at most two names */
@@ -60,6 +61,7 @@ export function getBooks(): Record<Shelf, Book[]> {
         stars: r.rating?.star_count ?? r.rating?.value ?? 0,
         comment: r.comment ?? '',
         date: (r.create_time ?? '').slice(0, 10),
+        intro: s.intro ?? '',
         shelf,
       };
       const prev = latest.get(book.id);

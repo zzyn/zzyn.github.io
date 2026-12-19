@@ -1,0 +1,64 @@
+---
+// 别人在问什么: how many questions are public, a map of everything the AI can cite (one thin
+// line per book, role, project, writing or video; a row per topic; later to the right), and
+// the latest questions. The materials cited by the highlighted answer light up and are drawn
+// to it. Lines are drawn here at build time; lighting and the question list are client-side
+// (src/lib/asks-client.ts).
+import T from './T.astro';
+import { getMaterials } from '../lib/materials';
+import { TOPICS } from '../lib/topics';
+import { t } from '../i18n';
+
+const materials = await getMaterials();
+const rows = TOPICS.filter((tp) => materials.some((m) => m.topic === tp.id));
+const W = 1000, ROW = 36, PAD = 6, H = rows.length * ROW;
+
+const t0 = Date.UTC(Number(materials[0]?.date.slice(0, 4) ?? 2008), 0, 1);
+const t1 = Date.now();
+const x = (date: string) => +(((Date.parse(date) - t0) / (t1 - t0)) * (W - 40) + 4).toFixed(1); // keep the right edge for the target
+const years: { y: number; left: number }[] = [];
+const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear();
+const step = y1 - y0 > 12 ? 2 : 1;
+for (let y = y1; y >= y0; y -= step) years.push({ y, left: (x(`${y}-01-01`) / W) * 100 });
+
+// per row: one path of short vertical strokes
+const paths = rows.map((r, i) => {
+  const top = i * ROW + PAD, bottom = (i + 1) * ROW - PAD;
+  return materials.filter((m) => m.topic === r.id).map((m) => `M${x(m.date)} ${top}V${bottom}`).join('');
+});
+// what the client needs to light a material: [x, row, title]
+const index = Object.fromEntries(
+  materials.map((m) => [m.id, [x(m.date), rows.findIndex((r) => r.id === m.topic), m.type === 'book' ? `《${m.title}》` : m.title]]),
+);
+const counts = { books: materials.filter((m) => m.type === 'book').length, all: materials.length };
+---
+<section class="others" data-others>
+  <h2 class="others__title"><T text={t.asksOthers} /></h2>
+  <p class="others__count" data-others-count></p>
+
+  <div class="mmap" style={`--rows:${rows.length}`}>
+    <ol class="mmap__labels">
+      {rows.map((r, i) => <li data-row={i}><T en={r.en} zh={r.zh} /></li>)}
+    </ol>
+    <div class="mmap__plot">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        {rows.map((_, i) => <line class="mmap__axis" x1="0" x2={W - 30} y1={i * ROW + ROW / 2} y2={i * ROW + ROW / 2} />)}
+        {paths.map((d) => <path class="mmap__lines" d={d} />)}
+        <g data-lit></g>
+      </svg>
+      <span class="mmap__target" data-target aria-hidden="true"></span>
+      <div class="mmap__years" aria-hidden="true">{years.map((y) => <span style={`left:${y.left}%`}>{y.y}</span>)}</div>
+    </div>
+  </div>
+  <p class="others__caption">
+    <T
+      en={`Each thin line is one piece of material — the ${counts.books.toLocaleString('en-US')} books I've marked on Douban, plus my roles and projects — by topic, newer to the right. The lit ones are what the answer below drew on.`}
+      zh={`每一道细线是一份材料：我在豆瓣上标记的 ${counts.books} 本书，加上我的经历和项目。按主题分行，越往右越新；亮起的是下面这条回答引用的。`}
+    />
+  </p>
+
+  <ol class="others__recent" data-recent></ol>
+  <a class="others__more" href="#all-asks" data-others-more hidden><T en="See the answers they got" zh="看看他们得到的回答" /> <span aria-hidden="true">↓</span></a>
+
+  <script type="application/json" data-mmap set:html={JSON.stringify({ W, ROW, H, index })} />
+</section>
