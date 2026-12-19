@@ -1,16 +1,20 @@
 name: StarWarp
 kind: hackathon
-description: 2026.12.12 AliYun AgentHack Shanghai (Qoder + Elasticsearch) — 2nd place.
-url: https://starwarp-pqjvaujfq39.qoder.zone/
+description: An exoplanet research agent on Elasticsearch 9.4 — ask in plain language, see targets on a 3D star map, and trace every claim to its source. Built at AliYun AgentHack Shanghai (Qoder + Elasticsearch).
+descriptionZh: 基于 Elasticsearch 9.4 的系外行星观测目标研究智能体：用自然语言提问，在 3D 星图上查看候选目标，每条结论都可溯源。阿里云 AgentHack 上海站（Qoder + Elasticsearch）作品。
+award: 2nd place
+awardZh: 第二名
+url: https://github.com/zzyn/hackathon-2026-alibaba-qoder-es9
 links:
   - label: Roadshow
     url: https://starwarp-pqjvaujfq39.qoder.zone/
-    image: /img/projects/starwarp-roadshow.jpg
+    image: /img/projects/starwarp-roadshow.webp
   - label: Demo (Replay)
     url: https://starwarp-pqjvaujfq39.qoder.zone/workbench.html
-    image: /img/projects/starwarp-demo.jpg
-  - label: Code
-    url: https://github.com/zzyn/hackathon-2026-alibaba-qoder-es9
-tags: [Qoder, Elasticsearch]
+    image: /img/projects/starwarp-demo.webp
+note: Roadshow and demo need a Qoder CN sign-in.
+noteZh: Roadshow 与 Demo 需登录 Qoder CN 后访问。
+tags: [AI Agent, Qoder, Elasticsearch]
 year: 2026
+date: 2026-12-12
 order: 1

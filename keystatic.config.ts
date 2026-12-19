@@ -132,7 +132,10 @@ export default config({
           defaultValue: 'side',
         }),
         description: fields.text({ label: 'Description', multiline: true }),
-        url: fields.url({ label: 'Link' }),
+        descriptionZh: fields.text({ label: 'Description · 中文', multiline: true }),
+        award: fields.text({ label: 'Award', description: 'Shown as a badge, e.g. 2nd place.' }),
+        awardZh: fields.text({ label: 'Award · 中文' }),
+        url: fields.url({ label: 'Link', description: 'The project name links here; a GitHub link gets a GitHub mark.' }),
         links: fields.array(
           fields.object({
             label: fields.text({ label: 'Label' }),
@@ -141,8 +144,11 @@ export default config({
           }),
           { label: 'More links', description: 'Extra links shown under the description, e.g. Demo.', itemLabel: (p) => p.fields.label.value },
         ),
+        note: fields.text({ label: 'Note', description: 'Small print under the links, e.g. "Demo needs a Qoder sign-in".' }),
+        noteZh: fields.text({ label: 'Note · 中文' }),
         tags: fields.array(fields.text({ label: 'Tag' }), { label: 'Tags', itemLabel: (p) => p.value }),
         year: fields.integer({ label: 'Year' }),
+        date: fields.date({ label: 'Date', description: 'Exact day (e.g. a hackathon); shown instead of the year.' }),
         order: fields.integer({ label: 'Order', description: 'Lower comes first.', defaultValue: 100 }),
         topic,
       },

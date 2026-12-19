@@ -357,6 +357,11 @@
   a { @include underline-on-hover; }
 }
 .project__desc { margin: .45rem 0 0; color: $ink-2; max-width: 40rem; }
+.project__gh {
+  display: inline-block; vertical-align: .05em; margin-left: .4rem; color: $ink-3;
+  .social-icon { width: .7em; height: .7em; display: block; }
+}
+.project__note { margin: .5rem 0 0; font-size: .82rem; color: $ink-3; }
 .project__links {
   display: flex; gap: 1rem; flex-wrap: wrap; margin: .45rem 0 0; font-size: .9rem;
   a { color: $ink-2; @include underline-on-hover; }

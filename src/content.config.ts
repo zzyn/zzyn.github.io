@@ -45,10 +45,16 @@ const projects = defineCollection({
     name: z.string(),
     kind: z.enum(['focus', 'side', 'hackathon']).default('side'), // which tab on the projects page
     description: z.string().default(''),
+    descriptionZh: z.string().nullish(), // Chinese description; falls back to the English one
+    award: z.string().nullish(), // e.g. 2nd place, shown as a badge
+    awardZh: z.string().nullish(),
+    note: z.string().nullish(), // small print under the links, e.g. needs a sign-in
+    noteZh: z.string().nullish(),
     url: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string(), image: z.string().nullish() })).default([]), // extra links, e.g. Demo; image = preview under public/
     tags: z.array(z.string()).default([]),
     year: z.number().optional(),
+    date: z.coerce.date().optional(), // exact day, shown instead of the year when set
     order: z.number().default(100),
     topic,
   }),

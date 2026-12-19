@@ -4,6 +4,7 @@
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
 import T from '../components/T.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { getProjects } from '../lib/content';
 
 const projects = await getProjects();
@@ -33,9 +34,13 @@ const first = tabs.find((t) => t.items.length)?.id ?? 'focus';
               <span class="project__no">{String(i + 1).padStart(2, '0')}</span>
               <div class="project__main">
                 <h2 class="project__name">
-                  {p.data.url ? <a href={p.data.url} target="_blank" rel="noopener">{p.data.name}</a> : p.data.name}
+                  {p.data.url ? (
+                    <a href={p.data.url} target="_blank" rel="noopener">
+                      {p.data.name}{/github\.com/.test(p.data.url) && <span class="project__gh" title="GitHub"><SocialIcon platform="github" /></span>}
+                    </a>
+                  ) : p.data.name}
                 </h2>
-                {p.data.description && <p class="project__desc">{p.data.description}</p>}
+                {p.data.description && <p class="project__desc"><T en={p.data.description} zh={p.data.descriptionZh || p.data.description} /></p>}
                 {p.data.links.some((l) => l.image) && (
                   <div class="project__shots">
                     {p.data.links.filter((l) => l.image).map((l) => (
@@ -51,9 +56,16 @@ const first = tabs.find((t) => t.items.length)?.id ?? 'focus';
                     {p.data.links.filter((l) => !l.image).map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
                   </p>
                 )}
+                {p.data.note && <p class="project__note"><T en={p.data.note} zh={p.data.noteZh || p.data.note} /></p>}
               </div>
               <div class="project__meta">
-                {p.data.year && <span>{p.data.year}</span>}
+                {p.data.award && <span class="pill pill--award"><T en={p.data.award} zh={p.data.awardZh || p.data.award} /></span>}
+                {p.data.date ? (
+                  <time datetime={p.data.date.toISOString().slice(0, 10)}>
+                    <T en={p.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+                       zh={`${p.data.date.getUTCFullYear()}年${p.data.date.getUTCMonth() + 1}月${p.data.date.getUTCDate()}日`} />
+                  </time>
+                ) : p.data.year && <span>{p.data.year}</span>}
                 {p.data.tags.map((tag) => <span class="pill">{tag}</span>)}
               </div>
             </li>
