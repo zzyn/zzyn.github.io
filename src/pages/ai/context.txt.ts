@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
   section('Recommended videos', [...recs.youtube, ...recs.bilibili].map((r) =>
     `- [${r.data.category}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`));
   const shelf = getBooks();
-  const bookLine = (b: Book) => `- ${b.title}${b.author ? ` — ${b.author}` : ''}${b.stars ? ` (${b.stars}/5)` : ''}${b.comment ? `: ${b.comment}` : ''}`;
+  const bookLine = (b: Book) => `- ${b.title}${b.author ? ` — ${b.author}` : ''}${b.stars ? ` (${b.stars}/5)` : ''}${b.comment ? `: ${b.comment}` : ''} <${b.url}>`;
   section('Books I am reading (Douban)', shelf.doing.slice(0, 40).map(bookLine));
   section('Books I have read (Douban)', shelf.done.slice(0, 80).map(bookLine));
   section('Books I want to read (Douban)', shelf.mark.slice(0, 40).map(bookLine));

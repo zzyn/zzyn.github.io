@@ -41,6 +41,7 @@ export const EMBED_MODEL = '@cf/baai/bge-m3';
 const MAX_PER_RUN = 400; // keeps each run well inside the per-invocation subrequest limits
 const BATCH = 50;
 const TTL_MS = 10 * 60 * 1000;
+const MIN_SCORE = 0.45; // bge-m3 cosine: below this the match is mostly noise
 
 let cache: { list: Material[]; byUrl: Map<string, Material>; byId: Map<string, Material>; at: number } | null = null;
 
@@ -139,22 +140,32 @@ function keywordSearch(list: Material[], question: string, k: number): Material[
  * The materials to show the model for one question: the closest by meaning (Vectorize), the
  * best keyword matches, and always the journey and projects (few, and often relevant).
  */
-export async function findMaterials(env: { SITE_URL: string; AI?: AI; VECTORS?: VectorIndex }, question: string): Promise<Material[]> {
+export async function findMaterials(
+  env: { SITE_URL: string; AI?: AI; VECTORS?: VectorIndex },
+  question: string,
+  trace?: { source: string; id: string; title: string; score?: number }[],
+): Promise<Material[]> {
   const { list, byId } = await loadMaterials(env.SITE_URL);
   const picked = new Map<string, Material>();
   try {
     if (env.AI && env.VECTORS) {
       const [vec] = await embed(env.AI, [question]);
-      const { matches } = await env.VECTORS.query(vec, { topK: 24 });
+      const { matches } = await env.VECTORS.query(vec, { topK: 20 });
       for (const hit of matches) {
         const m = byId.get(hit.id);
-        if (m && hit.score > 0.35) picked.set(m.id, m);
+        trace?.push({ source: 'vector', id: hit.id, title: m?.title ?? '?', score: +hit.score.toFixed(3) });
+        if (m && hit.score >= MIN_SCORE) picked.set(m.id, m);
       }
     }
   } catch (err) {
     console.error('vector search failed, keywords only', String(err));
+    trace?.push({ source: 'vector-error', id: '', title: String(err) });
   }
-  for (const m of keywordSearch(list, question, 16)) if (picked.size < 36) picked.set(m.id, m);
+  // keywords only fill in when meaning-search found little
+  for (const m of keywordSearch(list, question, 12)) {
+    if (picked.size >= 24) break;
+    if (!picked.has(m.id)) { picked.set(m.id, m); trace?.push({ source: 'keyword', id: m.id, title: m.title }); }
+  }
   for (const m of list) if (m.type === 'journey' || m.type === 'project') picked.set(m.id, m);
   return [...picked.values()];
 }
