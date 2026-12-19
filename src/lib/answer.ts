@@ -27,6 +27,8 @@ export function numbering(text: string, sources: Src[]): Src[] {
 }
 
 export function renderAnswer(text: string, sources: Src[], opts: { map?: boolean } = {}): string {
+  // notes the model sometimes leaves about its own citations, e.g. "[M1 对应…此处引用 M3]"
+  text = text.replace(/\s*[\[［](?!M\d+[\]］])[^\]］\n]*?(?:\bM\d+\b|tag|source|引用|出处|标签|对应|书单|列表)[^\]］\n]*[\]］]/gi, '');
   const refs = numbering(text, sources);
   const byTag = new Map(refs.map((r) => [r.tag, r]));
   const cite = (html: string, used?: Set<number>) =>
