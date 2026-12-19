@@ -183,6 +183,7 @@ export default config({
         note: bilingual('One-line note', true),
         lat: fields.number({ label: 'Latitude', description: 'For the map dot. In Google Maps, right-click the place and click the coordinates to copy them, e.g. 35.0116', step: 0.0001 }),
         lon: fields.number({ label: 'Longitude', description: 'e.g. 135.7681', step: 0.0001 }),
+        home: fields.checkbox({ label: 'Hometown', description: 'Shown as 老家 / Hometown instead of a year, at the end of the list.', defaultValue: false }),
         photos: fields.array(
           fields.object({
             src: fields.image({ label: 'Photo', directory: 'public/img/travel', publicPath: '/img/travel/' }),

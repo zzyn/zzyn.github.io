@@ -91,6 +91,7 @@ const travel = defineCollection({
     lat: z.number().nullish(),
     lon: z.number().nullish(),
     photos: z.array(z.object({ src: z.string().nullish(), alt: z.string().default('') })).default([]),
+    home: z.boolean().default(false), // hometown: shown as 老家 instead of a year, listed last
   }),
 });
 
