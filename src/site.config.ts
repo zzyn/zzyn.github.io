@@ -16,7 +16,7 @@ export const site = {
 export const sections = [
   { id: 'about', en: 'about', zh: '关于', trigram: 6 },
   { id: 'socials', en: 'socials', zh: '社交', trigram: 1 },
-  { id: 'takes', en: 'takes', zh: '观点', trigram: 3 },
+  { id: 'asks', en: 'asks', zh: '问问', trigram: 3 }, // 震: 洊雷，君子以恐惧修省
   { id: 'projects', en: 'projects', zh: '项目', trigram: 0 },
   { id: 'writings', en: 'writings', zh: '文章', trigram: 2 },
   { id: 'journey', en: 'journey', zh: '历程', trigram: 5 }, // 坎: 水洊至，行有尚

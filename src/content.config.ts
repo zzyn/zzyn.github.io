@@ -36,17 +36,6 @@ const chat = defineCollection({
   }),
 });
 
-const takes = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: `${base}/takes` }),
-  schema: z.object({
-    title: z.string(),
-    text: z.string(),
-    date: z.coerce.date().optional(),
-    url: z.string().default(''),
-    source: z.string().default(''),
-  }),
-});
-
 const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: `${base}/projects` }),
   schema: z.object({
@@ -106,4 +95,4 @@ const aboutZh = defineCollection({
   schema: z.object({}),
 });
 
-export const collections = { profile, socials, chat, about, aboutZh, takes, projects, writings, journey, recs };
+export const collections = { profile, socials, chat, about, aboutZh, projects, writings, journey, recs };

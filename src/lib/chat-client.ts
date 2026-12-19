@@ -1,6 +1,8 @@
 // Client side of the chat panel: open/close, history in sessionStorage,
 // streaming replies from the chat worker (Server-Sent Events, `data: {"t": "..."}`).
 
+import { renderMarkdown } from './markdown';
+
 type Role = 'user' | 'assistant';
 type Msg = { role: Role; content: string };
 type Text = { en: string; zh: string };
@@ -8,33 +10,6 @@ type Config = { endpoint: string; offline: Text; error: Text; quota: Text };
 
 const KEY = 'chat-history';
 const lang = () => (document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en');
-
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** A deliberately small Markdown subset: paragraphs, bullet lists, **bold**, *italic*, `code`, [links](https://…). */
-function renderMarkdown(src: string): string {
-  const inline = (s: string) =>
-    escapeHtml(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
-      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^\s)]+)\)/g, (_m, text, url) => {
-        const external = !url.startsWith('/');
-        return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
-      });
-  return src
-    .trim()
-    .split(/\n{2,}/)
-    .map((block) => {
-      const lines = block.split('\n');
-      if (lines.every((l) => /^\s*([-*]|\d+\.)\s+/.test(l))) {
-        return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*([-*]|\d+\.)\s+/, ''))}</li>`).join('')}</ul>`;
-      }
-      return `<p>${lines.map(inline).join('<br>')}</p>`;
-    })
-    .join('');
-}
 
 export function initChat() {
   const root = document.querySelector<HTMLElement>('[data-chat-root]');

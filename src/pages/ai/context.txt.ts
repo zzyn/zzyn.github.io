@@ -3,14 +3,14 @@
 import type { APIRoute } from 'astro';
 import { getBooks, type Book } from '../../lib/douban';
 import {
-  getProfile, getAbout, getAboutZh, getSocials, getTakes, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
+  getProfile, getAbout, getAboutZh, getSocials, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
 } from '../../lib/content';
 import { site } from '../../site.config';
 
 export const GET: APIRoute = async () => {
   const aboutZh = await getAboutZh();
-  const [profile, about, socials, takes, projects, writings, journey, recs] = await Promise.all([
-    getProfile(), getAbout(), getSocials(), getTakes(), getProjects(), getWritings(), getJourney(), getRecs(),
+  const [profile, about, socials, projects, writings, journey, recs] = await Promise.all([
+    getProfile(), getAbout(), getSocials(), getProjects(), getWritings(), getJourney(), getRecs(),
   ]);
   const abs = (href: string) => (href.startsWith('/') ? new URL(href, site.url).href : href);
   const out: string[] = [];
@@ -26,7 +26,6 @@ export const GET: APIRoute = async () => {
   section('Socials', socials.map((l) => `- ${l.platform}: ${l.handle}${l.url ? ` (${l.url})` : ''}`));
   section('Projects', projects.map((p) =>
     `- ${p.data.name}${p.data.year ? ` (${p.data.year})` : ''}: ${p.data.description || 'no description yet'}${p.data.tags.length ? ` [${p.data.tags.join(', ')}]` : ''}${p.data.url ? ` — ${p.data.url}` : ''}`));
-  section('Takes', takes.map((tk) => `- "${tk.data.text}"${tk.data.date ? ` (${tk.data.date.toISOString().slice(0, 10)})` : ''}${tk.data.url ? ` — ${tk.data.url}` : ''}`));
   section('Journey', journey.map((j) => `- ${j.data.start}–${j.data.end || 'now'}: ${j.data.role ? `${j.data.role} at ` : ''}${j.data.title}${j.data.city.en ? `, ${j.data.city.en}` : ''}.${j.data.description ? ` ${j.data.description}` : ''}`));
   section('Recommended videos', [...recs.youtube, ...recs.bilibili].map((r) =>
     `- [${r.data.category}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`));

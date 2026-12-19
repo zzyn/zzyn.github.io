@@ -18,7 +18,7 @@ export default config({
     brand: { name: 'Zack Zou' },
     navigation: {
       About: ['profile', 'about', 'aboutZh', 'socials', 'chat'],
-      Sections: ['takes', 'projects', 'writings', 'journey', 'recs'],
+      Sections: ['projects', 'writings', 'journey', 'recs'],
     },
   },
   singletons: {
@@ -97,20 +97,6 @@ export default config({
     }),
   },
   collections: {
-    takes: collection({
-      label: 'Takes',
-      path: 'src/content/takes/*',
-      slugField: 'title',
-      format: { data: 'yaml' },
-      columns: ['title', 'date'],
-      schema: {
-        title: fields.slug({ name: { label: 'Short label', description: 'Only used to name the entry.' } }),
-        text: fields.text({ label: 'Take', multiline: true }),
-        date: fields.date({ label: 'Date' }),
-        url: fields.url({ label: 'Link to the original post' }),
-        source: fields.text({ label: 'Source', description: 'e.g. X, Threads, 微博' }),
-      },
-    }),
     projects: collection({
       label: 'Projects',
       path: 'src/content/projects/*',

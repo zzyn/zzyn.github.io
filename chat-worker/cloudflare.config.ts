@@ -15,6 +15,10 @@ export default defineConfig({
 			AI: bindings.ai({ dev: { remote: true } }),
 			DEEPSEEK_MODEL: bindings.text("deepseek-chat"),
 			DEEPSEEK_BASE_URL: bindings.text("https://api.deepseek.com"),
+			// public questions for the asks page (created on first deploy)
+			DB: bindings.d1({ name: "zzyn-asks" }),
+			// review token for /admin/asks: cf workers secrets update ADMIN_TOKEN --worker zzyn-chat
+			ADMIN_TOKEN: bindings.secret(),
 			RATE_LIMITER: bindings.rateLimit({
 				namespace: "1001",
 				simple: {

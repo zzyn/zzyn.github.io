@@ -8,8 +8,8 @@ import { sections, type SectionId } from '../site.config';
 import { t } from '../i18n';
 import { getProfile } from '../lib/content';
 
-interface Props { section?: SectionId; title?: { en: string; zh: string }; description?: string; wide?: boolean }
-const { section, description, wide = false } = Astro.props;
+interface Props { section?: SectionId; title?: { en: string; zh: string }; description?: string; wide?: boolean; noindex?: boolean }
+const { section, description, wide = false, noindex = false } = Astro.props;
 const current = sections.find((s) => s.id === section);
 const title = Astro.props.title ?? (current ? { en: current.en, zh: current.zh } : { en: '', zh: '' });
 const profile = await getProfile();
@@ -18,7 +18,7 @@ const sheetIn = {
   backwards: { old: { name: 'sheet-down', duration: '.4s', easing: 'cubic-bezier(.5,0,.75,0)' }, new: { name: 'sheet-hold', duration: '.4s' } },
 };
 ---
-<Base title={title.en} description={description}>
+<Base title={title.en} description={description} noindex={noindex}>
   <div class="sheet" transition:animate={sheetIn}>
     <header class="bar">
       <a class="bar__home" href="/">

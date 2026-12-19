@@ -11,15 +11,18 @@ interface Props {
   description?: string;
   /** 'home' = dark landing page, 'sheet' = a light section page */
   surface?: 'home' | 'sheet';
+  /** keep this page out of search engines (e.g. the review page) */
+  noindex?: boolean;
 }
 const profile = await getProfile();
-const { title, description = profile.bio.en || profile.tagline.en, surface = 'sheet' } = Astro.props;
+const { title, description = profile.bio.en || profile.tagline.en, surface = 'sheet', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · ${profile.tagline.en}`;
 ---
 <!doctype html>
 <html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <script is:inline>
       // Apply the saved language before first paint (default English), and again after
       // each client-side navigation, which swaps in a fresh <html> element.

@@ -16,10 +16,6 @@ export async function getChat() {
   return (await getEntry('chat', 'chat'))!.data;
 }
 
-export async function getTakes() {
-  const items = await getCollection('takes');
-  return items.sort((a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
-}
 export async function getProjects() {
   const items = await getCollection('projects');
   return items.sort((a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0));

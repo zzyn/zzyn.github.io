@@ -10,7 +10,7 @@ const isDev = process.argv.includes('dev');
 export default defineConfig({
   site: 'https://zzyn.github.io',
   // the daily hexagram page was first published as /oracle/
-  redirects: { '/oracle': '/signs' },
+  redirects: { '/oracle': '/signs', '/takes': '/asks' },
   integrations: [react(), ...(isDev ? [keystatic()] : [])],
   markdown: {
     shikiConfig: { theme: 'css-variables' },

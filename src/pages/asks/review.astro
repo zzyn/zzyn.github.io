@@ -1,0 +1,118 @@
+---
+// Review page for the asks section — not linked anywhere and not indexed. Paste the worker's
+// ADMIN_TOKEN once (kept in this browser's localStorage), then publish, hide or delete.
+import Sheet from '../../layouts/Sheet.astro';
+import { site } from '../../site.config';
+---
+<Sheet section="asks" title={{ en: 'review', zh: '审核' }} noindex>
+  <div class="review" data-review data-endpoint={site.chatEndpoint}>
+    <form class="review__login" data-review-login>
+      <input type="password" placeholder="ADMIN_TOKEN" autocomplete="current-password" data-review-token />
+      <button type="submit">unlock</button>
+    </form>
+    <div class="review__bar" data-review-bar hidden>
+      <div class="review__filters" role="group">
+        <button type="button" data-filter="pending" aria-pressed="true">pending</button>
+        <button type="button" data-filter="public">public</button>
+        <button type="button" data-filter="hidden">hidden</button>
+        <button type="button" data-filter="all">all</button>
+      </div>
+      <button type="button" class="review__logout" data-review-logout>lock</button>
+    </div>
+    <p class="review__msg" data-review-msg></p>
+    <ol class="review__list" data-review-list></ol>
+  </div>
+</Sheet>
+
+<script>
+  import { renderMarkdown, escapeHtml } from '../../lib/markdown';
+  type Ask = { id: string; question: string; answer: string; lang: string; status: string; created_at: string };
+  const KEY = 'asks-admin-token';
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>('[data-review]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const endpoint = root.dataset.endpoint!;
+    const $ = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const login = $<HTMLFormElement>('[data-review-login]');
+    const bar = $<HTMLElement>('[data-review-bar]');
+    const msg = $<HTMLElement>('[data-review-msg]');
+    const list = $<HTMLOListElement>('[data-review-list]');
+    let token = localStorage.getItem(KEY) || '';
+    let filter = 'pending';
+    let asks: Ask[] = [];
+
+    const api = (path: string, init: RequestInit = {}) =>
+      fetch(new URL(path, endpoint), { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
+
+    function render() {
+      const shown = asks.filter((a) => filter === 'all' || a.status === filter);
+      const counts = (s: string) => asks.filter((a) => a.status === s).length;
+      root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+        const f = b.dataset.filter!;
+        b.setAttribute('aria-pressed', String(f === filter));
+        b.textContent = f === 'all' ? `all ${asks.length}` : `${f} ${counts(f)}`;
+      });
+      msg.textContent = shown.length ? '' : 'Nothing here.';
+      list.innerHTML = shown.map((a) => `
+        <li class="review__item is-${a.status}" data-id="${escapeHtml(a.id)}">
+          <p class="review__meta">${new Date(a.created_at).toLocaleString()} · ${a.lang} · <b>${a.status}</b></p>
+          <p class="review__q">${escapeHtml(a.question)}</p>
+          <details><summary>answer</summary><div class="prose">${renderMarkdown(a.answer)}</div></details>
+          <p class="review__actions">
+            ${a.status !== 'public' ? '<button data-act="public">publish</button>' : ''}
+            ${a.status !== 'hidden' ? '<button data-act="hidden">hide</button>' : ''}
+            <button data-act="delete" class="is-danger">delete</button>
+          </p>
+        </li>`).join('');
+    }
+
+    async function load() {
+      msg.textContent = 'Loading…';
+      const res = await api('/admin/asks');
+      if (res.status === 401) { msg.textContent = 'Wrong token.'; localStorage.removeItem(KEY); token = ''; login.hidden = false; bar.hidden = true; return; }
+      if (!res.ok) { msg.textContent = `Error ${res.status}`; return; }
+      asks = ((await res.json()) as { asks: Ask[] }).asks;
+      login.hidden = true;
+      bar.hidden = false;
+      render();
+    }
+
+    login.addEventListener('submit', (e) => {
+      e.preventDefault();
+      token = $<HTMLInputElement>('[data-review-token]').value.trim();
+      localStorage.setItem(KEY, token);
+      load();
+    });
+    $('[data-review-logout]').addEventListener('click', () => {
+      localStorage.removeItem(KEY);
+      token = '';
+      asks = [];
+      list.innerHTML = '';
+      login.hidden = false;
+      bar.hidden = true;
+      msg.textContent = '';
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
+      b.addEventListener('click', () => { filter = b.dataset.filter!; render(); }),
+    );
+    list.addEventListener('click', async (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('[data-act]');
+      if (!btn) return;
+      const id = btn.closest<HTMLElement>('[data-id]')!.dataset.id!;
+      const act = btn.dataset.act!;
+      if (act === 'delete' && !confirm('Delete this question for good?')) return;
+      btn.disabled = true;
+      const res = act === 'delete'
+        ? await api(`/admin/asks/${id}`, { method: 'DELETE' })
+        : await api(`/admin/asks/${id}`, { method: 'POST', body: JSON.stringify({ status: act }) });
+      if (!res.ok) { btn.disabled = false; msg.textContent = `Error ${res.status}`; return; }
+      asks = act === 'delete' ? asks.filter((a) => a.id !== id) : asks.map((a) => (a.id === id ? { ...a, status: act } : a));
+      render();
+    });
+
+    if (token) load();
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

@@ -1,7 +1,7 @@
 name: Sync Douban books
 
-# Once a day, pull my Douban book marks (在读 / 读过 / 想读) into src/data/douban/, commit
-# them if anything changed, then start a deploy. Pushes made with GITHUB_TOKEN don't trigger
+# Once a day, pull my Douban book marks (在读 / 读过 / 想读) into src/data/douban/ with
+# scripts/douban-sync.mjs, commit them if anything changed, then start a deploy. Pushes made with GITHUB_TOKEN don't trigger
 # other workflows, so the deploy is started explicitly.
 
 on:
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push: # first run, and whenever this file changes
     branches: [master]
-    paths: ['.github/workflows/douban.yml']
+    paths: ['.github/workflows/douban.yml', 'scripts/douban-sync.mjs']
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: douban
-  cancel-in-progress: false
+  cancel-in-progress: true # a newer sync replaces a stuck one
 
 env:
   DOUBAN_ID: '14069630'
@@ -29,38 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: 在读
-        uses: lizheming/doumark-action@master
+      - uses: actions/setup-node@v5
         with:
-          id: ${{ env.DOUBAN_ID }}
-          type: book
-          status: doing
-          format: json
-          dir: ./src/data/douban/doing
+          node-version: 24
 
-      - name: 读过
-        uses: lizheming/doumark-action@master
-        with:
-          id: ${{ env.DOUBAN_ID }}
-          type: book
-          status: done
-          format: json
-          dir: ./src/data/douban/done
-
-      - name: 想读
-        uses: lizheming/doumark-action@master
-        with:
-          id: ${{ env.DOUBAN_ID }}
-          type: book
-          status: mark
-          format: json
-          dir: ./src/data/douban/mark
+      - name: Pull 在读 / 读过 / 想读
+        run: node scripts/douban-sync.mjs
 
       - name: Commit and deploy if changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sudo chown -R "$(id -u):$(id -g)" src/data/douban
           git add src/data/douban
           if git diff --cached --quiet; then
             echo "No new marks."

@@ -1,0 +1,52 @@
+---
+// 问问 / asks: a visitor asks one question, my AI version answers from the site's content
+// with sources, and the Q&A is saved for me to review. Approved ones are listed below.
+// Backed by the chat worker (POST /ask, GET /asks); see chat-worker/src/index.ts.
+import Sheet from '../layouts/Sheet.astro';
+import T from '../components/T.astro';
+import { site } from '../site.config';
+import { t } from '../i18n';
+
+const config = {
+  endpoint: site.chatEndpoint,
+  placeholder: t.askPlaceholder,
+  saved: t.askSaved,
+  none: t.asksNone,
+  loadError: t.asksLoadError,
+  offline: t.chatOffline,
+  error: t.chatError,
+  quota: t.chatQuota,
+};
+---
+<Sheet section="asks">
+  <div class="asks" data-asks>
+    <script type="application/json" data-asks-config set:html={JSON.stringify(config)} />
+    <p class="asks__intro"><T text={t.asksIntro} /></p>
+
+    <form class="ask" data-ask-form>
+      <textarea class="ask__input" name="q" rows="3" maxlength="600" required data-ask-input></textarea>
+      <div class="ask__row">
+        <p class="ask__note"><T text={t.asksPublic} /></p>
+        <button class="ask__submit" type="submit" data-ask-submit><T text={t.askSubmit} /> <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <article class="ask__result" data-ask-result hidden>
+      <p class="ask__q" data-ask-q></p>
+      <div class="ask__a prose" data-ask-a aria-live="polite"></div>
+      <p class="ask__status" data-ask-status></p>
+      <button class="ask__again" type="button" data-ask-again hidden><T text={t.askAgain} /></button>
+    </article>
+
+    <p class="asks__ai"><T text={t.askAiNote} /></p>
+
+    <h2 class="asks__heading"><T text={t.asksOthers} /></h2>
+    <ol class="asks__list" data-asks-list></ol>
+    <p class="asks__empty" data-asks-empty hidden></p>
+  </div>
+</Sheet>
+
+<script>
+  import { initAsks } from '../lib/asks-client';
+  document.addEventListener('astro:page-load', initAsks);
+</script>

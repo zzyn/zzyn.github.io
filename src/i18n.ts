@@ -33,6 +33,22 @@ export const t = {
     en: "I've talked a lot today and used up my free quota — come back tomorrow?",
     zh: '今天聊得有点多，免费额度用完了，明天再来吧。',
   },
+  asksIntro: {
+    en: "Stuck on something? Ask me. An AI version of me answers from what I've written on this site, and lists the pages it drew on.",
+    zh: '卡住的时候，问问我。回答由我的 AI 分身根据这个网站上的内容整理，并列出出处。',
+  },
+  asksPublic: {
+    en: "Questions are anonymous — I don't record who asked. I read every one and publish some below, so only write what you'd say in public.",
+    zh: '提问不记名，我不记录是谁问的。每个问题我都会看，挑一些公开在下面，所以请只写愿意公开说的话。',
+  },
+  askPlaceholder: { en: 'What would you like to ask?', zh: '想问什么？' },
+  askSubmit: { en: 'ask', zh: '提问' },
+  askAgain: { en: 'ask another', zh: '再问一个' },
+  askSaved: { en: "Got it — I'll read it, and may publish it below.", zh: '收到。我会看，可能会把它公开在下面。' },
+  askAiNote: { en: 'Answers are written by AI, not by me in person, and can be wrong.', zh: '回答由 AI 生成，不是我本人回复，难免会出错。' },
+  asksOthers: { en: 'What others asked', zh: '别人在问什么' },
+  asksNone: { en: 'Nothing published yet — yours could be the first.', zh: '还没有公开的问答，你的可能是第一个。' },
+  asksLoadError: { en: "Couldn't load the questions right now.", zh: '暂时加载不了问答列表。' },
 } satisfies Record<string, Text>;
 
 export const dateText = (d: Date, style: 'short' | 'long' = 'short'): Text => ({
