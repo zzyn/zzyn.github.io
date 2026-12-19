@@ -17,9 +17,16 @@
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "astro": "^7.5.2",
+    "d3-geo": "^3.1.2",
     "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sass": "^2.1.0"
+    "sass": "^2.1.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5"
   }
 }

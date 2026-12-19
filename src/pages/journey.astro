@@ -1,10 +1,140 @@
 ---
+// 历程: two tabs — 旅行 (a world map and the places I've been, with notes and photos) first,
+// then 工作 (roles, the same list as on About). Tabs switch in place and remember themselves
+// in the URL hash (#travel / #work).
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
 import Experience from '../components/Experience.astro';
-import { getJourney } from '../lib/content';
-const steps = await getJourney();
+import TravelMap from '../components/TravelMap.astro';
+import T from '../components/T.astro';
+import { getJourney, getTravel } from '../lib/content';
+
+const roles = await getJourney();
+const trips = await getTravel();
+
+const ym = (d: Date) => `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+const when = (s: Date, e?: Date | null) => {
+  if (!e || ym(e) === ym(s)) return ym(s);
+  return s.getUTCFullYear() === e.getUTCFullYear() ? `${ym(s)}–${String(e.getUTCMonth() + 1).padStart(2, '0')}` : `${ym(s)}–${ym(e)}`;
+};
+const places = trips
+  .filter((t) => t.data.lat != null && t.data.lon != null)
+  .map((t) => ({ id: t.id, name: t.data.placeZh ? `${t.data.place} · ${t.data.placeZh}` : t.data.place, lat: t.data.lat!, lon: t.data.lon! }));
+const countries = new Set(trips.map((t) => t.data.country.en || t.data.country.zh).filter(Boolean)).size;
+
+const tabs = [
+  { id: 'travel', en: 'Travel', zh: '旅行', count: trips.length },
+  { id: 'work', en: 'Work', zh: '工作', count: roles.length },
+];
 ---
-<Sheet section="journey">
-  {steps.length === 0 ? <Empty /> : <Experience />}
+<Sheet section="journey" wide>
+  <div class="rtabs" role="tablist" aria-label="Journey">
+    {tabs.map((tab, i) => (
+      <button class="rtab" role="tab" id={`rtab-${tab.id}`} aria-controls={`rpanel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={tab.id}>
+        <T en={tab.en} zh={tab.zh} />{tab.count > 0 && <span class="rtab__count">{tab.count}</span>}
+      </button>
+    ))}
+  </div>
+
+  <section class="rpanel" role="tabpanel" id="rpanel-travel" aria-labelledby="rtab-travel">
+    <TravelMap places={places} />
+    {trips.length > 0 && (
+      <p class="travel__sum">
+        <T en={`${trips.length} places${countries ? `, ${countries} countries` : ''}`} zh={`${trips.length} 个地方${countries ? `，${countries} 个国家和地区` : ''}`} />
+      </p>
+    )}
+    {trips.length === 0 ? <Empty /> : (
+      <ol class="exp travel">
+        {trips.map(({ id, data: t }) => (
+          <li class="travel__item" id={`t-${id}`} data-place={id}>
+            <div class="exp__row">
+              <span class="exp__what">
+                <strong><T en={t.place} zh={t.placeZh || t.place} /></strong>
+                {(t.country.en || t.country.zh) && <> · <T text={t.country} /></>}
+              </span>
+              <span class="exp__leader" aria-hidden="true" />
+              <span class="exp__when">{when(t.start, t.end)}</span>
+            </div>
+            {(t.note.en || t.note.zh) && <p class="travel__note"><T en={t.note.en || t.note.zh} zh={t.note.zh || t.note.en} /></p>}
+            {t.photos.filter((p) => p.src).length > 0 && (
+              <div class="travel__photos">
+                {t.photos.filter((p) => p.src).map((p) => (
+                  <button type="button" class="travel__photo" data-photo={p.src} data-alt={p.alt}>
+                    <img src={p.src!} alt={p.alt} loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <section class="rpanel" role="tabpanel" id="rpanel-work" aria-labelledby="rtab-work" hidden>
+    {roles.length === 0 ? <Empty /> : <Experience />}
+  </section>
+
+  <dialog class="lightbox" data-lightbox>
+    <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+    <img alt="" data-lightbox-img />
+    <p class="lightbox__cap" data-lightbox-cap></p>
+  </dialog>
 </Sheet>
+
+<script>
+  function setup() {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rtab')];
+    if (!tabs.length || !document.getElementById('rpanel-travel')) return;
+    const show = (id: string, focus = false) => {
+      const tab = tabs.find((t) => t.dataset.tab === id) ?? tabs[0];
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(`rpanel-${t.dataset.tab}`)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { show(t.dataset.tab!); history.replaceState(null, '', `#${t.dataset.tab}`); });
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        show(next.dataset.tab!, true);
+        history.replaceState(null, '', `#${next.dataset.tab}`);
+      });
+    });
+    const hash = location.hash.slice(1);
+    show(hash.startsWith('j-') ? 'work' : hash); // links to a role (#j-nike) open the work tab
+
+    // a place in the list lights its dot on the map, and the other way round
+    const mark = (id: string | undefined, on: boolean) => {
+      if (!id) return;
+      document.querySelectorAll(`[data-place="${CSS.escape(id)}"]`).forEach((el) => el.classList.toggle('is-on', on));
+    };
+    document.querySelectorAll<HTMLElement>('[data-place]').forEach((el) => {
+      el.addEventListener('mouseenter', () => mark(el.dataset.place, true));
+      el.addEventListener('mouseleave', () => mark(el.dataset.place, false));
+    });
+    document.querySelectorAll<SVGGElement>('.tmap__dot').forEach((g) =>
+      g.addEventListener('click', () => document.getElementById(`t-${g.dataset.place}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })),
+    );
+
+    // photos open large
+    const box = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    const img = box.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const cap = box.querySelector<HTMLElement>('[data-lightbox-cap]')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) =>
+      b.addEventListener('click', () => {
+        img.src = b.dataset.photo!;
+        img.alt = b.dataset.alt ?? '';
+        cap.textContent = b.dataset.alt ?? '';
+        box.showModal();
+      }),
+    );
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

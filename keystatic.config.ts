@@ -35,7 +35,7 @@ export default config({
     brand: { name: 'Zack Zou' },
     navigation: {
       About: ['profile', 'about', 'aboutZh', 'socials', 'chat'],
-      Sections: ['projects', 'writings', 'journey', 'recs'],
+      Sections: ['projects', 'writings', 'travel', 'journey', 'recs'],
     },
   },
   singletons: {
@@ -166,6 +166,30 @@ export default config({
         end: fields.integer({ label: 'End year', description: 'Leave empty if this is current.' }),
         description: fields.text({ label: 'Description', multiline: true }),
         topic,
+      },
+    }),
+    travel: collection({
+      label: 'Journey · travel',
+      path: 'src/content/travel/*',
+      slugField: 'place',
+      format: { data: 'yaml' },
+      columns: ['place', 'start'],
+      schema: {
+        place: fields.slug({ name: { label: 'Place', description: 'City or area, in English, e.g. Kyoto' } }),
+        placeZh: fields.text({ label: 'Place · 中文', description: '例如 京都' }),
+        country: bilingual('Country'),
+        start: fields.date({ label: 'From', validation: { isRequired: true } }),
+        end: fields.date({ label: 'To', description: 'Leave empty for a single day or unknown.' }),
+        note: bilingual('One-line note', true),
+        lat: fields.number({ label: 'Latitude', description: 'For the map dot. In Google Maps, right-click the place and click the coordinates to copy them, e.g. 35.0116', step: 0.0001 }),
+        lon: fields.number({ label: 'Longitude', description: 'e.g. 135.7681', step: 0.0001 }),
+        photos: fields.array(
+          fields.object({
+            src: fields.image({ label: 'Photo', directory: 'public/img/travel', publicPath: '/img/travel/' }),
+            alt: fields.text({ label: 'Description' }),
+          }),
+          { label: 'Photos', itemLabel: (p) => p.fields.alt.value || 'Photo' },
+        ),
       },
     }),
     recs: collection({

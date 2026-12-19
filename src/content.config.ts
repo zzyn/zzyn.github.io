@@ -78,6 +78,22 @@ const journey = defineCollection({
   }),
 });
 
+// places I've travelled to: the 旅行 tab on the journey page (map + list)
+const travel = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: `${base}/travel` }),
+  schema: z.object({
+    place: z.string(), // e.g. "Kyoto"
+    placeZh: z.string().default(''),
+    country: bilingual.default({ en: '', zh: '' }),
+    start: z.coerce.date(),
+    end: z.coerce.date().nullish(),
+    note: bilingual.default({ en: '', zh: '' }),
+    lat: z.number().nullish(),
+    lon: z.number().nullish(),
+    photos: z.array(z.object({ src: z.string().nullish(), alt: z.string().default('') })).default([]),
+  }),
+});
+
 const recs = defineCollection({
   loader: glob({ pattern: '*.yaml', base: `${base}/recs` }),
   schema: z.object({
@@ -102,4 +118,4 @@ const aboutZh = defineCollection({
   schema: z.object({}),
 });
 
-export const collections = { profile, socials, chat, about, aboutZh, projects, writings, journey, recs };
+export const collections = { profile, socials, chat, about, aboutZh, projects, writings, journey, travel, recs };

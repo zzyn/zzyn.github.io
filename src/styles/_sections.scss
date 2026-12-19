@@ -418,6 +418,32 @@
 }
 .exp__row:hover .exp__leader { border-bottom-color: $cinnabar; }
 
+/* journey · travel: a quiet world map, then the places */
+.tmap { max-width: 52rem; margin: 0 auto 1.2rem;
+  svg { display: block; width: 100%; height: auto; } }
+.tmap__sphere { fill: rgba($ink, .025); stroke: rgba($ink, .12); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tmap__land { fill: rgba($ink, .13); stroke: rgba($paper, .8); stroke-width: .6; }
+.tmap__dot { cursor: pointer;
+  circle:not(.tmap__halo) { fill: $cinnabar; stroke: $paper; stroke-width: 1.4; }
+  .tmap__halo { fill: rgba($cinnabar, .18); transform-box: fill-box; transform-origin: center; animation: halo 2.8s ease-out infinite; }
+  &.is-on circle:not(.tmap__halo) { fill: $ink; }
+  &.is-on .tmap__halo { fill: rgba($ink, .2); } }
+@keyframes halo { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tmap__halo { animation: none; } }
+.travel__sum { margin: 0 0 1rem; color: $ink-3; font-size: .9rem; }
+.travel__item { &.is-on .exp__leader { border-bottom-color: $cinnabar; } &.is-on strong { color: $cinnabar; } }
+.travel__note { margin: -.9rem 0 1rem; color: $ink-2; font-size: .95rem; }
+.travel__photos { display: flex; gap: .6rem; flex-wrap: wrap; margin: -.4rem 0 1.4rem; }
+.travel__photo { width: 7.5rem; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: rgba($ink, .06); cursor: zoom-in;
+  img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s $settle; }
+  &:hover img { transform: scale(1.05); } }
+.lightbox { max-width: min(64rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; border-radius: 14px; background: $xuan; color: $bone; overflow: hidden;
+  &::backdrop { background: rgba($xuan, .8); }
+  img { display: block; max-width: 100%; max-height: calc(100vh - 6rem); margin: 0 auto; }
+  form { position: absolute; top: .4rem; right: .4rem; } }
+.lightbox__close { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: rgba($xuan, .6); color: $bone; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.lightbox__cap { margin: 0; padding: .6rem 1rem .8rem; font-size: .9rem; &:empty { display: none; } }
+
 /* recs: books / YouTube / Bilibili tabs */
 .rtabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 2.4rem; }
 .rtab {
