@@ -119,9 +119,18 @@ export default config({
       path: 'src/content/projects/*',
       slugField: 'name',
       format: { data: 'yaml' },
-      columns: ['name', 'year'],
+      columns: ['name', 'kind', 'year'],
       schema: {
         name: fields.slug({ name: { label: 'Name' } }),
+        kind: fields.select({
+          label: 'Tab',
+          options: [
+            { label: 'Focus', value: 'focus' },
+            { label: 'Exploration', value: 'side' },
+            { label: 'Hackathon', value: 'hackathon' },
+          ],
+          defaultValue: 'side',
+        }),
         description: fields.text({ label: 'Description', multiline: true }),
         url: fields.url({ label: 'Link' }),
         tags: fields.array(fields.text({ label: 'Tag' }), { label: 'Tags', itemLabel: (p) => p.value }),

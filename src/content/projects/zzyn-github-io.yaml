@@ -1,4 +1,5 @@
 name: zzyn.github.io
+kind: side
 description: This site — Astro, Keystatic and an AI chat on Cloudflare Workers AI.
 url: https://github.com/zzyn/zzyn.github.io
 tags: [Astro, TypeScript]

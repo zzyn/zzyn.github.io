@@ -43,6 +43,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: `${base}/projects` }),
   schema: z.object({
     name: z.string(),
+    kind: z.enum(['focus', 'side', 'hackathon']).default('side'), // which tab on the projects page
     description: z.string().default(''),
     url: z.string().default(''),
     tags: z.array(z.string()).default([]),

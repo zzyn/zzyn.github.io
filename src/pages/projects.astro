@@ -1,27 +1,73 @@
 ---
+// Projects in three tabs — Focus, Explorations, Hackathons — set per project in Keystatic
+// ("Tab"). Tabs switch in place and remember themselves in the URL hash.
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
+import T from '../components/T.astro';
 import { getProjects } from '../lib/content';
+
 const projects = await getProjects();
+const tabs = [
+  { id: 'focus', en: 'Focus', zh: '专注' },
+  { id: 'side', en: 'Explorations', zh: '探索' },
+  { id: 'hackathon', en: 'Hackathons', zh: '黑客松' },
+].map((t) => ({ ...t, items: projects.filter((p) => p.data.kind === t.id) }));
+// open on the first tab that has something in it
+const first = tabs.find((t) => t.items.length)?.id ?? 'focus';
 ---
 <Sheet section="projects">
-  {projects.length === 0 ? <Empty /> : (
-    <ol class="projects">
-      {projects.map((p, i) => (
-        <li class="project" id={`p-${p.id}`}>
-          <span class="project__no">{String(i + 1).padStart(2, '0')}</span>
-          <div class="project__main">
-            <h2 class="project__name">
-              {p.data.url ? <a href={p.data.url} target="_blank" rel="noopener">{p.data.name}</a> : p.data.name}
-            </h2>
-            {p.data.description && <p class="project__desc">{p.data.description}</p>}
-          </div>
-          <div class="project__meta">
-            {p.data.year && <span>{p.data.year}</span>}
-            {p.data.tags.map((tag) => <span class="pill">{tag}</span>)}
-          </div>
-        </li>
-      ))}
-    </ol>
-  )}
+  <div class="rtabs" role="tablist" aria-label="Projects">
+    {tabs.map((tab) => (
+      <button class="rtab" role="tab" id={`rtab-${tab.id}`} aria-controls={`rpanel-${tab.id}`} aria-selected={tab.id === first ? 'true' : 'false'} data-tab={tab.id}>
+        <T en={tab.en} zh={tab.zh} />{tab.items.length > 0 && <span class="rtab__count">{tab.items.length}</span>}
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((tab) => (
+    <section class="rpanel" role="tabpanel" id={`rpanel-${tab.id}`} aria-labelledby={`rtab-${tab.id}`} hidden={tab.id !== first}>
+      {tab.items.length === 0 ? <Empty /> : (
+        <ol class="projects">
+          {tab.items.map((p, i) => (
+            <li class="project" id={`p-${p.id}`}>
+              <span class="project__no">{String(i + 1).padStart(2, '0')}</span>
+              <div class="project__main">
+                <h2 class="project__name">
+                  {p.data.url ? <a href={p.data.url} target="_blank" rel="noopener">{p.data.name}</a> : p.data.name}
+                </h2>
+                {p.data.description && <p class="project__desc">{p.data.description}</p>}
+              </div>
+              <div class="project__meta">
+                {p.data.year && <span>{p.data.year}</span>}
+                {p.data.tags.map((tag) => <span class="pill">{tag}</span>)}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  ))}
 </Sheet>
+
+<script>
+  function setup() {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rtab')];
+    if (!tabs.length || !document.getElementById('rpanel-hackathon')) return;
+    const show = (id: string) => {
+      const tab = tabs.find((t) => t.dataset.tab === id);
+      if (!tab) return;
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(`rpanel-${t.dataset.tab}`)!.hidden = !on;
+      }
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.tab!); history.replaceState(null, '', `#${t.dataset.tab}`); }));
+    // a link to a tab (#side) or to a project (#p-…) opens the right tab
+    const hash = location.hash.slice(1);
+    const target = hash.startsWith('p-') ? document.getElementById(hash)?.closest<HTMLElement>('.rpanel')?.id.replace('rpanel-', '') : hash;
+    if (target) show(target);
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>
