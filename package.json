@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "travel:upload": "node scripts/travel-upload.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",
-    "@types/topojson-client": "^3.1.5"
+    "@types/topojson-client": "^3.1.5",
+    "yaml": "^2.9.1"
   }
 }

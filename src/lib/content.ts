@@ -28,11 +28,6 @@ export async function getJourney() {
   const items = await getCollection('journey');
   return items.sort((a, b) => b.data.start - a.data.start || (b.data.end || 1e4) - (a.data.end || 1e4));
 }
-/** places I've travelled to, newest first */
-export async function getTravel() {
-  const items = await getCollection('travel');
-  return items.sort((a, b) => Number(a.data.home) - Number(b.data.home) || b.data.start.valueOf() - a.data.start.valueOf());
-}
 /** recommended videos, newest first, split by platform */
 export async function getRecs() {
   const items = (await getCollection('recs')).sort(

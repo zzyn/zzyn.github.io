@@ -1,41 +1,19 @@
 ---
-// 历程: two tabs — 旅行 (a world map and the places I've been, with notes and photos) first,
-// then 工作 (roles, the same list as on About). Tabs switch in place and remember themselves
-// in the URL hash (#travel / #work).
+// 历程: two tabs — 旅行 first, then 工作 (roles, the same list as on About). Travel is private:
+// nothing about it is in this page. Entering the password gets a pass from the chat worker
+// (kept in this browser for 30 days), and with it the places and photos from Cloudflare KV
+// (see chat-worker/src/travel.ts). Tabs remember themselves in the URL hash (#travel / #work).
 import Sheet from '../layouts/Sheet.astro';
 import Empty from '../components/Empty.astro';
 import Experience from '../components/Experience.astro';
 import TravelMap from '../components/TravelMap.astro';
 import T from '../components/T.astro';
-import { getJourney, getTravel } from '../lib/content';
+import { getJourney } from '../lib/content';
+import { site } from '../site.config';
 
 const roles = await getJourney();
-const trips = await getTravel();
-
-// years only on the right (the list itself is still sorted by full date, newest first)
-const when = (s: Date, e?: Date | null) => {
-  const y0 = s.getUTCFullYear(), y1 = e?.getUTCFullYear();
-  return y1 && y1 !== y0 ? `${y0}–${y1}` : String(y0);
-};
-// the most recent trip (same month as the newest entry) keeps a pulsing halo on the map
-const latest = trips.find((t) => !t.data.home)?.data.start;
-const sameMonth = (a: Date, b?: Date) => !!b && a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth();
-const places = trips
-  .filter((t) => t.data.lat != null && t.data.lon != null)
-  .map((t) => ({ id: t.id, en: t.data.place, zh: t.data.placeZh || t.data.place, lat: t.data.lat!, lon: t.data.lon!, home: t.data.home, recent: !t.data.home && sameMonth(t.data.start, latest) }));
-// a place opens in 高德地图 when it's in China (coordinates passed as WGS-84, which Amap
-// converts), anywhere else in Google Maps — no keys, nothing loaded until clicked
-const inChina = (c: { en: string; zh: string }) => /china|中国|香港|澳门|台湾/i.test(`${c.en} ${c.zh}`);
-const mapLink = (t: { place: string; placeZh: string; country: { en: string; zh: string }; lat?: number | null; lon?: number | null }) => {
-  if (t.lat == null || t.lon == null) return null;
-  return inChina(t.country)
-    ? { href: `https://uri.amap.com/marker?position=${t.lon},${t.lat}&name=${encodeURIComponent(t.placeZh || t.place)}&coordinate=wgs84&callnative=1`, en: 'Amap', zh: '高德地图' }
-    : { href: `https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lon}`, en: 'Google Maps', zh: 'Google 地图' };
-};
-const countries = new Set(trips.map((t) => t.data.country.en || t.data.country.zh).filter(Boolean)).size;
-
 const tabs = [
-  { id: 'travel', en: 'Travel', zh: '旅行', count: trips.length },
+  { id: 'travel', en: 'Travel', zh: '旅行', count: 0 },
   { id: 'work', en: 'Work', zh: '工作', count: roles.length },
 ];
 ---
@@ -43,49 +21,29 @@ const tabs = [
   <div class="rtabs" role="tablist" aria-label="Journey">
     {tabs.map((tab, i) => (
       <button class="rtab" role="tab" id={`rtab-${tab.id}`} aria-controls={`rpanel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={tab.id}>
-        <T en={tab.en} zh={tab.zh} />{tab.count > 0 && <span class="rtab__count">{tab.count}</span>}
+        <T en={tab.en} zh={tab.zh} />{tab.id === 'travel' ? <span class="rtab__count" data-travel-count>🔒</span> : tab.count > 0 && <span class="rtab__count">{tab.count}</span>}
       </button>
     ))}
   </div>
 
-  <section class="rpanel" role="tabpanel" id="rpanel-travel" aria-labelledby="rtab-travel">
-    <TravelMap places={places} />
-    {trips.length > 0 && (
-      <p class="travel__sum">
-        <T en={`${trips.length} places${countries ? `, ${countries} countries` : ''}`} zh={`${trips.length} 个地方${countries ? `，${countries} 个国家和地区` : ''}`} />
-      </p>
-    )}
-    {trips.length === 0 ? <Empty /> : (
-      <ol class="exp travel">
-        {trips.map(({ id, data: t }) => { const link = mapLink(t); return (
-          <li class="travel__item" id={`t-${id}`} data-place={id}>
-            <div class="exp__row">
-              <span class="exp__what">
-                <strong><T en={t.place} zh={t.placeZh || t.place} /></strong>
-                {(t.country.en || t.country.zh) && <> · <T text={t.country} /></>}
-              </span>
-              <span class="exp__leader" aria-hidden="true" />
-              <span class="exp__when">{t.home ? <T en="Hometown" zh="老家" /> : when(t.start, t.end)}</span>
-            </div>
-            {((t.note.en || t.note.zh) || link) && (
-              <p class="travel__note">
-                {(t.note.en || t.note.zh) && <T en={t.note.en || t.note.zh} zh={t.note.zh || t.note.en} />}
-                {link && <a class="travel__map" href={link.href} target="_blank" rel="noopener"><T en={link.en} zh={link.zh} /> ↗</a>}
-              </p>
-            )}
-            {t.photos.filter((p) => p.src).length > 0 && (
-              <div class="travel__photos">
-                {t.photos.filter((p) => p.src).map((p) => (
-                  <button type="button" class="travel__photo" data-photo={p.src} data-alt={p.alt}>
-                    <img src={p.src!} alt={p.alt} loading="lazy" decoding="async" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </li>
-        ); })}
-      </ol>
-    )}
+  <section class="rpanel" role="tabpanel" id="rpanel-travel" aria-labelledby="rtab-travel" data-travel data-endpoint={site.chatEndpoint}>
+    <form class="travel-lock" data-travel-lock hidden>
+      <p class="travel-lock__title"><T en="Travel is private" zh="旅行是私密的" /></p>
+      <p class="travel-lock__sub"><T en="Enter the password to see the places and photos." zh="输入口令后可以查看去过的地方和照片。" /></p>
+      <div class="travel-lock__row">
+        <input type="password" autocomplete="current-password" data-travel-pw aria-label="password" />
+        <button type="submit"><T en="Unlock" zh="解锁" /></button>
+      </div>
+      <p class="travel-lock__msg" data-travel-msg></p>
+    </form>
+    <p class="travel__loading" data-travel-loading hidden><T en="Loading…" zh="加载中…" /></p>
+
+    <div data-travel-body hidden>
+      <TravelMap />
+      <p class="travel__sum" data-travel-sum></p>
+      <ol class="exp travel" data-travel-list></ol>
+      <p class="travel__lockagain"><button type="button" data-travel-relock><T en="Lock again" zh="重新上锁" /></button></p>
+    </div>
   </section>
 
   <section class="rpanel" role="tabpanel" id="rpanel-work" aria-labelledby="rtab-work" hidden>
@@ -100,7 +58,21 @@ const tabs = [
 </Sheet>
 
 <script>
-  function setup() {
+  type Text = { en: string; zh: string };
+  type Place = { id: string; place: string; placeZh: string; country: Text; start: string; end: string | null; note: Text; lat: number | null; lon: number | null; home: boolean; photos: { name: string; alt: string }[] };
+  const KEY = 'travel-pass';
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const say = (t: Text) => `<span class="t-en" lang="en">${esc(t.en)}</span><span class="t-zh" lang="zh-CN">${esc(t.zh)}</span>`;
+
+  // years only on the right (the list itself is sorted by full date, newest first)
+  const when = (s: string, e: string | null) => { const y0 = s.slice(0, 4), y1 = e?.slice(0, 4); return y1 && y1 !== y0 ? `${y0}–${y1}` : y0; };
+  // 高德地图 in China (WGS-84 coordinates, converted by Amap), Google Maps elsewhere
+  const inChina = (c: Text) => /china|中国|香港|澳门|台湾/i.test(`${c.en} ${c.zh}`);
+  const mapLink = (t: Place) => t.lat == null || t.lon == null ? null : inChina(t.country)
+    ? { href: `https://uri.amap.com/marker?position=${t.lon},${t.lat}&name=${encodeURIComponent(t.placeZh || t.place)}&coordinate=wgs84&callnative=1`, en: 'Amap', zh: '高德地图' }
+    : { href: `https://www.google.com/maps/search/?api=1&query=${t.lat},${t.lon}`, en: 'Google Maps', zh: 'Google 地图' };
+
+  function setupTabs() {
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('.rtab')];
     if (!tabs.length || !document.getElementById('rpanel-travel')) return;
     const show = (id: string, focus = false) => {
@@ -125,30 +97,107 @@ const tabs = [
     });
     const hash = location.hash.slice(1);
     show(hash.startsWith('j-') ? 'work' : hash); // links to a role (#j-nike) open the work tab
+  }
 
-    // a place in the list points at its dot on the map; a dot (or group) lights its entries
-    document.querySelectorAll<HTMLElement>('.travel__item').forEach((el) => {
-      el.addEventListener('mouseenter', () => window.dispatchEvent(new CustomEvent('tmap:focus', { detail: el.dataset.place })));
-      el.addEventListener('mouseleave', () => window.dispatchEvent(new CustomEvent('tmap:focus', { detail: null })));
-    });
+  function setupTravel() {
+    const root = document.querySelector<HTMLElement>('[data-travel]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const api = (p: string) => new URL(p, root.dataset.endpoint);
+    const $ = <E extends Element>(s: string) => root.querySelector<E>(s)!;
+    const lock = $<HTMLFormElement>('[data-travel-lock]');
+    const pw = $<HTMLInputElement>('[data-travel-pw]');
+    const msg = $<HTMLElement>('[data-travel-msg]');
+    const loading = $<HTMLElement>('[data-travel-loading]');
+    const body = $<HTMLElement>('[data-travel-body]');
+    const count = document.querySelector<HTMLElement>('[data-travel-count]');
+
+    const pass = () => {
+      try {
+        const p = JSON.parse(localStorage.getItem(KEY) || 'null') as { token: string; exp: number } | null;
+        return p && p.exp > Date.now() / 1000 ? p.token : null;
+      } catch { return null; }
+    };
+    const locked = (text?: Text) => {
+      body.hidden = true; loading.hidden = true; lock.hidden = false;
+      msg.innerHTML = text ? say(text) : '';
+      if (count) count.textContent = '🔒';
+    };
+
+    async function open(token: string) {
+      lock.hidden = true; loading.hidden = false;
+      const res = await fetch(api('/travel/data'), { headers: { authorization: `Bearer ${token}` } }).catch(() => null);
+      if (!res || res.status === 401) { localStorage.removeItem(KEY); return locked(res ? { en: 'That pass has expired — enter the password again.', zh: '通行证已过期，请重新输入口令。' } : { en: "Couldn't reach the server.", zh: '连不上服务器。' }); }
+      const { places } = (await res.json()) as { places: Place[] };
+      render(places, token);
+      loading.hidden = true; body.hidden = false;
+      if (count) count.textContent = String(places.length);
+    }
+
+    function render(places: Place[], token: string) {
+      const countries = new Set(places.map((t) => t.country.en || t.country.zh).filter(Boolean)).size;
+      $('[data-travel-sum]').innerHTML = say({ en: `${places.length} places, ${countries} countries`, zh: `${places.length} 个地方，${countries} 个国家和地区` });
+      const photo = (name: string) => `${api(`/travel/photo/${encodeURIComponent(name)}`)}?t=${encodeURIComponent(token)}`;
+      $('[data-travel-list]').innerHTML = places.map((t) => {
+        const link = mapLink(t);
+        const note = t.note.en || t.note.zh;
+        return `
+        <li class="travel__item" id="t-${esc(t.id)}" data-place="${esc(t.id)}">
+          <div class="exp__row">
+            <span class="exp__what"><strong>${say({ en: t.place, zh: t.placeZh || t.place })}</strong>${t.country.en || t.country.zh ? ` · ${say(t.country)}` : ''}</span>
+            <span class="exp__leader" aria-hidden="true"></span>
+            <span class="exp__when">${t.home ? say({ en: 'Hometown', zh: '老家' }) : esc(when(t.start, t.end))}</span>
+          </div>
+          ${note || link ? `<p class="travel__note">${note ? say({ en: t.note.en || t.note.zh, zh: t.note.zh || t.note.en }) : ''}${link ? `<a class="travel__map" href="${esc(link.href)}" target="_blank" rel="noopener">${say(link)} ↗</a>` : ''}</p>` : ''}
+          ${t.photos.length ? `<div class="travel__photos">${t.photos.map((p) => `<button type="button" class="travel__photo" data-photo="${esc(photo(p.name))}" data-alt="${esc(p.alt)}"><img src="${esc(photo(p.name))}" alt="${esc(p.alt)}" loading="lazy" decoding="async" /></button>`).join('')}</div>` : ''}
+        </li>`;
+      }).join('');
+
+      // the globe: the most recent trip (same month as the newest entry) keeps a pulsing halo
+      const latest = places.find((t) => !t.home)?.start.slice(0, 7);
+      const pts = places.filter((t) => t.lat != null && t.lon != null).map((t) => ({ id: t.id, en: t.place, zh: t.placeZh || t.place, lat: t.lat!, lon: t.lon!, home: t.home, recent: !t.home && t.start.slice(0, 7) === latest }));
+      requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('tmap:data', { detail: pts })));
+
+      // list ↔ globe
+      root.querySelectorAll<HTMLElement>('.travel__item').forEach((el) => {
+        el.addEventListener('mouseenter', () => window.dispatchEvent(new CustomEvent('tmap:focus', { detail: el.dataset.place })));
+        el.addEventListener('mouseleave', () => window.dispatchEvent(new CustomEvent('tmap:focus', { detail: null })));
+      });
+      // photos open large
+      const box = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+      const img = box.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+      const cap = box.querySelector<HTMLElement>('[data-lightbox-cap]')!;
+      root.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) => b.addEventListener('click', () => {
+        img.src = b.dataset.photo!; img.alt = b.dataset.alt ?? ''; cap.textContent = b.dataset.alt ?? ''; box.showModal();
+      }));
+      box.onclick = (e) => { if (e.target === box) box.close(); };
+    }
+
     window.addEventListener('tmap:hover', ((e: CustomEvent<string[]>) => {
-      document.querySelectorAll('.travel__item.is-on').forEach((el) => el.classList.remove('is-on'));
+      root.querySelectorAll('.travel__item.is-on').forEach((el) => el.classList.remove('is-on'));
       for (const id of e.detail) document.getElementById(`t-${id}`)?.classList.add('is-on');
     }) as EventListener);
 
-    // photos open large
-    const box = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
-    const img = box.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
-    const cap = box.querySelector<HTMLElement>('[data-lightbox-cap]')!;
-    document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) =>
-      b.addEventListener('click', () => {
-        img.src = b.dataset.photo!;
-        img.alt = b.dataset.alt ?? '';
-        cap.textContent = b.dataset.alt ?? '';
-        box.showModal();
-      }),
-    );
-    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    lock.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = pw.value.trim();
+      if (!password) return;
+      msg.innerHTML = '';
+      const res = await fetch(api('/travel/unlock'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) }).catch(() => null);
+      const data = res ? ((await res.json().catch(() => ({}))) as { token?: string; exp?: number; left?: number }) : {};
+      if (res?.ok && data.token) {
+        localStorage.setItem(KEY, JSON.stringify({ token: data.token, exp: data.exp }));
+        pw.value = '';
+        open(data.token);
+      } else if (res?.status === 429) locked({ en: 'Too many tries today — come back tomorrow.', zh: '今天试的次数太多了，明天再来吧。' });
+      else if (res?.status === 401) locked({ en: `Wrong password.${data.left != null ? ` ${data.left} tries left today.` : ''}`, zh: `口令不对。${data.left != null ? `今天还能试 ${data.left} 次。` : ''}` });
+      else locked({ en: "Couldn't reach the server.", zh: '连不上服务器。' });
+    });
+    $('[data-travel-relock]').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
+
+    const token = pass();
+    if (token) open(token); else locked();
   }
-  document.addEventListener('astro:page-load', setup);
+
+  document.addEventListener('astro:page-load', () => { setupTabs(); setupTravel(); });
 </script>

@@ -432,6 +432,15 @@
 @media (max-width: 40rem) {
   .tmap__zoom { right: .4rem; top: .4rem; button { width: 1.7rem; height: 1.7rem; font-size: .95rem; } }
 }
+.travel-lock { max-width: 26rem; margin: 2rem auto 3rem; padding: 2rem 1.8rem; border: 1px solid $hair; border-radius: 20px; background: rgba(#fff, .5); text-align: center; }
+.travel-lock__title { margin: 0; font-family: $font-display; font-size: 1.5rem; }
+.travel-lock__sub { margin: .4rem 0 1.2rem; color: $ink-3; font-size: .92rem; }
+.travel-lock__row { display: flex; gap: .5rem;
+  input { flex: 1; min-width: 0; padding: .6rem 1rem; border: 1.5px solid $ink; border-radius: 999px; background: none; font: inherit; color: $ink; &:focus { outline: 2px solid rgba($cinnabar, .35); } }
+  button { padding: .6rem 1.3rem; border: 1.5px solid $ink; border-radius: 999px; background: $ink; color: $paper; font: inherit; font-weight: 600; cursor: pointer; &:hover { background: $cinnabar; border-color: $cinnabar; } } }
+.travel-lock__msg { margin: .8rem 0 0; color: $cinnabar; font-size: .88rem; &:empty { display: none; } }
+.travel__loading { margin: 3rem 0; text-align: center; color: $ink-3; }
+.travel__lockagain { margin: 1.5rem 0 0; text-align: right; button { padding: 0; border: 0; background: none; color: $ink-3; font: inherit; font-size: .82rem; cursor: pointer; &:hover { color: $cinnabar; } } }
 .travel__sum { margin: 0 0 1rem; color: $ink-3; font-size: .9rem; }
 .travel__item { &.is-on .exp__leader { border-bottom-color: $cinnabar; } &.is-on strong { color: $cinnabar; } }
 .travel__note { margin: -.9rem 0 1rem; color: $ink-2; font-size: .95rem; }

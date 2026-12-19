@@ -169,8 +169,8 @@ export default config({
       },
     }),
     travel: collection({
-      label: 'Journey · travel',
-      path: 'src/content/travel/*',
+      label: 'Journey · travel (private)',
+      path: 'private/travel/*',
       slugField: 'place',
       format: { data: 'yaml' },
       columns: ['place', 'start'],
@@ -186,7 +186,7 @@ export default config({
         home: fields.checkbox({ label: 'Hometown', description: 'Shown as 老家 / Hometown instead of a year, at the end of the list.', defaultValue: false }),
         photos: fields.array(
           fields.object({
-            src: fields.image({ label: 'Photo', directory: 'public/img/travel', publicPath: '/img/travel/' }),
+            src: fields.image({ label: 'Photo', directory: 'private/travel/img', publicPath: 'img/' }),
             alt: fields.text({ label: 'Description' }),
           }),
           { label: 'Photos', itemLabel: (p) => p.fields.alt.value || 'Photo' },

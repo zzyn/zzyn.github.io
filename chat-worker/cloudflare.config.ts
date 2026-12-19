@@ -22,6 +22,11 @@ export default defineConfig({
 			// materials the asks page can cite, embedded with @cf/baai/bge-m3 (1024 dims, cosine);
 			// created with: cf vectorize create --name zzyn-materials --index-config-dimensions 1024 --index-config-metric cosine
 			VECTORS: bindings.vectorize({ name: "zzyn-materials" }),
+			// private travel data and photos (password-gated); namespace created with
+			// cf kv namespaces create --title zzyn-travel
+			TRAVEL: bindings.kv({ id: "4b5d32fb657e43b4ae4472615f128755" }),
+			// the travel password: cf workers secrets update TRAVEL_PASSWORD --worker zzyn-chat
+			TRAVEL_PASSWORD: bindings.secret(),
 			// review token for /admin/asks: cf workers secrets update ADMIN_TOKEN --worker zzyn-chat
 			ADMIN_TOKEN: bindings.secret(),
 			RATE_LIMITER: bindings.rateLimit({

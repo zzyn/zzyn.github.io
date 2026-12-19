@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { getBooks, type Book } from '../../lib/douban';
 import {
-  getProfile, getAbout, getAboutZh, getSocials, getProjects, getWritings, getJourney, getTravel, getRecs, writingHref, plainText,
+  getProfile, getAbout, getAboutZh, getSocials, getProjects, getWritings, getJourney, getRecs, writingHref, plainText,
 } from '../../lib/content';
 import { site } from '../../site.config';
 
@@ -27,8 +27,6 @@ export const GET: APIRoute = async () => {
   section('Projects', projects.map((p) =>
     `- ${p.data.name}${p.data.year ? ` (${p.data.year})` : ''}: ${p.data.description || 'no description yet'}${p.data.tags.length ? ` [${p.data.tags.join(', ')}]` : ''}${p.data.url ? ` — ${p.data.url}` : ''}`));
   section('Journey', journey.map((j) => `- ${j.data.start}–${j.data.end || 'now'}: ${j.data.role ? `${j.data.role} at ` : ''}${j.data.title}${j.data.city.en ? `, ${j.data.city.en}` : ''}.${j.data.description ? ` ${j.data.description}` : ''}`));
-  const trips = await getTravel();
-  section('Travel (places I have been)', trips.map((t) => `- ${t.data.home ? '[hometown] ' : ''}${t.data.place}${t.data.placeZh ? ` (${t.data.placeZh})` : ''}${t.data.country.en ? `, ${t.data.country.en}` : ''} — ${t.data.home ? 'hometown' : t.data.start.toISOString().slice(0, 7)}${t.data.note.en || t.data.note.zh ? `: ${t.data.note.en || t.data.note.zh}` : ''}`));
   section('Recommended videos', [...recs.youtube, ...recs.bilibili].map((r) =>
     `- [${r.data.category}] ${r.data.title}${r.data.by ? ` by ${r.data.by}` : ''}${r.data.note ? `: ${r.data.note}` : ''}${r.data.url ? ` — ${r.data.url}` : ''}`));
   const shelf = getBooks();

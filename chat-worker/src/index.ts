@@ -19,6 +19,7 @@
 
 import { ensureIndexTable, findMaterials, reindex, type D1, type VectorIndex } from './materials.ts';
 import { handleAsks, migrate } from './ask.ts';
+import { handleTravel, type KV } from './travel.ts';
 
 export interface Env {
   SITE_URL: string;
@@ -32,6 +33,8 @@ export interface Env {
   RATE_LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   DB?: D1;
   VECTORS?: VectorIndex;
+  TRAVEL?: KV; // private travel data and photos — see travel.ts
+  TRAVEL_PASSWORD?: string; // secret
   ADMIN_TOKEN?: string; // secret: cf workers secrets update ADMIN_TOKEN --worker zzyn-chat
 }
 
@@ -142,7 +145,7 @@ function corsHeaders(origin: string | null, env: Env): Record<string, string> {
   const ok = origin && allowed.includes(origin);
   return {
     'access-control-allow-origin': ok ? origin! : allowed[0] ?? '',
-    'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'access-control-allow-headers': 'content-type, authorization',
     'access-control-max-age': '86400',
     vary: 'origin',
@@ -200,6 +203,12 @@ export default {
     const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+
+    // private travel (password-gated)
+    if (path.startsWith('/travel') || path.startsWith('/admin/travel')) {
+      const res = await handleTravel(request, path, env, json, cors);
+      if (res) return res;
+    }
 
     // the asks page
     if (path === '/ask' || path === '/usage' || path === '/asks' || path.startsWith('/asks/')) {

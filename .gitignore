@@ -53,3 +53,8 @@ chat-worker/node_modules
 chat-worker/.wrangler
 chat-worker/.cloudflare
 .dev.vars
+
+# private: travel data and photos (uploaded to Cloudflare KV by scripts/travel-upload.mjs)
+private/
+.travel-password.local
+.env.local

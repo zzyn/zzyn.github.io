@@ -5,9 +5,8 @@
 // zoom with the buttons, a pinch, ⌘/Ctrl + scroll or a double-click. Nearby places merge into
 // numbered circles that split as you zoom; hovering shows names; clicking a group flies to it.
 // Hovering a place in the list turns the globe to it. No map service is used.
-type Place = { id: string; en: string; zh: string; lat: number; lon: number; home?: boolean; recent?: boolean };
-interface Props { places: Place[] }
-const { places } = Astro.props;
+// Travel is private: the places arrive in the browser after unlocking (a `tmap:data` event
+// with the list), never in the page itself.
 ---
 <figure class="tmap" data-tmap>
   <div class="tmap__frame">
@@ -20,7 +19,6 @@ const { places } = Astro.props;
     <p class="tmap__hint" data-tmap-hint><span class="t-en" lang="en">Drag to turn the globe</span><span class="t-zh" lang="zh-CN">拖动可旋转地球</span></p>
     <div class="tmap__tip" data-tmap-tip hidden></div>
   </div>
-  <script type="application/json" data-tmap-data set:html={JSON.stringify(places)} />
 </figure>
 
 <script>
@@ -35,15 +33,13 @@ const { places } = Astro.props;
   const toFeature = (t: unknown) => { const a = t as { objects: { land: unknown } }; return feature(a as never, a.objects.land as never); };
 
   let off: AbortController | null = null;
-  function setup() {
+  function setup(places: P[]) {
     const root = document.querySelector<HTMLElement>('[data-tmap]');
-    if (!root || root.dataset.ready) return;
-    root.dataset.ready = '1';
+    if (!root) return;
     off?.abort();
     off = new AbortController();
     const { signal } = off;
 
-    const places = JSON.parse(root.querySelector('[data-tmap-data]')!.textContent!) as P[];
     const canvas = root.querySelector<HTMLCanvasElement>('[data-tmap-canvas]')!;
     const ctx = canvas.getContext('2d')!;
     const frame = root.querySelector<HTMLElement>('.tmap__frame')!;
@@ -305,5 +301,5 @@ const { places } = Astro.props;
     size();
     draw();
   }
-  document.addEventListener('astro:page-load', setup);
+  window.addEventListener('tmap:data', ((e: CustomEvent<P[]>) => setup(e.detail)) as EventListener);
 </script>
