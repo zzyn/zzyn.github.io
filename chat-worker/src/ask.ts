@@ -6,6 +6,8 @@
 //        {step:'search'} → {step:'match', sources:[…]} → {step:'write'} → {t:'…'}… →
 //        {step:'check'} → {id, summary, refs, cites, left} → [DONE]          (or {error})
 //   GET  /asks?sort=recent|top&offset=&limit=    approved Q&As
+//   GET  /asks/exist?ids=a,b,c                    which of these ids are still kept (pending or
+//                                                public), so a visitor's own list can drop deleted ones
 //   GET  /asks/:id                                one approved Q&A (share links)
 //   POST /asks/:id/vote                           "helpful", once per visitor
 //   POST /asks/:id/report    {note?}              flag for review
@@ -175,6 +177,18 @@ export async function handleAsks(request: Request, path: string, d: AskDeps): Pr
       .bind(limit, offset).all<Row>();
     const total = await db.prepare("SELECT COUNT(*) AS n FROM asks WHERE status = 'public'").first<{ n: number }>();
     return json(200, { total: total?.n ?? 0, asks: results.map(publicRow) }, { 'cache-control': 'public, max-age=30' });
+  }
+
+  // which of a visitor's own questions still exist — ids only, never their content or status
+  if (request.method === 'GET' && path === '/asks/exist') {
+    const ids = [...new Set((new URL(request.url).searchParams.get('ids') ?? '').split(','))]
+      .filter((id) => /^[a-z0-9]{6,20}$/.test(id)).slice(0, 10);
+    if (!ids.length) return json(200, { ids: [] }, { 'cache-control': 'no-store' });
+    const db = await d.db();
+    const { results } = await db
+      .prepare(`SELECT id FROM asks WHERE status != 'hidden' AND id IN (${ids.map(() => '?').join(',')})`)
+      .bind(...ids).all<{ id: string }>();
+    return json(200, { ids: results.map((r) => r.id) }, { 'cache-control': 'no-store' });
   }
 
   const one = path.match(/^\/asks\/([a-z0-9]{6,20})(?:\/(vote|report))?$/);

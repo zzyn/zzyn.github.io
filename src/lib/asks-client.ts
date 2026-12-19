@@ -225,7 +225,22 @@ export function initAsks() {
     activate(Math.min(active, Math.max(0, shown.length - 1)));
   }
   recent?.addEventListener('mouseleave', () => { if (!shown[0]?.mine) rotate(); });
-  function showMine(a: Ask) {
+  // once per visit, forget my saved questions that were deleted or hidden in review
+  let pruned = false;
+  async function pruneMine() {
+    if (pruned) return;
+    pruned = true;
+    const saved = store<Shown[]>(MINE, []);
+    if (!saved.length) return;
+    try {
+      const res = await fetch(api(`/asks/exist?ids=${saved.map((m) => encodeURIComponent(m.id)).join(',')}`));
+      if (!res.ok) return;
+      const { ids } = (await res.json()) as { ids: string[] };
+      const kept = new Set(ids);
+      keep(MINE, saved.filter((m) => kept.has(m.id)));
+    } catch {}
+  }
+    function showMine(a: Ask) {
     keep(MINE, [{ ...a, mine: true }, ...store<Shown[]>(MINE, []).filter((x) => x.id !== a.id)].slice(0, 3));
     shown = [{ ...a, mine: true }, ...shown.filter((x) => x.id !== a.id)].slice(0, 4);
     stop();
@@ -316,6 +331,7 @@ export function initAsks() {
       // the side panel: my own recent questions, then the latest public ones
       if (reset || !shown.length) {
         const pub = new Set(asks.map((a) => a.id));
+        await pruneMine();
         const mine = store<Shown[]>(MINE, []).filter((m) => Date.now() - Date.parse(m.created_at) < 14 * 864e5).map((m) => ({ ...m, public: pub.has(m.id) }));
         const fresh = shown.filter((x) => x.mine && !mine.some((m) => m.id === x.id));
         const latest = sort === 'recent' ? asks : [...asks].sort((a, b) => b.created_at.localeCompare(a.created_at));
