@@ -1,0 +1,21 @@
+name: AutoPlan
+kind: hackathon
+description: A trip-planning agent — one sentence in, a multi-stop itinerary out that weighs opening hours, queues, weather, transport, lodging and accessibility needs, with every number traced back to a SQLite source. Shipped alongside a business-travel planning agent and a smart ticket-triage desk. Built at the 2026 Shanghai openPangu Hackathon.
+descriptionZh: 智能行程规划智能体：一句话描述出行，自动结合开放时间、排队、天气、交通、住宿与无障碍需求规划多站点行程，所有数字均可追溯到 SQLite 数据来源。同场另有差旅方案编排 Agent 与智能工单分诊台两个作品。2026 上海 openPangu 黑客松作品。
+award: 10th place
+awardZh: 第十名
+url: https://github.com/zzyn/hackathon-2026-openPangu
+links:
+  - label: AutoPlan
+    url: https://autoplan.zzyn125.workers.dev/
+    image: /img/projects/openpangu-autoplan.webp
+  - label: Travel Plan Agent
+    url: https://travel-plan-agent.zzyn125.workers.dev/
+    image: /img/projects/openpangu-travel-plan.webp
+  - label: Ticket Triage
+    url: https://smart-ticket-triage.zzyn125.workers.dev/
+    image: /img/projects/openpangu-ticket-triage.webp
+tags: [AI Agent, openPangu, Function Calling, Cloudflare Workers]
+year: 2026
+date: 2026-11-17
+order: 2
