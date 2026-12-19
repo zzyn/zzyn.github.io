@@ -1,119 +1,38 @@
 ---
-// The 旅行 map: drawn at build time (Natural Earth land via world-atlas, Equal Earth projection),
-// centred on whichever meridian keeps all the places closest together — for an Asia–Pacific
-// life that means the Pacific — and framed to just the area they cover. A corner inset
-// enlarges the busiest region (江浙沪) when there is one. In the browser, nearby places merge
-// into numbered circles that split apart as you zoom (pinch, ⌘/Ctrl + scroll, double-click
-// or the buttons; drag to pan), and hovering shows names. No map service is used.
-import { geoEqualEarth, geoPath } from 'd3-geo';
-import { feature } from 'topojson-client';
-import land50 from 'world-atlas/land-50m.json';
-
+// The 旅行 map: a globe you can turn. Drawn in the browser on a canvas (orthographic
+// projection, Natural Earth land via world-atlas — coarse while turning, finer when zoomed),
+// it starts facing the middle of the places and drifts slowly until touched. Drag to turn;
+// zoom with the buttons, a pinch, ⌘/Ctrl + scroll or a double-click. Nearby places merge into
+// numbered circles that split as you zoom; hovering shows names; clicking a group flies to it.
+// Hovering a place in the list turns the globe to it. No map service is used.
 type Place = { id: string; en: string; zh: string; lat: number; lon: number; home?: boolean; recent?: boolean };
 interface Props { places: Place[] }
 const { places } = Astro.props;
-
-const atlas = land50 as unknown as { objects: { land: unknown } };
-const land = feature(atlas as never, atlas.objects.land as never);
-const norm = (lon: number, c: number) => ((lon - c + 540) % 360) - 180;
-
-// the centre meridian that makes the places' longitude span smallest
-// (then centred on the middle of that span, so the map's cut-open edge — the meridian
-// opposite the centre — falls as far from every place as possible)
-let center = 0, best = Infinity;
-for (let c = 0; c < 360; c += 5) {
-  const xs = places.map((p) => norm(p.lon, c));
-  const span = xs.length ? Math.max(...xs) - Math.min(...xs) : 360;
-  if (span < best) { best = span; center = c; }
-}
-if (places.length) {
-  const xs = places.map((p) => norm(p.lon, center));
-  center = (center + (Math.max(...xs) + Math.min(...xs)) / 2 + 360) % 360;
-}
-
-// frame: the places' bounding box, padded, at an aspect between 2:1 and 10:7
-const W = 1000;
-const probe = geoEqualEarth().rotate([-center, 0]).scale(100).translate([0, 0]);
-const pts = places.map((p) => probe([p.lon, p.lat])!).filter(Boolean);
-const [x0, x1] = pts.length ? [Math.min(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[0]))] : [-1, 1];
-const [y0, y1] = pts.length ? [Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[1]))] : [-1, 1];
-const H = Math.round(W * Math.min(0.58, Math.max(0.46, (y1 - y0 + 20) / (x1 - x0 + 20))));
-const fitTo = { type: 'MultiPoint', coordinates: places.map((p) => [p.lon, p.lat]) };
-const projection = geoEqualEarth().rotate([-center, 0]);
-if (places.length) projection.fitExtent([[W * 0.06, H * 0.08], [W * 0.94, H * 0.92]], fitTo as never);
-else projection.fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' } as never);
-projection.clipExtent([[-W * 0.05, -H * 0.05], [W * 1.05, H * 1.05]]); // a little room to pan past the frame
-const landPath = geoPath(projection).digits(1)(land as never) ?? '';
-
-// the inset: the densest 6° × 4.5° box, when it holds enough places to be worth enlarging
-let inset: null | { box: [number, number, number, number]; path: string; frame: string; w: number; h: number; x: number; y: number; proj: ReturnType<typeof geoEqualEarth> } = null;
-{
-  let top = { n: 0, lon: 0, lat: 0 };
-  for (const p of places) {
-    const n = places.filter((q) => Math.abs(norm(q.lon, p.lon)) <= 3 && Math.abs(q.lat - p.lat) <= 2.25).length;
-    if (n > top.n) top = { n, lon: p.lon, lat: p.lat };
-  }
-  if (top.n >= 8) {
-    const inBox = places.filter((q) => Math.abs(norm(q.lon, top.lon)) <= 3 && Math.abs(q.lat - top.lat) <= 2.25);
-    const lons = inBox.map((q) => q.lon), lats = inBox.map((q) => q.lat);
-    const box: [number, number, number, number] = [Math.min(...lons) - 0.6, Math.min(...lats) - 0.5, Math.max(...lons) + 0.6, Math.max(...lats) + 0.5];
-    const w = 260, h = Math.round(Math.min(200, Math.max(150, w * ((box[3] - box[1]) / (box[2] - box[0])) * 1.15)));
-    const poly = { type: 'Polygon', coordinates: [[[box[0], box[1]], [box[0], box[3]], [box[2], box[3]], [box[2], box[1]], [box[0], box[1]]]] };
-    const proj = geoEqualEarth().rotate([-center, 0]).fitExtent([[10, 10], [w - 10, h - 10]], poly as never);
-    proj.clipExtent([[0, 0], [w, h]]);
-    inset = { box, w, h, x: 14, y: H - h - 14, proj, path: geoPath(proj).digits(1)(land as never) ?? '', frame: geoPath(projection).digits(1)(poly as never) ?? '' };
-  }
-}
-
-const inInset = (p: Place) => inset && p.lon >= inset.box[0] && p.lon <= inset.box[2] && p.lat >= inset.box[1] && p.lat <= inset.box[3];
-const data = {
-  W, H,
-  places: places.map((p) => {
-    const [x, y] = projection([p.lon, p.lat])!;
-    const ins = inInset(p) && inset ? inset.proj([p.lon, p.lat]) : null;
-    return { id: p.id, en: p.en, zh: p.zh, home: !!p.home, recent: !!p.recent, x: +x.toFixed(1), y: +y.toFixed(1), ix: ins ? +ins[0].toFixed(1) : null, iy: ins ? +ins[1].toFixed(1) : null };
-  }),
-  inset: inset ? { w: inset.w, h: inset.h } : null,
-};
 ---
 <figure class="tmap" data-tmap>
   <div class="tmap__frame">
-    <svg class="tmap__main" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Map of places I've travelled to" data-tmap-svg>
-      <g data-tmap-zoom>
-        <path class="tmap__land" d={landPath} />
-        {inset && <path class="tmap__insetframe" d={inset.frame} />}
-      </g>
-      <g data-tmap-dots>
-        {data.places.map((p) => (
-          <circle class:list={['tmap__pt', { 'is-home': p.home }]} cx={p.x} cy={p.y} r="3.6"><title>{p.zh}</title></circle>
-        ))}
-      </g>
-    </svg>
-
-    {inset && (
-      <svg class="tmap__inset" viewBox={`0 0 ${inset.w} ${inset.h}`} style={`width:${(inset.w / W) * 100}%`} aria-hidden="true" data-tmap-inset>
-        <rect class="tmap__insetbg" x="0" y="0" width={inset.w} height={inset.h} rx="10" />
-        <path class="tmap__land" d={inset.path} />
-        <g data-tmap-insetdots></g>
-        <text class="tmap__insetlabel" x="10" y="16">{'放大 · Detail'}</text>
-      </svg>
-    )}
-
+    <canvas class="tmap__globe" data-tmap-canvas role="img" aria-label="Globe showing places I've travelled to"></canvas>
     <div class="tmap__zoom" aria-label="Zoom">
       <button type="button" data-tmap-in aria-label="Zoom in">+</button>
       <button type="button" data-tmap-out aria-label="Zoom out">−</button>
       <button type="button" data-tmap-reset aria-label="Reset">⟲</button>
     </div>
+    <p class="tmap__hint" data-tmap-hint><span class="t-en" lang="en">Drag to turn the globe</span><span class="t-zh" lang="zh-CN">拖动可旋转地球</span></p>
     <div class="tmap__tip" data-tmap-tip hidden></div>
   </div>
-  <script type="application/json" data-tmap-data set:html={JSON.stringify(data)} />
+  <script type="application/json" data-tmap-data set:html={JSON.stringify(places)} />
 </figure>
 
 <script>
-  type P = { id: string; en: string; zh: string; home: boolean; recent: boolean; x: number; y: number; ix: number | null; iy: number | null };
-  type Data = { W: number; H: number; places: P[]; inset: { w: number; h: number } | null };
-  const NS = 'http://www.w3.org/2000/svg';
+  import { geoOrthographic, geoPath, geoGraticule10, geoDistance, geoInterpolate } from 'd3-geo';
+  import { feature } from 'topojson-client';
+  import land110 from 'world-atlas/land-110m.json';
+
+  type P = { id: string; en: string; zh: string; lat: number; lon: number; home?: boolean; recent?: boolean };
+  type Cluster = { x: number; y: number; members: P[] };
+  const C = { ocean: '#ebe6dc', land: '#d3cec5', coast: '#f3f0e9', grid: 'rgba(23,20,15,.06)', rim: 'rgba(23,20,15,.16)', dot: '#c0412b', ink: '#17140f', paper: '#f3f0e9' };
   const lang = () => (document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en');
+  const toFeature = (t: unknown) => { const a = t as { objects: { land: unknown } }; return feature(a as never, a.objects.land as never); };
 
   let off: AbortController | null = null;
   function setup() {
@@ -123,39 +42,58 @@ const data = {
     off?.abort();
     off = new AbortController();
     const { signal } = off;
-    const data = JSON.parse(root.querySelector('[data-tmap-data]')!.textContent!) as Data;
-    const svg = root.querySelector<SVGSVGElement>('[data-tmap-svg]')!;
-    const zoomG = root.querySelector<SVGGElement>('[data-tmap-zoom]')!;
-    const dotsG = root.querySelector<SVGGElement>('[data-tmap-dots]')!;
-    const insetSvg = root.querySelector<SVGSVGElement>('[data-tmap-inset]');
-    const insetG = root.querySelector<SVGGElement>('[data-tmap-insetdots]');
-    const tip = root.querySelector<HTMLElement>('[data-tmap-tip]')!;
+
+    const places = JSON.parse(root.querySelector('[data-tmap-data]')!.textContent!) as P[];
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-tmap-canvas]')!;
+    const ctx = canvas.getContext('2d')!;
     const frame = root.querySelector<HTMLElement>('.tmap__frame')!;
-    const { W, H } = data;
+    const tip = root.querySelector<HTMLElement>('[data-tmap-tip]')!;
+    const hint = root.querySelector<HTMLElement>('[data-tmap-hint]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let k = 1, tx = 0, ty = 0;
-    let focusId: string | null = null;
-    type Cluster = { x: number; y: number; members: P[] };
-    let mainClusters: Cluster[] = [];
-    let insetClusters: Cluster[] = [];
-
-    const unitsPerPx = () => W / (svg.getBoundingClientRect().width || W);
-    const clamp = () => {
-      k = Math.max(1, Math.min(16, k));
-      tx = Math.min(W * 0.05, Math.max(W - W * k - W * 0.05, tx));
-      ty = Math.min(H * 0.05, Math.max(H - H * k - H * 0.05, ty));
+    const land = toFeature(land110);
+    let fineLand: ReturnType<typeof toFeature> | null = null;
+    let fine = false;
+    const loadFine = () => {
+      if (fine) return;
+      fine = true;
+      import('world-atlas/land-50m.json').then((m) => { fineLand = toFeature(m.default); });
     };
 
-    /** dot radius (px) for a cluster of n */
-    const radius = (n: number) => (n > 1 ? 7 + Math.min(6, Math.sqrt(n) * 1.6) : 4);
+    // start facing the middle of the places (their mean direction on the sphere)
+    const rad = Math.PI / 180;
+    const v = places.reduce((a, p) => [a[0] + Math.cos(p.lat * rad) * Math.cos(p.lon * rad), a[1] + Math.cos(p.lat * rad) * Math.sin(p.lon * rad), a[2] + Math.sin(p.lat * rad)], [0, 0, 0]);
+    const home: [number, number] = places.length ? [Math.atan2(v[1], v[0]) / rad, Math.atan2(v[2], Math.hypot(v[0], v[1])) / rad] : [120, 20];
+    const homeRot = (): [number, number] => [-home[0], -home[1] * 0.8];
+    let rot: [number, number] = homeRot();
+    let k = 1;
+    let W = 0, H = 0, R = 0, dpr = 1;
+    let focusId: string | null = null;
+    let clusters: Cluster[] = [];
+    let spinning = !reduce;
+    let anim: number | null = null;
 
+    const projection = geoOrthographic().clipAngle(90).precision(0.5);
+    const path = geoPath(projection, ctx);
+    const graticule = geoGraticule10();
+
+    function size() {
+      W = frame.clientWidth;
+      H = Math.round(Math.min(620, Math.max(300, W * (W < 600 ? 0.95 : 0.62)))); // nearly square on phones: a bigger globe
+      dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.height = `${H}px`;
+      R = Math.min(W, H) * 0.45;
+    }
+
+    const radius = (n: number) => (n > 1 ? 8 + Math.min(7, Math.sqrt(n) * 1.8) : 4.5);
     /** greedy clustering in screen space, then merge any bubbles that would touch */
-    function cluster(pts: { p: P; x: number; y: number }[], r: number, unit: number): Cluster[] {
+    function cluster(pts: { p: P; x: number; y: number }[]): Cluster[] {
       let out: Cluster[] = [];
       for (const q of pts) {
-        const c = out.find((c) => Math.hypot(c.x - q.x, c.y - q.y) < r);
-        if (c) c.members.push(q.p);
-        else out.push({ x: q.x, y: q.y, members: [q.p] });
+        const c = out.find((c) => Math.hypot(c.x - q.x, c.y - q.y) < 12);
+        if (c) c.members.push(q.p); else out.push({ x: q.x, y: q.y, members: [q.p] });
       }
       const at = new Map(pts.map((q) => [q.p.id, q]));
       const centre = (ms: P[]) => ({ x: ms.reduce((s, m) => s + at.get(m.id)!.x, 0) / ms.length, y: ms.reduce((s, m) => s + at.get(m.id)!.y, 0) / ms.length });
@@ -164,7 +102,7 @@ const data = {
         merged = false;
         outer: for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) {
           const a = out[i], b = out[j];
-          if (Math.hypot(a.x - b.x, a.y - b.y) < (radius(a.members.length) + radius(b.members.length) + 2) * unit) {
+          if (Math.hypot(a.x - b.x, a.y - b.y) < radius(a.members.length) + radius(b.members.length) + 2) {
             const ms = [...a.members, ...b.members];
             out.splice(j, 1);
             out[i] = { ...centre(ms), members: ms };
@@ -176,188 +114,196 @@ const data = {
       return out;
     }
 
-    function drawClusters(g: SVGGElement, cs: Cluster[], scale: number, where: 'main' | 'inset') {
-      g.replaceChildren();
-      for (const [i, c] of cs.entries()) {
-        const n = c.members.length;
-        const el = document.createElementNS(NS, 'g');
-        el.setAttribute('class', 'tmap__dot' + (n > 1 ? ' is-cluster' : '') + (c.members.some((m) => m.home) && n === 1 ? ' is-home' : '') + (c.members.some((m) => m.recent) ? ' is-recent' : '') + (focusId && c.members.some((m) => m.id === focusId) ? ' is-on' : ''));
-        el.dataset.i = String(i);
-        el.dataset.where = where;
-        const r = radius(n) * scale;
-        if (c.members.some((m) => m.recent)) {
-          const halo = document.createElementNS(NS, 'circle');
-          halo.setAttribute('class', 'tmap__halo');
-          Object.entries({ cx: c.x, cy: c.y, r: r * 2.6 }).forEach(([a, v]) => halo.setAttribute(a, String(v)));
-          el.appendChild(halo);
+    function draw(t = performance.now()) {
+      projection.translate([W / 2, H / 2]).scale(R * k).rotate([rot[0], rot[1], 0]);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.beginPath(); path({ type: 'Sphere' } as never); ctx.fillStyle = C.ocean; ctx.fill();
+      ctx.beginPath(); path(graticule as never); ctx.strokeStyle = C.grid; ctx.lineWidth = 0.6; ctx.stroke();
+      ctx.beginPath(); path((k > 2 && fineLand ? fineLand : land) as never); ctx.fillStyle = C.land; ctx.fill();
+      ctx.strokeStyle = C.coast; ctx.lineWidth = 0.6; ctx.stroke();
+      ctx.beginPath(); path({ type: 'Sphere' } as never); ctx.strokeStyle = C.rim; ctx.lineWidth = 1; ctx.stroke();
+
+      // places on the near side of the globe
+      const centre: [number, number] = [-rot[0], -rot[1]];
+      const pts = places
+        .filter((p) => geoDistance([p.lon, p.lat], centre) < Math.PI / 2 - 0.02)
+        .map((p) => { const [x, y] = projection([p.lon, p.lat])!; return { p, x, y }; });
+      clusters = cluster(pts);
+      for (const c of clusters) {
+        const n = c.members.length, r = radius(n);
+        const on = !!focusId && c.members.some((m) => m.id === focusId);
+        if (c.members.some((m) => m.recent) && !reduce) {
+          const ph = (t / 2800) % 1;
+          ctx.beginPath(); ctx.arc(c.x, c.y, r + ph * 14, 0, 2 * Math.PI);
+          ctx.fillStyle = `rgba(192,65,43,${0.25 * (1 - ph)})`; ctx.fill();
         }
-        const dot = document.createElementNS(NS, 'circle');
-        Object.entries({ cx: c.x, cy: c.y, r }).forEach(([a, v]) => dot.setAttribute(a, String(v)));
-        el.appendChild(dot);
+        const isHome = n === 1 && !!c.members[0].home;
+        ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 2 * Math.PI);
+        ctx.fillStyle = on ? C.ink : isHome ? C.paper : C.dot; ctx.fill();
+        ctx.lineWidth = isHome ? 2.4 : 1.4; ctx.strokeStyle = isHome && !on ? C.dot : C.paper; ctx.stroke();
         if (n > 1) {
-          const t = document.createElementNS(NS, 'text');
-          Object.entries({ x: c.x, y: c.y, 'font-size': 9.5 * scale }).forEach(([a, v]) => t.setAttribute(a, String(v)));
-          t.textContent = String(n);
-          el.appendChild(t);
-        } else if (where === 'main' && k >= 3.5) {
-          const t = document.createElementNS(NS, 'text');
-          t.setAttribute('class', 'tmap__label');
-          Object.entries({ x: c.x + 7 * scale, y: c.y, 'font-size': 11 * scale }).forEach(([a, v]) => t.setAttribute(a, String(v)));
-          t.textContent = c.members[0][lang()];
-          el.appendChild(t);
+          ctx.fillStyle = C.paper; ctx.font = '700 10px ui-sans-serif, system-ui, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), c.x, c.y + 0.5);
+        } else if (k >= 3) {
+          const name = c.members[0][lang()];
+          ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          ctx.lineWidth = 3; ctx.strokeStyle = C.paper; ctx.strokeText(name, c.x + 8, c.y);
+          ctx.fillStyle = '#4a453d'; ctx.fillText(name, c.x + 8, c.y);
         }
-        g.appendChild(el);
       }
     }
 
-    function render() {
-      zoomG.setAttribute('transform', `translate(${tx} ${ty}) scale(${k})`);
-      const u = unitsPerPx();
-      const scr = data.places.map((p) => ({ p, x: p.x * k + tx, y: p.y * k + ty }));
-      mainClusters = cluster(scr, 11 * u, u * 0.9);
-      drawClusters(dotsG, mainClusters, u * 0.9, 'main');
-      insetSvg?.classList.toggle('is-off', k > 1.3); // zoomed in: the inset only gets in the way
-      const iw = insetSvg?.getBoundingClientRect().width ?? 0;
-      if (insetSvg && insetG && data.inset && iw > 0) { // hidden on phones
-        const ui = data.inset.w / iw;
-        const pts = data.places.filter((p) => p.ix != null).map((p) => ({ p, x: p.ix!, y: p.iy! }));
-        insetClusters = cluster(pts, 10 * ui, ui * 0.85);
-        drawClusters(insetG, insetClusters, ui * 0.85, 'inset');
+    // frames: drift while idle, run a fly-to, keep the recent trip's halo pulsing
+    let flight: null | { from: [number, number]; to: [number, number]; k0: number; k1: number; t0: number; ms: number } = null;
+    let dragging = false, moved = false;
+    let last = performance.now();
+    let shownAt = performance.now();
+    function tick(t: number) {
+      const dt = Math.min(64, t - last);
+      last = t;
+      if (flight) {
+        const u = Math.min(1, (t - flight.t0) / flight.ms), e = 1 - Math.pow(1 - u, 3);
+        const g = geoInterpolate([-flight.from[0], -flight.from[1]], [-flight.to[0], -flight.to[1]])(e);
+        rot = [-g[0], -g[1]];
+        k = flight.k0 + (flight.k1 - flight.k0) * e;
+        if (u >= 1) flight = null;
+      } else if (spinning && !dragging && t - shownAt > 4000) {
+        rot = [rot[0] + dt * 0.0015, rot[1]]; // 1.5° a second, after a moment to look
       }
+      draw(t);
+      anim = requestAnimationFrame(tick);
     }
+    const flyTo = (lon: number, lat: number, k1 = k) => {
+      spinning = false;
+      const kk = Math.max(1, Math.min(12, k1));
+      flight = { from: [...rot], to: [-lon, -Math.max(-60, Math.min(60, lat))], k0: k, k1: kk, t0: performance.now(), ms: 900 };
+      if (kk > 2) loadFine();
+    };
 
-    // tooltip
-    function showTip(c: Cluster, anchor: Element) {
+    // hit-testing and the tooltip
+    const at = (e: { clientX: number; clientY: number }) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const hitTest = (x: number, y: number) => clusters.find((c) => Math.hypot(c.x - x, c.y - y) <= radius(c.members.length) + 3) ?? null;
+    function showTip(c: Cluster) {
       const L = lang();
       const counts = new Map<string, number>();
       for (const m of c.members) counts.set(m[L], (counts.get(m[L]) ?? 0) + 1);
-      const all = [...counts.entries()];
-      const shown = all.slice(0, 7);
-      const more = all.length - shown.length;
-      tip.innerHTML = shown.map(([n, x]) => `<span>${n.replace(/</g, '&lt;')}${x > 1 ? ` ×${x}` : ''}</span>`).join('') + (more > 0 ? `<em>${L === 'zh' ? `等 ${all.length} 处` : `+${more} more`}</em>` : '');
+      const all = [...counts.entries()], shown = all.slice(0, 7), more = all.length - shown.length;
+      tip.innerHTML = shown.map(([n, x]) => `<span>${n.replace(/</g, '&lt;')}${x > 1 ? ` ×${x}` : ''}</span>`).join('')
+        + (more > 0 ? `<em>${L === 'zh' ? `等 ${all.length} 处` : `+${more} more`}</em>` : '');
       tip.hidden = false;
-      const fr = frame.getBoundingClientRect(), ar = anchor.getBoundingClientRect();
-      const left = Math.min(fr.width - tip.offsetWidth - 6, Math.max(6, ar.left - fr.left + ar.width / 2 - tip.offsetWidth / 2));
-      const top = ar.top - fr.top - tip.offsetHeight - 8;
+      const left = Math.min(W - tip.offsetWidth - 6, Math.max(6, c.x - tip.offsetWidth / 2));
+      const top = c.y - radius(c.members.length) - tip.offsetHeight - 8;
       tip.style.left = `${left}px`;
-      tip.style.top = `${top < 4 ? ar.bottom - fr.top + 8 : top}px`;
+      tip.style.top = `${top < 4 ? c.y + 14 : top}px`;
     }
     const hideTip = () => { tip.hidden = true; };
-    const clusterOf = (el: Element) => {
-      const g = el.closest<SVGGElement>('.tmap__dot');
-      if (!g) return null;
-      return { g, c: (g.dataset.where === 'inset' ? insetClusters : mainClusters)[Number(g.dataset.i)] };
+    let hovered: Cluster | null = null;
+    const setHovered = (c: Cluster | null) => {
+      if (c === hovered) return;
+      hovered = c;
+      if (c) showTip(c); else hideTip();
+      window.dispatchEvent(new CustomEvent('tmap:hover', { detail: c ? c.members.map((m) => m.id) : [] }));
     };
-    root.addEventListener('pointerover', (e) => {
-      const hit = clusterOf(e.target as Element);
-      if (!hit) return;
-      showTip(hit.c, hit.g);
-      window.dispatchEvent(new CustomEvent('tmap:hover', { detail: hit.c.members.map((m) => m.id) }));
-    });
-    root.addEventListener('pointerout', (e) => {
-      if (!clusterOf(e.target as Element)) return;
-      hideTip();
-      window.dispatchEvent(new CustomEvent('tmap:hover', { detail: [] }));
-    });
 
-    // zoom helpers (around a point in viewBox units)
-    const zoomAt = (factor: number, cx = W / 2, cy = H / 2) => {
-      const nk = Math.max(1, Math.min(16, k * factor));
-      tx = cx - ((cx - tx) * nk) / k;
-      ty = cy - ((cy - ty) * nk) / k;
-      k = nk;
-      clamp();
-      render();
-    };
-    const toView = (clientX: number, clientY: number) => {
-      const r = svg.getBoundingClientRect();
-      return [((clientX - r.left) / r.width) * W, ((clientY - r.top) / r.height) * H];
-    };
-    // the buttons zoom around the middle of the places currently in view, not the empty ocean
-    const placesCentre = () => {
-      const vis = data.places.map((p) => [p.x * k + tx, p.y * k + ty]).filter(([x, y]) => x >= 0 && x <= W && y >= 0 && y <= H);
-      if (!vis.length) return [W / 2, H / 2];
-      return [vis.reduce((s, v) => s + v[0], 0) / vis.length, vis.reduce((s, v) => s + v[1], 0) / vis.length];
-    };
-    root.querySelector('[data-tmap-in]')!.addEventListener('click', () => zoomAt(1.8, ...placesCentre()));
-    root.querySelector('[data-tmap-out]')!.addEventListener('click', () => zoomAt(1 / 1.8, ...placesCentre()));
-    root.querySelector('[data-tmap-reset]')!.addEventListener('click', () => { k = 1; tx = 0; ty = 0; render(); });
-
-    // clicking: a cluster zooms in on itself, a single place scrolls to its entry
-    svg.addEventListener('click', (e) => {
-      if (moved) return;
-      const hit = clusterOf(e.target as Element);
-      if (!hit) return;
-      if (hit.c.members.length > 1) zoomAt(2.4, hit.c.x, hit.c.y);
-      else document.getElementById(`t-${hit.c.members[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    insetSvg?.addEventListener('click', (e) => {
-      const hit = clusterOf(e.target as Element);
-      if (!hit) return;
-      if (hit.c.members.length === 1) document.getElementById(`t-${hit.c.members[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      else {
-        // zoom the main map onto this group
-        const ms = hit.c.members;
-        const cx = ms.reduce((s, m) => s + m.x, 0) / ms.length, cy = ms.reduce((s, m) => s + m.y, 0) / ms.length;
-        k = 10; tx = W / 2 - cx * k; ty = H / 2 - cy * k; clamp(); render();
-        svg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-    svg.addEventListener('dblclick', (e) => { e.preventDefault(); const [x, y] = toView(e.clientX, e.clientY); zoomAt(2, x, y); });
-
-    // ⌘/Ctrl + wheel and trackpad pinch (which arrives as ctrl + wheel); plain scrolling scrolls the page
-    svg.addEventListener('wheel', (e) => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      const [x, y] = toView(e.clientX, e.clientY);
-      zoomAt(Math.exp(-e.deltaY * 0.01), x, y);
-    }, { passive: false });
-
-    // drag to pan; two fingers to pinch
+    // turning and zooming
     const pointers = new Map<number, { x: number; y: number }>();
-    let moved = false, start = { x: 0, y: 0, tx: 0, ty: 0, d: 0, k: 1 };
-    svg.addEventListener('pointerdown', (e) => {
+    let start = { x: 0, y: 0, rot: [0, 0] as [number, number], d: 0, k: 1 };
+    canvas.addEventListener('pointerdown', (e) => {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      svg.setPointerCapture(e.pointerId);
-      moved = false;
+      canvas.setPointerCapture(e.pointerId);
+      dragging = true; moved = false; spinning = false; flight = null;
+      hint.classList.add('is-gone');
       const ps = [...pointers.values()];
-      start = { x: e.clientX, y: e.clientY, tx, ty, k, d: ps.length === 2 ? Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) : 0 };
-    });
-    svg.addEventListener('pointermove', (e) => {
-      if (!pointers.has(e.pointerId)) return;
+      start = { x: e.clientX, y: e.clientY, rot: [...rot], k, d: ps.length === 2 ? Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y) : 0 };
+    }, { signal });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) {
+        const [x, y] = at(e);
+        const c = hitTest(x, y);
+        canvas.style.cursor = c ? 'pointer' : 'grab';
+        setHovered(c);
+        return;
+      }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const ps = [...pointers.values()];
-      const u = unitsPerPx();
       if (ps.length === 2 && start.d) {
         const d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
-        const [cx, cy] = toView((ps[0].x + ps[1].x) / 2, (ps[0].y + ps[1].y) / 2);
-        const nk = Math.max(1, Math.min(16, start.k * (d / start.d)));
-        tx = cx - ((cx - start.tx) * nk) / start.k; ty = cy - ((cy - start.ty) * nk) / start.k; k = nk;
-        moved = true; clamp(); render(); return;
+        k = Math.max(1, Math.min(12, start.k * (d / start.d)));
+        moved = true;
+        if (k > 2) loadFine();
+        return;
       }
-      if (k === 1 && e.pointerType !== 'mouse') return; // let a one-finger swipe scroll the page
-      const dx = (e.clientX - start.x) * u, dy = (e.clientY - start.y) * u;
-      if (Math.abs(dx) + Math.abs(dy) > 3 * u) moved = true;
-      if (!moved) return;
-      tx = start.tx + dx; ty = start.ty + dy; clamp(); render();
-    });
-    const up = (e: PointerEvent) => { pointers.delete(e.pointerId); if (pointers.size === 1) { const [p] = [...pointers.values()]; start = { x: p.x, y: p.y, tx, ty, k, d: 0 }; } };
-    svg.addEventListener('pointerup', up);
-    svg.addEventListener('pointercancel', up);
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      const s = 0.25 / k;
+      rot = [start.rot[0] + dx * s, Math.max(-75, Math.min(75, start.rot[1] - dy * s))];
+      setHovered(null);
+    }, { signal });
+    const up = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (!pointers.size) dragging = false;
+      else { const [p] = [...pointers.values()]; start = { x: p.x, y: p.y, rot: [...rot], k, d: 0 }; }
+    };
+    canvas.addEventListener('pointerup', up, { signal });
+    canvas.addEventListener('pointercancel', up, { signal });
+    canvas.addEventListener('pointerleave', () => setHovered(null), { signal });
+    canvas.addEventListener('click', (e) => {
+      if (moved) return;
+      const [x, y] = at(e);
+      const c = hitTest(x, y);
+      if (!c) return;
+      if (c.members.length > 1) {
+        const lon = c.members.reduce((s, m) => s + m.lon, 0) / c.members.length;
+        const lat = c.members.reduce((s, m) => s + m.lat, 0) / c.members.length;
+        flyTo(lon, lat, k * 2.6);
+      } else document.getElementById(`t-${c.members[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, { signal });
+    canvas.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      const [x, y] = at(e);
+      const g = projection.invert?.([x, y]);
+      if (g) flyTo(g[0], g[1], k * 2);
+    }, { signal });
+    canvas.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey) return; // plain scrolling scrolls the page
+      e.preventDefault();
+      spinning = false;
+      k = Math.max(1, Math.min(12, k * Math.exp(-e.deltaY * 0.01)));
+      if (k > 2) loadFine();
+    }, { passive: false, signal });
+    root.querySelector('[data-tmap-in]')!.addEventListener('click', () => { spinning = false; flight = null; k = Math.min(12, k * 1.8); if (k > 2) loadFine(); }, { signal });
+    root.querySelector('[data-tmap-out]')!.addEventListener('click', () => { spinning = false; flight = null; k = Math.max(1, k / 1.8); }, { signal });
+    root.querySelector('[data-tmap-reset]')!.addEventListener('click', () => {
+      flight = { from: [...rot], to: homeRot(), k0: k, k1: 1, t0: performance.now(), ms: 900 };
+      spinning = !reduce;
+    }, { signal });
 
-    // the list asks us to point at a place
+    // the list asks us to point at a place: turn to it
+    let focusTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener('tmap:focus', ((e: CustomEvent<string | null>) => {
       focusId = e.detail;
-      render();
+      clearTimeout(focusTimer);
       if (!focusId) { hideTip(); return; }
-      const el = root.querySelector('.tmap__dot.is-on');
-      const hit = el && clusterOf(el);
-      if (hit) showTip(hit.c, hit.g);
+      const p = places.find((x) => x.id === focusId);
+      if (p) flyTo(p.lon, p.lat, Math.max(k, 1.6));
+      focusTimer = setTimeout(() => {
+        const c = clusters.find((c) => c.members.some((m) => m.id === focusId));
+        if (c && focusId) showTip(c);
+      }, 950);
     }) as EventListener, { signal });
 
-    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
-    addEventListener('resize', render, { signal });
-    render();
+    // animate only while the globe is on screen
+    let shownOnce = false;
+    const io = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && anim == null) { last = performance.now(); if (!shownOnce) { shownOnce = true; shownAt = last; } anim = requestAnimationFrame(tick); }
+      else if (!en.isIntersecting && anim != null) { cancelAnimationFrame(anim); anim = null; }
+    });
+    io.observe(canvas);
+    signal.addEventListener('abort', () => { io.disconnect(); if (anim != null) cancelAnimationFrame(anim); });
+    addEventListener('resize', () => { size(); draw(); }, { signal });
+    size();
+    draw();
   }
   document.addEventListener('astro:page-load', setup);
 </script>
