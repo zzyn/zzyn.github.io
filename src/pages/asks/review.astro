@@ -28,8 +28,10 @@ import { site } from '../../site.config';
 </Sheet>
 
 <script>
-  import { renderMarkdown, escapeHtml } from '../../lib/markdown';
-  type Ask = { id: string; question: string; answer: string; lang: string; status: string; created_at: string; cites?: string };
+  import { escapeHtml } from '../../lib/markdown';
+  import { renderAnswer } from '../../lib/answer';
+  type Ask = { id: string; question: string; answer: string; lang: string; status: string; created_at: string; cites?: string; votes?: number; reports?: number; mode?: string };
+  type Report = { ask_id: string; note: string; created_at: string };
   const KEY = 'asks-admin-token';
 
   function setup() {
@@ -45,6 +47,7 @@ import { site } from '../../site.config';
     let token = localStorage.getItem(KEY) || '';
     let filter = 'pending';
     let asks: Ask[] = [];
+    let reports: Report[] = [];
 
     const api = (path: string, init: RequestInit = {}) =>
       fetch(new URL(path, endpoint), { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
@@ -78,9 +81,10 @@ import { site } from '../../site.config';
       msg.textContent = shown.length ? '' : 'Nothing here.';
       list.innerHTML = shown.map((a) => `
         <li class="review__item is-${a.status}" data-id="${escapeHtml(a.id)}">
-          <p class="review__meta">${new Date(a.created_at).toLocaleString()} · ${a.lang} · <b>${a.status}</b> · cites ${JSON.parse(a.cites || '[]').length}</p>
+          <p class="review__meta">${new Date(a.created_at).toLocaleString()} · ${a.lang} · <b>${a.status}</b> · ${a.mode === 'read' ? 'reading path · ' : ''}cites ${JSON.parse(a.cites || '[]').length} · ▲ ${a.votes ?? 0}${a.reports ? ` · <b class="review__flag">⚑ ${a.reports} report${a.reports > 1 ? 's' : ''}</b>` : ''}</p>
+          ${reports.filter((r) => r.ask_id === a.id).map((r) => `<p class="review__report">⚑ ${escapeHtml(r.note || '(no note)')} <small>${new Date(r.created_at).toLocaleString()}</small></p>`).join('')}
           <p class="review__q">${escapeHtml(a.question)}</p>
-          <details><summary>answer</summary><div class="prose">${renderMarkdown(a.answer)}</div></details>
+          <details><summary>answer</summary><div class="ans">${renderAnswer(a.answer, JSON.parse((a as { refs?: string }).refs || '[]'))}</div></details>
           <p class="review__actions">
             ${a.status !== 'public' ? '<button data-act="public">publish</button>' : ''}
             ${a.status !== 'hidden' ? '<button data-act="hidden">hide</button>' : ''}
@@ -94,7 +98,9 @@ import { site } from '../../site.config';
       const res = await api('/admin/asks');
       if (res.status === 401) { msg.textContent = 'Wrong token.'; localStorage.removeItem(KEY); token = ''; login.hidden = false; bar.hidden = true; return; }
       if (!res.ok) { msg.textContent = `Error ${res.status}`; return; }
-      asks = ((await res.json()) as { asks: Ask[] }).asks;
+      const data = (await res.json()) as { asks: Ask[]; reports?: Report[] };
+      asks = data.asks;
+      reports = data.reports ?? [];
       login.hidden = true;
       bar.hidden = false;
       render();

@@ -28,12 +28,12 @@ const paths = rows.map((r, i) => {
 });
 // what the client needs to light a material: [x, row, title]
 const index = Object.fromEntries(
-  materials.map((m) => [m.id, [x(m.date), rows.findIndex((r) => r.id === m.topic), m.type === 'book' ? `《${m.title}》` : m.title]]),
+  materials.map((m) => [m.id, [x(m.date), rows.findIndex((r) => r.id === m.topic), m.type === 'book' ? `《${m.title}》` : m.title, Number(m.date.slice(0, 4))]]),
 );
 const counts = { books: materials.filter((m) => m.type === 'book').length, all: materials.length };
 ---
 <section class="others" data-others>
-  <h2 class="others__title"><T text={t.asksOthers} /></h2>
+  <h2 class="others__title"><T en="Being asked now" zh="别人正在问" /></h2>
   <p class="others__count" data-others-count></p>
 
   <div class="mmap" style={`--rows:${rows.length}`}>
@@ -58,6 +58,7 @@ const counts = { books: materials.filter((m) => m.type === 'book').length, all: 
   </p>
 
   <ol class="others__recent" data-recent></ol>
+  <p class="others__empty" data-recent-empty hidden></p>
   <a class="others__more" href="#all-asks" data-others-more hidden><T en="See the answers they got" zh="看看他们得到的回答" /> <span aria-hidden="true">↓</span></a>
 
   <script type="application/json" data-mmap set:html={JSON.stringify({ W, ROW, H, index })} />

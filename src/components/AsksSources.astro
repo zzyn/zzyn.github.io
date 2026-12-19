@@ -1,0 +1,35 @@
+---
+// 回答从哪里来: what the asks page answers from, counted at build time.
+import T from './T.astro';
+import { getMaterials } from '../lib/materials';
+
+const ms = await getMaterials();
+const n = (f: (m: (typeof ms)[number]) => boolean) => ms.filter(f).length;
+const books = n((m) => m.type === 'book');
+const read = n((m) => m.type === 'book' && m.shelf === 'done');
+const reading = n((m) => m.type === 'book' && m.shelf === 'doing');
+const roles = n((m) => m.type === 'journey');
+const projects = n((m) => m.type === 'project');
+const writings = n((m) => m.type === 'writing');
+const videos = n((m) => m.type === 'video');
+const years = [ms[0]?.date.slice(0, 4), new Date().getFullYear()];
+const updated = new Date().toISOString().slice(0, 10);
+---
+<section class="sources-note">
+  <h2 class="sources-note__title"><T en="Where the answers come from" zh="回答从哪里来" /></h2>
+  <div class="sources-note__stats">
+    <div><b>{books.toLocaleString('en-US')}</b><span><T en={`books I've marked on Douban — ${read} read, ${reading} reading, the rest to read`} zh={`本豆瓣标记的书：读过 ${read}、在读 ${reading}，其余想读`} /></span></div>
+    <div><b>{roles}</b><span><T en={`roles, ${years[0]}–${years[1]}`} zh={`段经历，${years[0]}–${years[1]} 年`} /></span></div>
+    <div><b>{projects + writings + videos}</b><span><T en={`projects, writings and videos`} zh={`个项目、文章和视频`} /></span></div>
+  </div>
+  <div class="sources-note__text prose">
+    <p><T en="Ask what I think and the answer goes back to these: the books I've read, am reading or want to read, the roles I've had and the things I've built, plus my About page. Each cited one is numbered and links to the original." zh="问我怎么看，回答会回到这些材料：我读过、在读、想读的书，我的经历和做过的项目，以及关于页。每一处引用都有编号，点开就是原文。" /></p>
+    <p><T en="“Where to start reading” builds a reading path from my shelves. Sections marked AI inference are the model's own reasoning, not something in the sources." zh="「从哪读起」会从我的书架里排一条阅读路线。标着「AI推演」的段落，是模型自己的推理，不是材料里的原话。" /></p>
+    <p><T en={`Answers are written by AI from these materials, not by me in person. Materials updated ${updated}.`} zh={`回答由 AI 根据这些材料整理，不是我本人回复。材料更新于 ${updated}。`} /></p>
+  </div>
+  <p class="sources-note__links">
+    <a href="/recs/#books"><T en="My shelves" zh="我的书架" /> →</a>
+    <a href="/journey/"><T en="Journey" zh="历程" /> →</a>
+    <a href="mailto:zzyn125@gmail.com?subject=asks"><T en="Feedback" zh="反馈问题" /> →</a>
+  </p>
+</section>

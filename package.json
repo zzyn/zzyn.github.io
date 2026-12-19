@@ -17,6 +17,7 @@
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "astro": "^7.5.2",
+    "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sass": "^2.1.0"

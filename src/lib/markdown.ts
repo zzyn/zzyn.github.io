@@ -3,9 +3,8 @@
 export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** A deliberately small Markdown subset: paragraphs, bullet lists, **bold**, *italic*, `code`, [links](https://…). */
-export function renderMarkdown(src: string): string {
-  const inline = (s: string) =>
+/** inline Markdown: **bold**, *italic*, `code`, [links](https://…) — escapes HTML first */
+export const inline = (s: string) =>
     escapeHtml(s)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -14,6 +13,9 @@ export function renderMarkdown(src: string): string {
         const external = !url.startsWith('/');
         return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
       });
+
+/** A deliberately small Markdown subset: paragraphs, bullet lists, **bold**, *italic*, `code`, [links](https://…). */
+export function renderMarkdown(src: string): string {
   return src
     .trim()
     .split(/\n{2,}/)

@@ -1,53 +1,148 @@
 ---
-// 问问 / asks: a visitor asks one question, my AI version answers from the site's content
-// with sources, and the Q&A is saved for me to review. Approved ones are listed below.
-// Backed by the chat worker (POST /ask, GET /asks); see chat-worker/src/index.ts.
+// 问问 / asks — after ask.lizheng.ai. A visitor asks one question (or where to start reading
+// on a topic, optionally with their situation); my AI version answers from the site and the
+// materials it can cite, with numbered sources, shown with its progress. Answers are saved
+// for me to review; approved ones are listed, voted on and shareable (?q=<id>).
+// Backed by the chat worker (see chat-worker/src/ask.ts). Client: src/lib/asks-client.ts.
 import Sheet from '../layouts/Sheet.astro';
 import T from '../components/T.astro';
 import MaterialsMap from '../components/MaterialsMap.astro';
+import AsksSources from '../components/AsksSources.astro';
 import { site } from '../site.config';
 import { t } from '../i18n';
+import { getMaterials } from '../lib/materials';
 
+const books = (await getMaterials()).filter((m) => m.type === 'book').length;
 const config = {
   endpoint: site.chatEndpoint,
-  placeholder: t.askPlaceholder,
-  saved: t.askSaved,
+  site: site.url,
+  placeholder: {
+    think: { en: "What have you been trying to figure out?", zh: '有什么你一直想弄明白的问题？' },
+    read: { en: 'Which topic do you want to start reading on?', zh: '想从哪个话题读起？' },
+  },
+  saved: { en: "Got it — I'll read it, and may publish it.", zh: '收到。我会看，审核通过后会公开。' },
+  shareLater: { en: 'A share link appears once it is published.', zh: '公开后会有分享链接。' },
   none: t.asksNone,
   count: { en: '{n} questions answered in public', zh: '已有 {n} 个公开问答' },
   yours: { en: 'your question', zh: '你的问题' },
+  pending: { en: 'awaiting review', zh: '待审核' },
+  noneYet: { en: 'No public questions yet. Ask one — once I approve it, it shows here.', zh: '还没有公开的问答。问一个吧，我审核通过后就会出现在这里。' },
+  left: { en: '{n} questions left today', zh: '今天还能问 {n} 次' },
+  daily: { en: "That's all the questions for today — come back tomorrow.", zh: '今天的提问次数用完了，明天再来吧。' },
   loadError: t.asksLoadError,
   offline: t.chatOffline,
   error: t.chatError,
   quota: t.chatQuota,
+  helpful: { en: 'Helpful', zh: '有帮助' },
+  similar: { en: 'Ask something similar', zh: '问个类似的' },
+  report: { en: 'Feedback or report', zh: '反馈或举报' },
+  reportAsk: { en: "What's wrong with this answer? (optional)", zh: '这条回答有什么问题？（可不填）' },
+  reported: { en: 'Thanks — I will take a look.', zh: '收到，谢谢，我会看一下。' },
+  share: { en: 'Share this answer', zh: '分享这条回答' },
+  copy: { en: 'Copy link', zh: '复制链接' },
+  copied: { en: 'Copied', zh: '已复制' },
+  qr: { en: 'QR code', zh: '二维码' },
+  send: { en: 'Send to a friend…', zh: '发给朋友…' },
+  more: { en: 'More questions', zh: '看更多问题' },
+  lit: { en: 'The {n} lit are the sources this answer cites, from {a} to {b}. Click a number to open it.', zh: '亮着的 {n} 份是这条回答引用的，从 {a} 年到 {b} 年。点编号打开原文。' },
+  litSame: { en: 'The {n} lit are the sources this answer cites, all from {a}. Click a number to open it.', zh: '亮着的 {n} 份是这条回答引用的，都在 {a} 年。点编号打开原文。' },
+  litOne: { en: 'The lit one is the source this answer cites. Click the number to open it.', zh: '亮着的 1 份是这条回答引用的。点编号打开原文。' },
+  mapNote: { en: 'Each thin line is one piece of material: a row per topic, newer to the right.', zh: '每一道细线是一份材料：按主题分行，越往右越新。' },
+  thisQ: { en: 'this question', zh: '这个问题' },
+  ai: t.askAiNote,
 };
+const steps = [
+  { en: 'Searching the sources', zh: '查找原文' },
+  { en: 'Matching materials', zh: '匹配材料' },
+  { en: 'Writing the answer', zh: '整理回答' },
+  { en: 'Checking the sources', zh: '核对出处' },
+];
+const situation = [
+  { key: 'doing', en: "What I'm working on", zh: '我现在做什么' },
+  { key: 'stuck', en: 'Where I am stuck, and what limits me', zh: '现在的情况、卡点或限制' },
+  { key: 'tried', en: "What I've tried", zh: '已经试过什么' },
+  { key: 'want', en: 'What result I want', zh: '希望达到的结果' },
+];
 ---
-<Sheet section="asks">
+<Sheet section="asks" title={{ en: 'Stuck? Ask me', zh: '卡住了，问问我' }} description="Ask Zack Zou: answers from his books, roles and projects, each source numbered and linked.">
   <div class="asks" data-asks>
     <script type="application/json" data-asks-config set:html={JSON.stringify(config)} />
-    <p class="asks__intro"><T text={t.asksIntro} /></p>
 
-    <form class="ask" data-ask-form>
-      <textarea class="ask__input" name="q" rows="3" maxlength="600" required data-ask-input></textarea>
-      <div class="ask__row">
-        <p class="ask__note"><T text={t.asksPublic} /></p>
-        <button class="ask__submit" type="submit" data-ask-submit><T text={t.askSubmit} /> <span aria-hidden="true">→</span></button>
+    <div class="asks__top">
+    <div class="asks__main">
+      <p class="asks__intro">
+        <T en={`Answers come from the ${books.toLocaleString('en-US')} books I've marked on Douban, my roles and my projects — every part links back to its source.`} zh={`从我在豆瓣标记的 ${books} 本书、我的经历和项目里找答案，每一段都能点回原文。`} />
+      </p>
+      <p class="asks__sub"><T en="Questions and answers are public. Answers are written by AI; I don't reply in person in real time." zh="问答会公开。回答由 AI 生成，我本人不实时回复。" /></p>
+
+      <form class="ask" data-ask-form>
+        <div class="ask__modes" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-mode="think"><T en="Figure it out" zh="想明白" /></button>
+          <button type="button" role="tab" aria-selected="false" data-mode="read"><T en="Where to start reading" zh="从哪读起" /></button>
+        </div>
+        <textarea class="ask__input" name="q" rows="3" maxlength="600" required data-ask-input aria-label="question"></textarea>
+        <fieldset class="ask__situation" data-ask-situation hidden>
+          <legend><T en="Only used for this answer, not stored. The answer may still mention it, so leave out anything private." zh="只用来生成这次回答，不保存；回答可能提到其中的细节，请勿填写私密信息。" /></legend>
+          {situation.map((f) => (
+            <label><span><T en={f.en} zh={f.zh} /></span><input type="text" maxlength="400" data-sit={f.key} /></label>
+          ))}
+        </fieldset>
+        <div class="ask__bar">
+          <label class="ask__sit-toggle"><input type="checkbox" data-ask-sit /> <T en="Consider my situation" zh="结合我的处境" /></label>
+          <span class="ask__kbd" aria-hidden="true">⌘ Enter <T en="to send" zh="发送" /></span>
+          <button class="ask__submit" type="submit" data-ask-submit><T text={t.askSubmit} /></button>
+        </div>
+      </form>
+      <p class="ask__public">
+        <T en="Like raising your hand at a recorded talk: questions and answers are public, but anonymous. Only write what you'd say out loud." zh="这里像在讲座上举手提问：问答会公开，但不记名。只写愿意当众说的话。" />
+        <button type="button" class="ask__explain" data-explain-open><T en="How it works" zh="说明" /></button>
+      </p>
+      <p class="ask__left" data-ask-left></p>
+
+      <article class="ask__result" data-ask-result hidden>
+        <p class="ask__q" data-ask-q></p>
+        <ol class="ask__steps" data-ask-steps>
+          {steps.map((s) => <li><T en={s.en} zh={s.zh} /></li>)}
+        </ol>
+        <div class="ans" data-ask-a aria-live="polite"></div>
+        <p class="ask__status" data-ask-status></p>
+        <button class="ask__again" type="button" data-ask-again hidden><T text={t.askAgain} /></button>
+      </article>
+    </div>
+
+    <aside class="asks__side"><MaterialsMap /></aside>
+    </div>
+
+    <section class="qa" id="all-asks">
+      <div class="qa__head">
+        <h2 class="qa__title"><T text={t.asksOthers} /></h2>
+        <p class="qa__desc"><T en="Real questions and answers. What you want to ask may already be here." zh="真实的提问和回答。你想问的，可能已经有人问过。" /></p>
+        <div class="qa__tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-sort="recent"><T en="Latest" zh="最近问" /></button>
+          <button type="button" role="tab" aria-selected="false" data-sort="top"><T en="Most helpful" zh="最常问" /></button>
+        </div>
+        <button type="button" class="qa__refresh" data-qa-refresh><T en="Refresh" zh="刷新列表" /></button>
       </div>
-    </form>
+      <div class="qa__body">
+        <ol class="qa__list" data-asks-list></ol>
+        <p class="asks__empty" data-asks-empty hidden></p>
+        <button type="button" class="qa__more" data-qa-more hidden></button>
+      </div>
+    </section>
 
-    <article class="ask__result" data-ask-result hidden>
-      <p class="ask__q" data-ask-q></p>
-      <div class="ask__a prose" data-ask-a aria-live="polite"></div>
-      <p class="ask__status" data-ask-status></p>
-      <button class="ask__again" type="button" data-ask-again hidden><T text={t.askAgain} /></button>
-    </article>
+    <AsksSources />
 
-    <p class="asks__ai"><T text={t.askAiNote} /></p>
-
-    <MaterialsMap />
-
-    <h2 class="asks__heading" id="all-asks" data-asks-all hidden><T en="All answers" zh="全部问答" /></h2>
-    <ol class="asks__list" data-asks-list></ol>
-    <p class="asks__empty" data-asks-empty hidden></p>
+    <dialog class="explain" data-explain>
+      <h2><T en="This is a public Q&A" zh="这里是公开问答" /></h2>
+      <p><T en="Like raising your hand at a talk that is being recorded: everyone in the room hears it, the recording goes online and can be searched. Questions are anonymous — I don't know who asked." zh="像在一场有录像的讲座上举手提问：在场的人都听得到，录像会放到网上，也搜得到。提问不记名，我不知道是谁问的。" /></p>
+      <h3><T en="What is saved" zh="保存什么" /></h3>
+      <p><T en="The question, the full answer and the sources it cites. I read them, publish some in “What others asked”, and use them to improve the answers. “Consider my situation” is not saved; the answer may still mention it." zh="问题、完整回答和引用的出处。我会看每一条，挑一些放进「别人在问什么」，也用它们改进回答。「结合我的处境」里填的内容不保存，但回答可能会提到它。" /></p>
+      <h3><T en="Your privacy" zh="你的隐私" /></h3>
+      <p><T en="Questions are not linked to an email, account or IP address. The daily limit and “helpful” votes use a one-way hash of the IP with a secret, which can't be turned back into an address. What you write may still identify you, so leave out names, companies and contact details." zh="提问不关联邮箱、账号或 IP。每日次数和「有帮助」用的是 IP 加密钥后的单向哈希，无法还原成地址。但你写的内容本身可能认出你，所以别写名字、公司和联系方式。" /></p>
+      <h3><T en="Also" zh="另外" /></h3>
+      <p><T en="Answers are written by an AI model (Qwen on Cloudflare Workers AI) from my public materials, not by me. Each visitor can ask a few questions a day." zh="回答由 AI 模型（Cloudflare Workers AI 上的 Qwen）根据我的公开材料整理，不是我本人回复。每人每天可以问几次。" /></p>
+      <form method="dialog"><button class="ask__submit"><T en="Got it" zh="知道了" /></button></form>
+    </dialog>
   </div>
 </Sheet>
 
