@@ -377,7 +377,7 @@
   a { color: $ink-2; @include underline-on-hover; }
 }
 .project__shots {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); gap: .9rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); gap: .9rem;
   margin: .8rem 0 0; max-width: 40rem;
 }
 .shot {
@@ -387,7 +387,7 @@
   &:hover .shot__label { text-decoration: underline; }
 }
 .shot__label { display: block; margin-top: .35rem; }
-.project__meta { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; font-size: .9rem; color: $ink-3; }
+.project__meta { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; max-width: 17rem; font-size: .9rem; color: $ink-3; }
 
 /* writings */
 .year { margin-top: 2.5rem; &:first-of-type { margin-top: 0; } }
