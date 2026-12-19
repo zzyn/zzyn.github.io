@@ -56,10 +56,10 @@ function mapControl(root: HTMLElement) {
   const tx = W - 12, ty = H / 2;
   target.style.top = `${(ty / H) * 100}%`;
   return {
-    light(ids: string[]) {
+    light(ids: string[] = []) {
       lit.replaceChildren();
       const rows = new Set<number>();
-      const hits = ids.map((id) => index[id]).filter(Boolean);
+      const hits = (ids ?? []).map((id) => index[id]).filter(Boolean);
       for (const [x, row, title] of hits) {
         rows.add(row);
         const top = row * ROW + 3, bottom = (row + 1) * ROW - 3, mid = row * ROW + ROW / 2;
