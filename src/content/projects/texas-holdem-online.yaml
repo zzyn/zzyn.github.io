@@ -1,6 +1,0 @@
-name: texas-holdem-online
-description: "A multiplayer Texas Hold'em game in the browser — Node.js and Express on the server, real-time play over sockets, a Vite front end."
-url: https://github.com/zzyn/texas-holdem-online
-tags: [JavaScript, Node.js, WebSocket]
-year: 2026
-order: 2
