@@ -357,6 +357,21 @@
   a { @include underline-on-hover; }
 }
 .project__desc { margin: .45rem 0 0; color: $ink-2; max-width: 40rem; }
+.project__links {
+  display: flex; gap: 1rem; flex-wrap: wrap; margin: .45rem 0 0; font-size: .9rem;
+  a { color: $ink-2; @include underline-on-hover; }
+}
+.project__shots {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .9rem;
+  margin: .8rem 0 0; max-width: 40rem;
+}
+.shot {
+  display: block; color: $ink-2; text-decoration: none; font-size: .9rem;
+  img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid $hair; border-radius: 6px; transition: transform .2s; }
+  &:hover img { transform: translateY(-2px); }
+  &:hover .shot__label { text-decoration: underline; }
+}
+.shot__label { display: block; margin-top: .35rem; }
 .project__meta { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; font-size: .9rem; color: $ink-3; }
 
 /* writings */

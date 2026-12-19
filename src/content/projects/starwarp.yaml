@@ -1,0 +1,16 @@
+name: StarWarp
+kind: hackathon
+description: 2026.12.12 AliYun AgentHack Shanghai (Qoder + Elasticsearch) — 2nd place.
+url: https://starwarp-pqjvaujfq39.qoder.zone/
+links:
+  - label: Roadshow
+    url: https://starwarp-pqjvaujfq39.qoder.zone/
+    image: /img/projects/starwarp-roadshow.jpg
+  - label: Demo (Replay)
+    url: https://starwarp-pqjvaujfq39.qoder.zone/workbench.html
+    image: /img/projects/starwarp-demo.jpg
+  - label: Code
+    url: https://github.com/zzyn/hackathon-2026-alibaba-qoder-es9
+tags: [Qoder, Elasticsearch]
+year: 2026
+order: 1

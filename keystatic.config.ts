@@ -133,6 +133,14 @@ export default config({
         }),
         description: fields.text({ label: 'Description', multiline: true }),
         url: fields.url({ label: 'Link' }),
+        links: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Label' }),
+            url: fields.url({ label: 'URL' }),
+            image: fields.image({ label: 'Preview image', directory: 'public/img/projects', publicPath: '/img/projects/' }),
+          }),
+          { label: 'More links', description: 'Extra links shown under the description, e.g. Demo.', itemLabel: (p) => p.fields.label.value },
+        ),
         tags: fields.array(fields.text({ label: 'Tag' }), { label: 'Tags', itemLabel: (p) => p.value }),
         year: fields.integer({ label: 'Year' }),
         order: fields.integer({ label: 'Order', description: 'Lower comes first.', defaultValue: 100 }),

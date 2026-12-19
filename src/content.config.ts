@@ -46,6 +46,7 @@ const projects = defineCollection({
     kind: z.enum(['focus', 'side', 'hackathon']).default('side'), // which tab on the projects page
     description: z.string().default(''),
     url: z.string().default(''),
+    links: z.array(z.object({ label: z.string(), url: z.string(), image: z.string().nullish() })).default([]), // extra links, e.g. Demo; image = preview under public/
     tags: z.array(z.string()).default([]),
     year: z.number().optional(),
     order: z.number().default(100),
