@@ -18,11 +18,17 @@ const land = feature(atlas as never, atlas.objects.land as never);
 const norm = (lon: number, c: number) => ((lon - c + 540) % 360) - 180;
 
 // the centre meridian that makes the places' longitude span smallest
+// (then centred on the middle of that span, so the map's cut-open edge — the meridian
+// opposite the centre — falls as far from every place as possible)
 let center = 0, best = Infinity;
 for (let c = 0; c < 360; c += 5) {
   const xs = places.map((p) => norm(p.lon, c));
   const span = xs.length ? Math.max(...xs) - Math.min(...xs) : 360;
   if (span < best) { best = span; center = c; }
+}
+if (places.length) {
+  const xs = places.map((p) => norm(p.lon, center));
+  center = (center + (Math.max(...xs) + Math.min(...xs)) / 2 + 360) % 360;
 }
 
 // frame: the places' bounding box, padded, at an aspect between 2:1 and 10:7
@@ -36,7 +42,7 @@ const fitTo = { type: 'MultiPoint', coordinates: places.map((p) => [p.lon, p.lat
 const projection = geoEqualEarth().rotate([-center, 0]);
 if (places.length) projection.fitExtent([[W * 0.06, H * 0.08], [W * 0.94, H * 0.92]], fitTo as never);
 else projection.fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' } as never);
-projection.clipExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]]); // a little room to pan past the frame
+projection.clipExtent([[-W * 0.05, -H * 0.05], [W * 1.05, H * 1.05]]); // a little room to pan past the frame
 const landPath = geoPath(projection).digits(1)(land as never) ?? '';
 
 // the inset: the densest 6° × 4.5° box, when it holds enough places to be worth enlarging
@@ -136,8 +142,8 @@ const data = {
     const unitsPerPx = () => W / (svg.getBoundingClientRect().width || W);
     const clamp = () => {
       k = Math.max(1, Math.min(16, k));
-      tx = Math.min(W * 0.15, Math.max(W - W * k - W * 0.15, tx));
-      ty = Math.min(H * 0.15, Math.max(H - H * k - H * 0.15, ty));
+      tx = Math.min(W * 0.05, Math.max(W - W * k - W * 0.05, tx));
+      ty = Math.min(H * 0.05, Math.max(H - H * k - H * 0.05, ty));
     };
 
     /** dot radius (px) for a cluster of n */
