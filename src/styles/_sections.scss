@@ -1,6 +1,8 @@
 @use 'config' as *;
 
 @mixin row-line { border-top: 1px solid $hair; }
+// a bigger, invisible tap target for small text buttons (≥ 40px tall), without moving anything
+@mixin hit-area { position: relative; &::after { content: ''; position: absolute; inset: -.7rem -.6rem; } }
 @mixin underline-on-hover {
   text-decoration: none;
   background: linear-gradient($cinnabar, $cinnabar) no-repeat 0 100% / 0 1px;
@@ -147,7 +149,7 @@
 }
 .ask__again, .qa__actions button, .share__btns button, .qa__more { background: none; color: $ink; }
 .ask__public { margin: .9rem .2rem 0; font-size: .85rem; color: $ink-3; line-height: 1.55; }
-.ask__explain { margin-left: .3rem; padding: 0; border: 0; background: none; color: $ink; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; &:hover { color: $cinnabar; } }
+.ask__explain { margin-left: .3rem; padding: 0; border: 0; background: none; color: $ink; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; &:hover { color: $cinnabar; } @include hit-area; }
 .ask__left { margin: .3rem .2rem 0; font-size: .85rem; font-weight: 600; color: $ink-2; &:empty { display: none; } &.is-out { color: $cinnabar; } }
 
 .ask__result { margin-top: 1.8rem; padding: 1.4rem 1.5rem 1.5rem; border: 1px solid $hair; border-radius: 18px; background: rgba(#fff, .5); }
@@ -214,7 +216,7 @@
 .qa__title { margin: 0; font-family: $font-display; font-weight: 400; font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
 .qa__desc { margin: .5rem 0 1.2rem; color: $ink-3; font-size: .92rem; }
 .qa__tabs { display: flex; gap: 1.2rem; button { padding: .3rem 0 .4rem; border: 0; border-bottom: 2px solid transparent; background: none; color: $ink-3; font: inherit; font-weight: 600; cursor: pointer; &[aria-selected="true"] { color: $ink; border-bottom-color: $cinnabar; } } }
-.qa__refresh { margin-top: .9rem; padding: 0; border: 0; background: none; color: $ink-3; font: inherit; font-size: .85rem; cursor: pointer; &:hover { color: $cinnabar; } }
+.qa__refresh { margin-top: .9rem; padding: 0; border: 0; background: none; color: $ink-3; font: inherit; font-size: .85rem; cursor: pointer; &:hover { color: $cinnabar; } @include hit-area; }
 .qa__list { list-style: none; margin: 0; padding: 0; }
 .qa__item { border-bottom: 1px solid $hair; &:first-child { border-top: 1px solid $hair; } }
 .qa__row { display: flex; gap: 1rem; align-items: flex-start; }
