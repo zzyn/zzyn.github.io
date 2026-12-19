@@ -32,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false # the script needs no packages (and pnpm isn't installed here)
 
       - name: Pull 在读 / 读过 / 想读
         run: node scripts/douban-sync.mjs
