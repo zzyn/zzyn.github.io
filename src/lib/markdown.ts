@@ -10,7 +10,7 @@ export function renderMarkdown(src: string): string {
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
-      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^\s)]+)\)/g, (_m, text, url) => {
+      .replace(/\[([^\]]+)\]\((?:&lt;)?((?:https?:\/\/|mailto:|\/)[^\s)&]+(?:&amp;[^\s)&]+)*)(?:&gt;)?\)/g, (_m, text, url) => {
         const external = !url.startsWith('/');
         return `<a href="${url}"${external ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
       });

@@ -186,7 +186,7 @@ export function materialLines(ms: Material[]): string {
 /** Which materials an answer cites: the links in it that point at a material. */
 export function citedIds(answer: string, byUrl: Map<string, Material>): string[] {
   const ids = new Set<string>();
-  for (const [, url] of answer.matchAll(/\]\((https?:\/\/[^\s)]+)\)/g)) {
+  for (const [, url] of answer.matchAll(/\]\(<?(https?:\/\/[^\s)>]+)>?\)/g)) {
     const m = byUrl.get(normUrl(url));
     if (m) ids.add(m.id);
   }
