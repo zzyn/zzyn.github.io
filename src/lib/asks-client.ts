@@ -316,8 +316,10 @@ export function initAsks() {
   async function loadList(reset = false) {
     if (!config.endpoint) { empty.innerHTML = say(T('none')); empty.hidden = false; return; }
     if (reset) { offset = 0; list.innerHTML = ''; }
+    // say it's loading while the list is empty, and give up after 15 s instead of staying blank
+    if (!list.children.length) { empty.innerHTML = say(T('loading')); empty.hidden = false; }
     try {
-      const res = await fetch(api(`/asks?sort=${sort}&offset=${offset}&limit=10`));
+      const res = await fetch(api(`/asks?sort=${sort}&offset=${offset}&limit=10`), { signal: AbortSignal.timeout(15000) });
       if (!res.ok) throw new Error(String(res.status));
       const { asks, total = asks.length } = (await res.json()) as { asks: Ask[]; total?: number };
       if (count && total) count.innerHTML = say(fill(T('count'), { n: total }));
