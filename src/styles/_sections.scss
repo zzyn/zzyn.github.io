@@ -343,12 +343,20 @@
 .project {
   @include row-line;
   display: grid;
-  grid-template-columns: 3rem 1fr auto;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
   gap: .4rem 2rem;
   align-items: baseline;
   padding: 1.6rem 0;
   &:last-child { border-bottom: 1px solid $hair; }
-  @media (max-width: 40rem) { grid-template-columns: 2.4rem 1fr; .project__meta { grid-column: 2; justify-content: flex-start; } }
+  // phones: badge, date and tags go straight under the name instead of after the screenshots
+  @media (max-width: 40rem) {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    .project__main { display: contents; }
+    .project__main > *, .project__meta { grid-column: 2; }
+    .project__name { order: 1; }
+    .project__meta { order: 2; justify-content: flex-start; margin-top: .2rem; }
+    .project__main > :not(.project__name) { order: 3; }
+  }
 }
 .project__no { font-family: $font-mono; font-size: .8rem; color: $ink-3; }
 .project__name {
@@ -367,7 +375,7 @@
   a { color: $ink-2; @include underline-on-hover; }
 }
 .project__shots {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .9rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); gap: .9rem;
   margin: .8rem 0 0; max-width: 40rem;
 }
 .shot {
@@ -499,7 +507,7 @@
 .shelf { margin-bottom: 3rem; }
 .shelf__title { font-family: $font-display; font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1.2rem; }
 .shelf__count { font-family: $font-read; font-size: .9rem; color: $ink-3; }
-.books { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 2rem 1.6rem; }
+.books { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, calc(50% - .8rem)), 1fr)); gap: 2rem 1.6rem; } // two across even on a 320px phone
 .book__link { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; }
 .book__cover {
   display: block;

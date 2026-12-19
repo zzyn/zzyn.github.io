@@ -105,6 +105,12 @@
   rect { transition: fill .3s $settle; }
   &:hover rect { fill: $cinnabar; }
 }
+// small phones (≤ ~375px): the title and glyph would push the page wider than the screen
+@media (max-width: 23.5rem) {
+  .head { gap: 1rem; }
+  .head__title { font-size: min(3.6rem, 15vw); }
+  .head__glyph { width: 3rem; }
+}
 @keyframes glyph-in { from { opacity: 0; transform: rotate(-90deg) scale(.6); } }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
@@ -114,6 +120,7 @@
   flex-wrap: wrap;
   gap: .5rem 2rem;
   padding: 1.6rem clamp(1.2rem, 5vw, 4rem) 2rem;
+  @media (max-width: 40rem) { padding-bottom: calc(2rem + 64px); } // clear the floating chat button
   border-top: 1px solid $hair;
   font-size: .85rem;
   color: $ink-3;
