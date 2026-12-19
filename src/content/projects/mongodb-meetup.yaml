@@ -1,0 +1,13 @@
+name: Shopping Guide AI
+kind: hackathon
+description: A fashion shopping agent on LangGraph — describe what you need in plain language, get matching products by vector search on MongoDB with Voyage AI embeddings, then add to cart and place an order in one flow. Built at the 2026 MongoDB Meetup hackathon.
+descriptionZh: 基于 LangGraph 的时尚导购智能体：用自然语言描述需求，借助 MongoDB 向量检索与 Voyage AI 向量模型找到匹配商品，再一路完成加购与下单。2026 MongoDB Meetup 黑客松作品。
+url: https://github.com/zzyn/hackathon-2026-mongodb-meetup
+links:
+  - label: Demo
+    url: https://zongyinzou-hackathon-2026-mongodb-meetup.hf.space/
+    image: /img/projects/mongodb-meetup-demo.webp
+tags: [AI Agent, LangGraph, MongoDB, Voyage AI]
+year: 2026
+date: 2026-08-01
+order: 2
