@@ -1,0 +1,22 @@
+name: Four Builds with GitHub Copilot
+kind: hackathon
+description: Four hands-on labs with the GitHub Copilot App and its Python SDK, each taken past the brief. A Xiangqi game with rule tests for the cases that are easy to get wrong (blocked horse legs, cannon screens, facing kings, pinned pieces). A 2-minute vertical Surface film rendered with HyperFrames, which passed every check with zero warnings and makes no claim its sources don't support. A Microsoft FY2025 finance dashboard whose ratios are computed in Python and checked with Playwright. A weekly planner where mail, calendar and planning agents work together, with deadlines checked against the mail they came from. Done at GitHub Connect Shanghai, on a course by Tarry Wang.
+descriptionZh: 用 GitHub Copilot App 和它的 Python SDK 完成四个动手实验，每个都比要求多做一步。中国象棋小游戏，补上最容易写错的规则测试（蹩马腿、塞象眼、炮架、将帅照面、牵制）；用 HyperFrames 渲染的 2 分钟竖屏 Surface 短片，检查全部通过、零警告，不写来源不支持的说法；微软 FY2025 财报看板，比率由 Python 计算，并用 Playwright 验证；邮件、日历、规划三个 Agent 协作的每周计划，截止时间必须能在来源邮件里找到。GitHub Connect 上海站作品，课程由 Tarry Wang 设计。
+url: https://github.com/zzyn/hackathon-2026-ms-gtihub-copliot-connect
+links:
+  - label: Lab 1 · Xiangqi game
+    url: /img/projects/ghc-lab1-xiangqi.webp
+    image: /img/projects/ghc-lab1-xiangqi.webp
+  - label: Lab 2 · 2-minute vertical film
+    url: /img/projects/ghc-lab2-video.webp
+    image: /img/projects/ghc-lab2-video.webp
+  - label: Lab 3 · FY2025 finance dashboard
+    url: /img/projects/ghc-lab3-finance.webp
+    image: /img/projects/ghc-lab3-finance.webp
+  - label: Lab 4 · Multi-agent weekly planner
+    url: /img/projects/ghc-lab4-weekly.webp
+    image: /img/projects/ghc-lab4-weekly.webp
+tags: [GitHub Copilot, Copilot SDK, AI Agent, Python, Playwright]
+year: 2026
+date: 2026-12-05
+order: 3
