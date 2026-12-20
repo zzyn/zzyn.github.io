@@ -1,0 +1,21 @@
+name: Long-Context Inference on Ascend NPUs
+kind: hackathon
+description: Two hands-on tasks on Huawei Ascend 910B NPUs. Served Qwen3.8-27B on 2 cards from the vLLM Recipes preset, and caught that the Recipe's default max_tokens of 32 returns an empty answer, because the model's reasoning alone used 217 tokens. Then scripted a 4-card benchmark of Prefill Context Parallelism (PCP) against tensor parallelism on 32K prompts, running every configuration unattended. Larger batches stopped paying off after 4k, PCP4 prefilled 10% faster while TP4 kept 37% more KV cache, and 4 concurrent prompts were prefilled one after another. Done at the vLLM-Ascend Meetup in Shanghai.
+descriptionZh: 在华为昇腾 910B 上的两个实操任务。先按 vLLM Recipes 预设在 2 张卡上部署 Qwen3.8-27B，并发现 Recipe 默认的 max_tokens 32 会返回空回答：模型光思考就用了 217 个 token。再写脚本在 4 张卡上自动跑完全部配置，对比 32K 长序列下的 Prefill Context Parallel（PCP）与张量并行：batch 预算超过 4k 后反而变慢；PCP4 的 prefill 快 10%，TP4 的 KV cache 多 37%；4 条并发请求实际是逐条完成 prefill 的。vLLM-Ascend Meetup 上海站作品。
+award: First to finish
+awardZh: 第一个完成
+url: https://github.com/zzyn/hackathon-2026-vllm-ascend-meetup
+links:
+  - label: Task 1 · 2-card deploy
+    url: /img/projects/vllm-ascend-deploy.webp
+    image: /img/projects/vllm-ascend-deploy.webp
+  - label: Task 2 · 4-card PCP vs TP
+    url: /img/projects/vllm-ascend-pcp.webp
+    image: /img/projects/vllm-ascend-pcp.webp
+  - label: Task 2 · TTFT staircase
+    url: /img/projects/vllm-ascend-ttft.webp
+    image: /img/projects/vllm-ascend-ttft.webp
+tags: [vLLM, Ascend NPU, LLM Inference, Parallelism, Benchmarking]
+year: 2026
+date: 2026-12-20
+order: 1
