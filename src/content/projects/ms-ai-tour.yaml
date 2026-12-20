@@ -1,0 +1,19 @@
+name: Tech News, Podcasts and Slides with GitHub Copilot
+kind: hackathon
+description: Three labs on GitHub Copilot agents. A tech-insight pipeline that pulled 99 updates from 20 news sources in 24 hours, grouped them into 12 hotspots and wrote a report. A podcast generator where three Copilot agents, chained with Microsoft Agent Framework, turn one topic into a 64-turn, two-voice script; I got it running locally by giving the Copilot SDK explicit sign-in (never a classic token), a longer timeout for long scripts, and paths that work from any folder. And a Next.js app that turns a web page into a PowerPoint deck through the Copilot SDK. Done at Microsoft AI Tour Shanghai.
+descriptionZh: 围绕 GitHub Copilot Agent 的三个 Lab。技术动态流水线：24 小时内从 20 个新闻源抓取 99 条更新，聚成 12 个热点并生成报告。播客生成器：用 Microsoft Agent Framework 串联三个 Copilot Agent，把一个话题写成 64 轮双人对话脚本；我让它在本地跑通：给 Copilot SDK 显式认证（不用经典 token）、为长脚本放宽超时、路径不依赖运行目录。以及一个用 Copilot SDK 把网页转成 PPT 的 Next.js 应用。Microsoft AI Tour 上海站作品。
+url: https://github.com/zzyn/hackathon-2026-ms-ai-tour
+links:
+  - label: Lab 1 · Tech insight report
+    url: /img/projects/aitour-lab1-insights.webp
+    image: /img/projects/aitour-lab1-insights.webp
+  - label: Lab 2 · AI-generated podcast
+    url: /img/projects/aitour-lab2-podcast.webp
+    image: /img/projects/aitour-lab2-podcast.webp
+  - label: Lab 3 · Web page to PPT app
+    url: /img/projects/aitour-lab3-ppt.webp
+    image: /img/projects/aitour-lab3-ppt.webp
+tags: [GitHub Copilot, Copilot SDK, Microsoft Agent Framework, AI Agent, Next.js]
+year: 2026
+date: 2026-04-25
+order: 6
