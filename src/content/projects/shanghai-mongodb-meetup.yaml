@@ -1,0 +1,22 @@
+name: GenAI on MongoDB, from Vector Search to Agent Memory
+kind: hackathon
+description: MongoDB's four GenAI Developer Day workshops, in order. Vector search over image and text embeddings, with pre-filters, quantization and hybrid search through $rankFusion. A RAG app that chunks, embeds and re-ranks documents and keeps chat history in MongoDB. A LangGraph agent whose tools search MongoDB. And an agent with short-term chat history and long-term procedural memory, both stored in MongoDB. Done at the Shanghai MongoDB Meetup.
+descriptionZh: 按顺序完成 MongoDB GenAI Developer Day 的四个工作坊。向量检索：图片与文本向量、预过滤、量化，以及用 $rankFusion 做混合检索；RAG 应用：切分、向量化、重排序，并把对话历史存进 MongoDB；LangGraph Agent：工具直接检索 MongoDB；Agent 记忆：短期对话历史和长期流程记忆都存在 MongoDB。上海 MongoDB Meetup 工作坊。
+url: https://github.com/zzyn/hackathon-2026-shanghai-mongodb-meetup
+links:
+  - label: Lab 1 · Vector search
+    url: /img/projects/mongodb-devday-vector-search.webp
+    image: /img/projects/mongodb-devday-vector-search.webp
+  - label: Lab 2 · RAG
+    url: /img/projects/mongodb-devday-rag.webp
+    image: /img/projects/mongodb-devday-rag.webp
+  - label: Lab 3 · AI agents
+    url: /img/projects/mongodb-devday-agents.webp
+    image: /img/projects/mongodb-devday-agents.webp
+  - label: Lab 4 · Agent memory
+    url: /img/projects/mongodb-devday-agent-memory.webp
+    image: /img/projects/mongodb-devday-agent-memory.webp
+tags: [MongoDB, Vector Search, RAG, LangGraph, AI Agent]
+year: 2026
+date: 2026-07-18
+order: 6
