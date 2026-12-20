@@ -49,6 +49,13 @@ function ago(iso: string): Text {
   return dateOf(iso);
 }
 
+/** which way to translate an answer: Chinese ones into English, anything else into Chinese */
+function targetOf(answer: string): 'en' | 'zh' {
+  const plain = answer.replace(/\[M\d+\]|[\s\p{P}\p{S}\d]/gu, '');
+  const han = (plain.match(/\p{Script=Han}/gu) ?? []).length;
+  return han > plain.length * 0.3 ? 'en' : 'zh';
+}
+
 // my own recent questions stay on this device, so they (and what they cite) survive a reload
 const MINE = 'asks-mine';
 const VOTED = 'asks-voted';
@@ -272,7 +279,9 @@ export function initAsks() {
 
   function detailHtml(a: Ask) {
     const url = `${config.site.replace(/\/$/, '')}/asks/?q=${a.id}`;
+    const to = targetOf(a.answer);
     return `
+      <p class="qa__trans"><button type="button" data-translate="${to}">${say(T(to === 'en' ? 'toEn' : 'toZh'))}</button><span data-trans-note></span></p>
       <div class="ans">${renderAnswer(a.answer, a.refs ?? [], { map: true })}</div>
       <div class="share">
         <p class="share__label">${say(T('share'))}</p>
@@ -295,9 +304,49 @@ export function initAsks() {
   function fillDetail(li: HTMLElement, a: Ask) {
     const box = li.querySelector<HTMLElement>('.qa__detail')!;
     box.innerHTML = detailHtml(a);
-    const slot = box.querySelector('[data-ans-map]');
-    const mini = maps.mini(numbering(a.answer, a.refs ?? []));
+    drawAnswer(box.querySelector<HTMLElement>('.ans')!, a.answer, a.refs ?? []);
+  }
+  function drawAnswer(el: HTMLElement, text: string, refs: Src[], question?: string) {
+    el.innerHTML = (question ? `<p class="qa__tq">${escapeHtml(question)}</p>` : '') + renderAnswer(text, refs, { map: true });
+    const slot = el.querySelector('[data-ans-map]');
+    const mini = maps.mini(numbering(text, refs));
     if (slot) mini ? slot.replaceWith(mini) : slot.remove();
+  }
+
+  // ---- Chinese ⇄ English: made once on the worker, kept there and here --------------------
+  const translations = new Map<string, { question: string; answer: string }>();
+  async function toggleTranslation(li: HTMLElement, a: Ask, btn: HTMLButtonElement) {
+    const el = li.querySelector<HTMLElement>('.ans')!;
+    const note = li.querySelector<HTMLElement>('[data-trans-note]')!;
+    const to = btn.dataset.translate as 'en' | 'zh';
+    if (btn.dataset.showing) {
+      delete btn.dataset.showing;
+      drawAnswer(el, a.answer, a.refs ?? []);
+      btn.innerHTML = say(T(to === 'en' ? 'toEn' : 'toZh'));
+      note.innerHTML = '';
+      return;
+    }
+    let tr = translations.get(a.id);
+    if (!tr) {
+      btn.disabled = true;
+      note.innerHTML = say(T('translating'));
+      try {
+        const res = await fetch(api(`/asks/${a.id}/translate`), { method: 'POST', signal: AbortSignal.timeout(90000) });
+        const body = (await res.json().catch(() => ({}))) as { question?: string; answer?: string; error?: string };
+        if (!res.ok || !body.answer) throw new Error(body.error || String(res.status));
+        tr = { question: body.question ?? '', answer: body.answer };
+        translations.set(a.id, tr);
+      } catch (err) {
+        note.innerHTML = say(T((err as Error).message === 'quota' ? 'quota' : 'transError'));
+        return;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    btn.dataset.showing = '1';
+    drawAnswer(el, tr.answer, a.refs ?? [], tr.question);
+    btn.innerHTML = say(T('original'));
+    note.innerHTML = say(T('machine'));
   }
 
   function openItem(id: string, scroll = false) {
@@ -362,6 +411,8 @@ export function initAsks() {
       else { box.hidden = true; li.classList.remove('is-open'); el.closest('.qa__open')!.setAttribute('aria-expanded', 'false'); }
       return;
     }
+    const tbtn = el.closest<HTMLButtonElement>('[data-translate]');
+    if (tbtn) { if (!tbtn.disabled) toggleTranslation(li, a, tbtn); return; }
     if (el.closest('[data-vote]')) {
       if (voted.has(id)) return;
       voted.add(id);

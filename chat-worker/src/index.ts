@@ -270,6 +270,7 @@ export default {
         await d.prepare('DELETE FROM asks WHERE id = ?').bind(id).run();
         await d.prepare('DELETE FROM votes WHERE ask_id = ?').bind(id).run();
         await d.prepare('DELETE FROM reports WHERE ask_id = ?').bind(id).run();
+        await d.prepare('DELETE FROM translations WHERE ask_id = ?').bind(id).run();
         return json(200, { ok: true });
       }
       return json(404, { error: 'not found' });

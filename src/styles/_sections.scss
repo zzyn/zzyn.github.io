@@ -237,6 +237,10 @@
 .share__url { display: inline-block; margin: .2rem 0 .7rem; font-weight: 600; color: $ink; word-break: break-all; }
 .share__btns, .qa__actions { display: flex; gap: .5rem; flex-wrap: wrap; button { padding: .4rem 1rem .45rem; font-size: .88rem; } }
 .share__qr { margin-top: .8rem; width: 9rem; padding: .4rem; background: #fff; border-radius: 8px; svg { display: block; width: 100%; height: auto; } }
+.qa__trans { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 0 0 1rem; font-size: .88rem; color: $ink-3;
+  button { padding: .3rem .9rem .35rem; border: 1px solid currentColor; border-radius: 999px; background: none; color: $ink-2; font: inherit; cursor: pointer;
+    &:hover:not(:disabled) { color: $cinnabar; } &:disabled { opacity: .6; cursor: progress; } } }
+.qa__tq { margin: 0 0 .8rem; font-weight: 600; color: $ink; }
 .qa__ai { margin: 1.2rem 0 .6rem; font-size: .82rem; color: $ink-3; }
 .qa__actions .is-voted { border-color: $cinnabar; color: $cinnabar; }
 .qa__actions .qa__report { margin-left: auto; border-color: transparent; color: $ink-3; &:hover { background: none; color: $cinnabar; } }
