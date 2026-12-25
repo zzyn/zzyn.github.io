@@ -2,6 +2,38 @@
  {
   "status": "mark",
   "comment": "",
+  "create_time": "2026-12-24 17:07:08",
+  "rating": null,
+  "subject": {
+   "id": "35048531",
+   "title": "第二座山",
+   "url": "https://book.douban.com/subject/35048531/",
+   "author": [
+    "[美] 戴维·布鲁克斯"
+   ],
+   "card_subtitle": "[美] 戴维·布鲁克斯 / 2020 / 中信出版社",
+   "intro": "戴维•布鲁克斯在本书中用令人意想不到的角度深入剖析我们的日常生活。作者提出了“双峰模式”，我们每个人都在攀登人生的两座山。如果说第一座山是关乎构建自我和定义自我的，那么第二座山则是关乎摆脱自我和舍弃自我的。如果说第一座山是关乎获取的，那么第二座山则是关乎奉献的。如果第一座山是精英式的独自攀登，那第二座山则是置身于有需要"
+  }
+ },
+ {
+  "status": "mark",
+  "comment": "",
+  "create_time": "2026-12-24 15:12:38",
+  "rating": null,
+  "subject": {
+   "id": "36393317",
+   "title": "The 2-Hour Cocktail Party",
+   "url": "https://book.douban.com/subject/36393317/",
+   "author": [
+    "Nick Gray"
+   ],
+   "card_subtitle": "Nick Gray / 2022 / Lioncrest Publishing",
+   "intro": "2022 KIRKUS BEST NEW BOOKS: “An encouraging, upbeat, and useful call to host parties and make friends. Gray provides innumerable helpful hints and tips for pros"
+  }
+ },
+ {
+  "status": "mark",
+  "comment": "",
   "create_time": "2026-12-20 13:21:57",
   "rating": null,
   "subject": {
