@@ -1,0 +1,44 @@
+name: 2027 New Year Hackathon
+kind: hackathon
+description: "An online hackathon co-hosted by the OceanBase open-source community, WaytoAGI and Qoder, with compute sponsored by AMD and 58 challenges in the first round (Dec 31 to Jan 6). I submitted 41 pull requests to four open-source projects: 15 to PowerContext, 12 to seekdb, 13 to AI Vision and 1 to OceanSeek, all now waiting for review. I also built two works on OceanSeek's database fork. Forklight is a branching story: each choice forks the whole game world, both outcomes are shown side by side, and the one you drop leaves nothing behind. Rehearsal runs a risky SQL change in a forked database first and shows every row it would change, so you can decide before anything reaches production."
+descriptionZh: OceanBase 开源社区、WaytoAGI、Qoder 联合主办的线上黑客松，AMD 赞助算力，第一场（12 月 31 日至 1 月 6 日）共 58 道题。向四个开源项目提交了 41 个 PR：PowerContext 15 个、seekdb 12 个、AI Vision 13 个、OceanSeek 1 个，目前都在等待评审。另外用 OceanSeek 的数据库分叉功能做了两个作品。「岔路灯」是可回退的分支剧情：每次选择都把整个游戏世界分叉，两种结局并排展示，放弃的那条不留痕迹。「彩排」让有风险的 SQL 先在分叉库里执行，逐行看清会改什么，再决定要不要写回正式库。
+url: https://github.com/oceanbase/powercontext/issues/3630
+links:
+  - label: Forklight · Branching story
+    url: https://github.com/zzyn/forklight
+    image: /img/projects/newyear-forklight.webp
+  - label: Rehearsal · Try SQL before production
+    url: https://rehearsal-pqjvaujfq39.qoder.zone/
+    image: /img/projects/newyear-rehearsal.webp
+  - label: Forklight video
+    url: https://github.com/zzyn/forklight/releases/tag/demo-video
+    group: Works
+    groupZh: 作品
+  - label: Rehearsal code
+    url: https://github.com/zzyn/rehearsal
+    group: Works
+    groupZh: 作品
+  - label: PowerContext
+    url: https://github.com/oceanbase/powercontext/pulls?q=is%3Apr+author%3Azzyn
+    group: Pull requests
+    groupZh: 提交的 PR
+    count: 15
+  - label: AI Vision
+    url: https://github.com/antgroup/ai-vision/pulls?q=is%3Apr+author%3Azzyn
+    group: Pull requests
+    groupZh: 提交的 PR
+    count: 13
+  - label: seekdb
+    url: https://github.com/oceanbase/seekdb/pulls?q=is%3Apr+author%3Azzyn
+    group: Pull requests
+    groupZh: 提交的 PR
+    count: 12
+  - label: OceanSeek
+    url: https://github.com/oceanbase/oceanseek/pull/23
+    group: Pull requests
+    groupZh: 提交的 PR
+    count: 1
+tags: [OceanBase, WaytoAGI, Qoder, AMD]
+year: 2027
+date: 2027-01-01
+order: 0

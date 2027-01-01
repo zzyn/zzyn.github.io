@@ -380,6 +380,19 @@
   display: flex; gap: 1rem; flex-wrap: wrap; margin: .45rem 0 0; font-size: .9rem;
   a { color: $ink-2; @include underline-on-hover; }
 }
+.project__groups {
+  display: grid; gap: .6rem; margin: 1.1rem 0 0; max-width: 40rem;
+  > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .4rem .8rem; align-items: baseline; }
+  dt { font-size: .82rem; color: $ink-3; }
+  dd { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
+  @media (max-width: 40rem) { > div { grid-template-columns: 1fr; } }
+}
+.linkchip {
+  display: inline-flex; align-items: baseline; gap: .45rem; padding: .22rem .75rem; border: 1px solid $hair; border-radius: 999px;
+  font-size: .88rem; color: $ink-2; text-decoration: none; transition: background .2s, color .2s, border-color .2s;
+  &:hover, &:focus-visible { background: $ink; border-color: $ink; color: $paper; }
+}
+.linkchip__count { font-size: .78rem; font-variant-numeric: tabular-nums; opacity: .65; }
 .project__shots {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); gap: .9rem;
   margin: .8rem 0 0; max-width: 40rem;

@@ -51,7 +51,7 @@ const projects = defineCollection({
     note: z.string().nullish(), // small print under the links, e.g. needs a sign-in
     noteZh: z.string().nullish(),
     url: z.string().default(''),
-    links: z.array(z.object({ label: z.string(), url: z.string(), image: z.string().nullish() })).default([]), // extra links, e.g. Demo; image = preview under public/
+    links: z.array(z.object({ label: z.string(), url: z.string(), image: z.string().nullish(), group: z.string().nullish(), groupZh: z.string().nullish(), count: z.number().nullish() })).default([]), // extra links, e.g. Demo; image = preview under public/; same group = one labelled row of chips
     tags: z.array(z.string()).default([]),
     year: z.number().optional(),
     date: z.coerce.date().optional(), // exact day, shown instead of the year when set

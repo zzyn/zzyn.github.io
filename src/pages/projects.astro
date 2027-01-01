@@ -13,6 +13,12 @@ const tabs = [
   { id: 'side', en: 'Explorations', zh: '探索' },
   { id: 'hackathon', en: 'Hackathons', zh: '黑客松' },
 ].map((t) => ({ ...t, items: projects.filter((p) => p.data.kind === t.id) }));
+// links that name a group, in order: one labelled row per group
+const groupsOf = (links: (typeof projects)[number]['data']['links']) =>
+  [...new Set(links.filter((l) => !l.image && l.group).map((l) => l.group!))].map((name) => {
+    const items = links.filter((l) => !l.image && l.group === name);
+    return { name, zh: items.find((l) => l.groupZh)?.groupZh || name, items };
+  });
 // open on the first tab that has something in it
 const first = tabs.find((t) => t.items.length)?.id ?? 'focus';
 ---
@@ -51,10 +57,26 @@ const first = tabs.find((t) => t.items.length)?.id ?? 'focus';
                     ))}
                   </div>
                 )}
-                {p.data.links.some((l) => !l.image) && (
+                {p.data.links.some((l) => !l.image && !l.group) && (
                   <p class="project__links">
-                    {p.data.links.filter((l) => !l.image).map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
+                    {p.data.links.filter((l) => !l.image && !l.group).map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}
                   </p>
+                )}
+                {groupsOf(p.data.links).length > 0 && (
+                  <dl class="project__groups">
+                    {groupsOf(p.data.links).map((g) => (
+                      <div>
+                        <dt><T en={g.name} zh={g.zh} /></dt>
+                        <dd>
+                          {g.items.map((l) => (
+                            <a class="linkchip" href={l.url} target="_blank" rel="noopener">
+                              {l.label}{l.count != null ? <span class="linkchip__count">{l.count}</span> : <span aria-hidden="true">↗</span>}
+                            </a>
+                          ))}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 )}
                 {p.data.note && <p class="project__note"><T en={p.data.note} zh={p.data.noteZh || p.data.note} /></p>}
               </div>
